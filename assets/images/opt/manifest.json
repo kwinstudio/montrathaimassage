@@ -916,51 +916,51 @@
   ]
  },
  "/assets/images/zwangerschapsmassage.jpg": {
-  "hash": "069c3971",
-  "w": 1440,
-  "h": 1080,
+  "hash": "e923f760",
+  "w": 1600,
+  "h": 1067,
   "avif": [
    [
     320,
-    "/assets/images/opt/zwangerschapsmassage-069c3971-320.avif"
+    "/assets/images/opt/zwangerschapsmassage-e923f760-320.avif"
    ],
    [
     480,
-    "/assets/images/opt/zwangerschapsmassage-069c3971-480.avif"
+    "/assets/images/opt/zwangerschapsmassage-e923f760-480.avif"
    ],
    [
     800,
-    "/assets/images/opt/zwangerschapsmassage-069c3971-800.avif"
+    "/assets/images/opt/zwangerschapsmassage-e923f760-800.avif"
    ],
    [
     1200,
-    "/assets/images/opt/zwangerschapsmassage-069c3971-1200.avif"
+    "/assets/images/opt/zwangerschapsmassage-e923f760-1200.avif"
    ],
    [
-    1440,
-    "/assets/images/opt/zwangerschapsmassage-069c3971-1440.avif"
+    1600,
+    "/assets/images/opt/zwangerschapsmassage-e923f760-1600.avif"
    ]
   ],
   "webp": [
    [
     320,
-    "/assets/images/opt/zwangerschapsmassage-069c3971-320.webp"
+    "/assets/images/opt/zwangerschapsmassage-e923f760-320.webp"
    ],
    [
     480,
-    "/assets/images/opt/zwangerschapsmassage-069c3971-480.webp"
+    "/assets/images/opt/zwangerschapsmassage-e923f760-480.webp"
    ],
    [
     800,
-    "/assets/images/opt/zwangerschapsmassage-069c3971-800.webp"
+    "/assets/images/opt/zwangerschapsmassage-e923f760-800.webp"
    ],
    [
     1200,
-    "/assets/images/opt/zwangerschapsmassage-069c3971-1200.webp"
+    "/assets/images/opt/zwangerschapsmassage-e923f760-1200.webp"
    ],
    [
-    1440,
-    "/assets/images/opt/zwangerschapsmassage-069c3971-1440.webp"
+    1600,
+    "/assets/images/opt/zwangerschapsmassage-e923f760-1600.webp"
    ]
   ]
  }
