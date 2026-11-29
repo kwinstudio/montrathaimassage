@@ -221,8 +221,9 @@
   };
   // Kwin (29 nov): boeken gebeurt op Treatwell zelf, in een nieuw tabblad. Met behandeling + duur staat die al in het winkelmandje.
   function openBooking(id, minutes){
-    const w = window.open(twUrl(id, minutes), '_blank', 'noopener');
-    if (!w) window.location.href = twUrl(id, minutes);
+    // Let op: met 'noopener' geeft window.open altijd null terug; dan ging de eigen pagina óók naar Treatwell.
+    const w = window.open(twUrl(id, minutes), '_blank');
+    if (w) { try { w.opener = null; } catch (e) {} } else window.location.href = twUrl(id, minutes);
   }
   function openBookingInSite(id, minutes, srcEl){
     const inline = qs('[data-book-inline]');
