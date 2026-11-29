@@ -270,6 +270,9 @@ function render(lang, key){
           <h3>${esc(t.passesTitle)}</h3>
         </div>
         <div class="passes-cards">
+          ${[[5, 300, 'waPass5', 'pass5'], [10, 585, 'waPass10', 'pass10']].map(([n, price, waKey, label]) => `<a class="pass-card${n === 10 ? ' pass-card-featured' : ''}" href="${wa(t[waKey])}" target="_blank" rel="noopener">
+            <span class="pass-kicker">${esc(t.passKicker)}</span><strong>${esc(t[label])}</strong><b>${euro(price)}</b>${saving(60, n, price)}<small>${esc(t.passNot)}</small><span class="pass-link">${esc(t.passLink)}</span>
+          </a>`).join('')}
           <a class="pass-card pass-card-gift" href="${wa(t.waGift)}" target="_blank" rel="noopener">
             <span class="pass-kicker">${esc(t.giftKicker)}</span><strong>${esc(t.giftTitle)}</strong><b>${esc(t.giftPrice)}</b><small>${esc(t.giftNote)}</small><span class="pass-link">${esc(t.passLink)}</span>
           </a>
@@ -625,7 +628,7 @@ ${hours}
 ## Behandelingen en prijzen (inclusief btw)
 ${tl}
 
-Cadeaubon op aanvraag. Duo massage (met z'n tweeën tegelijk) is mogelijk in overleg via WhatsApp. Geen erotische en/of seksuele diensten. Annuleren of verplaatsen is gratis tot 24 uur voor de afspraak; binnen 24 uur wordt 50% van het behandelbedrag gerekend, bij niet verschijnen zonder bericht 100%. Te laat komen kan de behandeling inkorten tegen het volledige tarief.
+Strippenkaart: 5× 60 minuten €300 of 10× 60 minuten €585, aan te vragen via WhatsApp; niet geldig voor aromatherapie en hotstone massage. Cadeaubon op aanvraag. Duo massage (met z'n tweeën tegelijk) is mogelijk in overleg via WhatsApp. Geen erotische en/of seksuele diensten. Annuleren of verplaatsen is gratis tot 24 uur voor de afspraak; binnen 24 uur wordt 50% van het behandelbedrag gerekend, bij niet verschijnen zonder bericht 100%. Te laat komen kan de behandeling inkorten tegen het volledige tarief.
 
 ## Pagina's (Nederlands)
 ${pages}

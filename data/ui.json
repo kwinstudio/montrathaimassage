@@ -48,9 +48,10 @@
     "pricesEyebrow": "Prijzen",
     "pricesTitle": "Alle prijzen op een rij.",
     "treatment": "Behandeling",
-    "passesAria": "Cadeaubon",
+    "passesAria": "Strippenkaart en cadeaubon",
     "passesEyebrow": "Cadeaubon",
-    "passesTitle": "Iemand verrassen met een massage.",
+    "passesTitle": "Vaker komen of iemand verrassen.",
+    "passNot": "Niet geldig voor aromatherapie en hotstone massage.",
     "passKicker": "Strippenkaart",
     "pass5": "5× 60 minuten",
     "pass10": "10× 60 minuten",
@@ -464,6 +465,10 @@
           "Ja, op aanvraag. Stuur een WhatsApp-bericht en Montra vertelt je de mogelijkheden."
         ],
         [
+          "Is er een strippenkaart?",
+          "Ja. Een strippenkaart van 5× 60 minuten kost €300, van 10× 60 minuten €585. Hij geldt niet voor aromatherapie en hotstone massage. Je vraagt hem aan via WhatsApp."
+        ],
+        [
           "Kunnen we met z'n tweeën tegelijk een massage krijgen?",
           "Ja, een duo massage is mogelijk in overleg. Stuur een WhatsApp-bericht met de dag en de massage die jullie willen, dan spreekt Ratree het met je af."
         ],
@@ -534,9 +539,10 @@
     "pricesEyebrow": "Prices",
     "pricesTitle": "All prices in one list.",
     "treatment": "Treatment",
-    "passesAria": "Gift voucher",
+    "passesAria": "Session pass and gift voucher",
     "passesEyebrow": "Gift voucher",
-    "passesTitle": "Surprise someone with a massage.",
+    "passesTitle": "Come more often, or surprise someone.",
+    "passNot": "Not valid for aromatherapy and hot stone massage.",
     "passKicker": "Session pass",
     "pass5": "5× 60 minutes",
     "pass10": "10× 60 minutes",
@@ -948,6 +954,10 @@
         [
           "Can I buy a gift voucher?",
           "Yes, on request. Send a WhatsApp message and Montra will tell you the options."
+        ],
+        [
+          "Is there a session pass?",
+          "Yes. A pass for 5× 60 minutes costs €300, for 10× 60 minutes €585. It is not valid for aromatherapy and hot stone massage. You request it via WhatsApp."
         ],
         [
           "Can the two of us get a massage at the same time?",

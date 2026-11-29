@@ -266,9 +266,9 @@ main .ribbon{display:none}
 .package-price strong{display:block;font-size:1.6rem}
 .package-price span{display:block;font-size:.8rem;color:rgba(255,255,255,.7)}
 .package-card .button{grid-column:1/-1;justify-self:start}
-.passes-feature{margin-top:56px;display:grid;grid-template-columns:.7fr 1.3fr;gap:40px;align-items:start}
+.passes-feature{margin-top:56px;display:grid;grid-template-columns:1fr;gap:20px;align-items:start}
 .passes-feature-copy h3{font-size:1.8rem}
-.passes-cards{display:grid;grid-template-columns:minmax(0,420px);gap:12px}
+.passes-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .pass-card{display:grid;gap:4px;align-content:start;text-decoration:none;padding:22px;border-radius:var(--r);background:#fff;box-shadow:0 0 0 1px var(--line);transition:box-shadow .2s ease}
 .pass-card:hover{box-shadow:0 0 0 2px var(--accent)}
 .pass-card-featured{box-shadow:0 0 0 2px var(--jade)}
