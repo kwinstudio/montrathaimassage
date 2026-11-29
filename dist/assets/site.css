@@ -140,9 +140,6 @@ main .ribbon{display:none}
 /* Motion bij scrollen (alleen met JS) */
 .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease) var(--d,0ms),transform .7s var(--ease) var(--d,0ms)}
 .js .reveal.is-in{opacity:1;transform:none}
-.time-blocks li.reveal span{transform-origin:left center}
-.js .time-blocks li.reveal span{transform:scaleX(.2);transition:transform 1s var(--ease) calc(var(--d,0ms) + 150ms)}
-.js .time-blocks li.reveal.is-in span{transform:none}
 .treatment-card{transition:box-shadow .25s ease,transform .25s var(--ease)}
 .treatment-card:hover{transform:translateY(-3px);box-shadow:0 0 0 1px var(--line),0 18px 40px -20px rgba(15,31,28,.35)}
 
@@ -195,10 +192,16 @@ main .ribbon{display:none}
 .points-section .points-section .mat-points span{color:var(--muted)}
 
 /* 04 Afrekenen: tijd als lengte */
-.time-blocks{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-width:900px}
-.time-blocks li{display:grid;grid-template-columns:minmax(0,1fr) 90px;align-items:center;gap:18px}
-.time-blocks li span{display:block;width:calc(var(--m) / 120 * 100%);min-width:88px;background:var(--jade);color:#fff;font-weight:700;font-size:.9rem;padding:12px 14px;border-radius:3px}
-.time-blocks strong{font-size:1.3rem;font-variant-numeric:tabular-nums;text-align:right}
+.price-rows{list-style:none;margin:0;padding:0;max-width:960px;border-top:1px solid var(--line)}
+.price-rows li{display:grid;grid-template-columns:minmax(150px,1fr) auto;align-items:center;gap:8px 20px;padding:12px 0;border-bottom:1px solid var(--line)}
+.price-rows-name{font-weight:700}
+.price-rows-opts{display:grid;grid-template-columns:repeat(4,128px);gap:6px}
+.price-rows-opts a{grid-column:var(--c);grid-row:1;display:flex;white-space:nowrap;align-items:baseline;justify-content:space-between;gap:6px;padding:7px 11px;border:1px solid var(--line);border-radius:6px;color:var(--ink);text-decoration:none;font-variant-numeric:tabular-nums;transition:background .2s,border-color .2s,color .2s}
+.price-rows-opts a small{color:var(--muted);font-size:.8rem}
+.price-rows-opts a:hover,.price-rows-opts a:focus-visible{background:var(--jade);border-color:var(--jade);color:#fff}
+@media (max-width:820px){.price-rows li{grid-template-columns:1fr}.price-rows-opts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:520px){.price-rows-opts a{flex-direction:column;align-items:flex-start;gap:2px;padding:7px 9px}}
+.price-rows-opts a:hover small,.price-rows-opts a:focus-visible small{color:rgba(255,255,255,.8)}
 
 /* 05 Nagenieten */
 .reviews-section{display:grid;grid-template-columns:1.2fr .8fr;gap:80px;align-items:end;padding-top:104px;padding-bottom:64px}
@@ -469,8 +472,6 @@ a.button{text-decoration:none}
   .treatment-actions .button{padding:7px 9px;font-size:.74rem}
   .treatment-actions .text-link{font-size:.78rem}
   .choose-link{padding:22px}
-  .time-blocks li{grid-template-columns:minmax(0,1fr) 64px;gap:10px}
-  .time-blocks strong{font-size:1.05rem}
   .score-line strong{font-size:4.4rem}
   .booking-band{gap:32px}
   .page-hero{padding-top:56px;padding-bottom:40px}

@@ -66,7 +66,7 @@
 
   // Rustige motion: elementen komen zacht binnen als ze in beeld scrollen.
   const isPhone = window.matchMedia('(max-width: 700px)').matches;
-  const revealEls = qsa('main section:not(.hero) h2, .treatment-card, .time-blocks li, .package-card, .pass-card, .trust-media, .mat-photo, .gallery-item, .rest-strip img');
+  const revealEls = qsa('main section:not(.hero) h2, .treatment-card, .price-rows li, .package-card, .pass-card, .trust-media, .mat-photo, .gallery-item, .rest-strip img');
   if (isPhone) revealEls.splice(0, revealEls.length, ...revealEls.filter(el => !el.closest('.treatment-grid-swipe')));
   if ('IntersectionObserver' in window) {
     const groups = new Map();

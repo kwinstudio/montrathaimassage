@@ -251,15 +251,11 @@ function render(lang, key){
       </div>
     </section>`;
 
-  // Home, stap 04: prijs per tijdsblok, rechtstreeks uit de behandelingen
-  const blockPrices = [30, 60, 90, 120].map(m => {
-    const ps = treatments.flatMap(tr => (tr.durations || []).filter(d => d.minutes === m).map(d => d.price));
-    return ps.length ? {m, p: Math.min(...ps)} : null;
-  }).filter(Boolean);
+  // Home, stap 04: echte prijs per behandeling en duur (Treatwell is de bron). Elke prijs zet die massage in het Treatwell-mandje.
   const pricesPreview = () => `
     <section class="section section-pad tone-4" data-route-step="4">
       <div class="section-heading">${stepChapter('prices')}<h2>${esc(S.prices.title)}</h2><p>${esc(S.prices.text)}</p></div>
-      <ol class="time-blocks">${blockPrices.map(b => `<li style="--m:${b.m}"><span>${b.m} ${esc(S.prices.min)}</span><strong>${euro(b.p)}</strong></li>`).join('')}</ol>
+      <ul class="price-rows">${treatments.filter(tr => tr.durations?.length).map(tr => `<li><span class="price-rows-name">${esc(tr.shortName || tr.name)}</span><span class="price-rows-opts">${tr.durations.map(d => `<a href="${esc(twCart(tr, d))}" target="_blank" rel="noopener" class="js-book" style="--c:${[30,60,90,120].indexOf(d.minutes) + 1}" data-treatment="${esc(tr.id)}" data-minutes="${d.minutes}" aria-label="${esc(`${t.book}: ${tr.name}, ${d.minutes} ${t.minutes}, ${euro(d.price)}`)}"><small>${d.minutes} ${esc(S.prices.min)}</small><b>${euro(d.price)}</b></a>`).join('')}</span></li>`).join('')}</ul>
       <div class="section-more"><a class="button button-ghost" href="${P('prices')}">${esc(S.prices.all)} ${ARROW}</a></div>
     </section>`;
 
