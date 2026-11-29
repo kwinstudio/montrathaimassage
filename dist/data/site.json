@@ -97,9 +97,9 @@
     {
       "day": "Vrijdag",
       "dayIndex": 5,
-      "open": false,
-      "from": null,
-      "to": null
+      "open": true,
+      "from": "10:00",
+      "to": "20:00"
     },
     {
       "day": "Zaterdag",
