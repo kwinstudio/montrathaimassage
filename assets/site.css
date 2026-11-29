@@ -604,3 +604,19 @@ img.is-loaded{transition:opacity .6s ease,filter .9s ease,transform .9s var(--ea
 /* Regel met sterren onder de afspraakknop: lucht erboven, sterren even groot als de tekst en op één lijn */
 .booking-copy .microcopy{margin-top:18px;display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;line-height:1.3}
 .booking-copy .microcopy .stars{font-size:1em;line-height:1}
+
+/* ---------- Foto in het behandelvenster: hele foto in beeld, zelfde vorm als op de kaart (4:3) ---------- */
+.treatment-modal{width:min(1040px,calc(100vw - 28px))}
+.treatment-detail-grid{grid-template-columns:1fr 1fr;min-height:0;align-items:start}
+.treatment-detail-image{background:none;padding:28px 0 28px 28px;position:sticky;top:0}
+.treatment-detail-image img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r);background:#eee}
+.treatment-detail-copy{padding:34px 36px 30px}
+.treatment-detail-copy h2{font-size:clamp(1.8rem,3vw,2.5rem)}
+@media(max-width:700px){
+  .treatment-detail-shell{padding:0}
+  .treatment-detail-grid{grid-template-columns:1fr}
+  .treatment-detail-image{position:static;padding:0;height:auto}
+  .treatment-detail-image img{border-radius:0}
+  .treatment-detail-shell .modal-close{background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+  .treatment-detail-copy{padding:22px 16px 28px}
+}
