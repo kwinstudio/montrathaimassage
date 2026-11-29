@@ -48,7 +48,7 @@
       "heading": "7. Aansprakelijkheid en klachten",
       "text": [
         "Voor zover wettelijk toegestaan is Montra Thai Massage niet aansprakelijk voor schade die ontstaat doordat relevante informatie vooraf niet is gemeld.",
-        "Klachten kunnen binnen 7 dagen na de behandeling schriftelijk worden gemeld. Bij een geschil wordt eerst geprobeerd in overleg tot een oplossing te komen."
+        "Een klacht over een behandeling meld je zo snel mogelijk nadat je het probleem hebt gemerkt, bij voorkeur binnen twee maanden, via WhatsApp of e-mail. Bij een geschil wordt eerst geprobeerd in overleg tot een oplossing te komen."
       ]
     },
     {
@@ -60,33 +60,56 @@
   ],
   "privacy": [
     {
+      "heading": "Wie is verantwoordelijk?",
+      "text": [
+        "Montra Thai Massage, Stephensonstraat 2D, 2723 RN Zoetermeer, KvK 93738390, is verantwoordelijk voor de verwerking van persoonsgegevens zoals in deze verklaring beschreven. Vragen? Mail naar info@montrathaimassage.nl."
+      ]
+    },
+    {
       "heading": "Welke gegevens worden verwerkt?",
       "text": [
-        "Deze website heeft geen eigen accountomgeving. Boek je via Treatwell, dan verwerkt Treatwell de gegevens die je daar invult. Wanneer je via WhatsApp, telefoon of e-mail contact opneemt, worden de gegevens verwerkt die je zelf in dat contact deelt."
+        "Boek je via Treatwell, dan krijgt Montra van Treatwell je naam, contactgegevens en de gegevens van je afspraak.",
+        "Neem je contact op via WhatsApp of e-mail, dan verwerkt Montra je naam, telefoonnummer of e-mailadres en wat je in het bericht schrijft.",
+        "Vertel je iets over je gezondheid, bijvoorbeeld klachten, een zwangerschap of medicijnen, dan gebruikt Ratree dat alleen om de massage veilig op jou af te stemmen. Dit zijn bijzondere persoonsgegevens. Ze worden alleen verwerkt omdat jij ze zelf deelt en daar toestemming voor geeft.",
+        "Bij een bezoek aan de website verwerkt de hostingpartij technische gegevens, zoals je IP-adres, om de site te tonen en te beveiligen. De website gebruikt geen analytics, geen advertentiecookies en geen tracking."
       ]
     },
     {
-      "heading": "Waarvoor worden gegevens gebruikt?",
+      "heading": "Waarvoor en op welke grond?",
       "text": [
-        "Contactgegevens en afspraakgegevens worden gebruikt om vragen te beantwoorden, afspraakaanvragen te behandelen en de dienstverlening uit te voeren."
+        "Om je afspraak uit te voeren en je vragen te beantwoorden (uitvoering van de overeenkomst). Gezondheidsinformatie alleen met jouw uitdrukkelijke toestemming. Betaalgegevens en facturen voor de administratie, omdat de wet dat verplicht. Serverlogs van de website voor de veiligheid en werking van de site (gerechtvaardigd belang)."
       ]
     },
     {
-      "heading": "Externe diensten",
+      "heading": "Hoe lang worden gegevens bewaard?",
       "text": [
-        "Online boeken loopt via Treatwell; daarvoor gelden de voorwaarden en het privacybeleid van Treatwell. De boekingsagenda wordt van Treatwell geladen. WhatsApp en e-mail vallen onder de voorwaarden en privacyregels van de betreffende aanbieder. Google Maps wordt op deze website pas geladen nadat je bewust op ‘Kaart laden’ klikt."
+        "Niet langer dan nodig. Berichten en afspraakgegevens worden uiterlijk twee jaar na je laatste afspraak verwijderd. Gezondheidsinformatie wordt verwijderd zodra die niet meer nodig is, of eerder als je daarom vraagt. Financiële gegevens worden zeven jaar bewaard, omdat de belastingwet dat verplicht."
+      ]
+    },
+    {
+      "heading": "Met wie worden gegevens gedeeld?",
+      "text": [
+        "Montra verkoopt geen gegevens. Gegevens komen alleen bij partijen die nodig zijn voor de dienstverlening: Treatwell (online boeken), Vercel (hosting van de website), WhatsApp en de e-mailprovider (berichten) en Google Maps (alleen als je zelf op ‘Kaart laden’ klikt). Voor de gegevens die je bij Treatwell of WhatsApp invult, geldt ook het privacybeleid van die partij. Sommige van deze partijen verwerken gegevens buiten de Europese Unie. Dat gebeurt alleen met de wettelijke waarborgen, zoals het EU-VS Data Privacy Framework of standaardcontractbepalingen van de Europese Commissie."
       ]
     },
     {
       "heading": "Cookies",
       "text": [
-        "De website plaatst bij het openen geen marketingcookies. Kies je zelf een taal, dan onthoudt een klein functioneel cookie die keuze. Externe inhoud kan pas na jouw actie gegevens of cookies van de externe aanbieder laden."
+        "De website zelf plaatst geen tracking- of advertentiecookies. Kies je een taal, dan onthoudt een functioneel cookie (montra_lang) die keuze voor een jaar. Daarvoor is geen toestemming nodig.",
+        "De boekingsagenda komt van Treatwell. Die wordt geladen op de contactpagina en wanneer je op ‘Afspraak maken’ klikt. Treatwell kan daarbij eigen cookies gebruiken; zie het cookiebeleid van Treatwell. Google Maps wordt pas geladen nadat je bewust op ‘Kaart laden’ klikt."
       ]
     },
     {
-      "heading": "Vragen over privacy",
+      "heading": "Jouw rechten",
       "text": [
-        "Voor vragen over persoonsgegevens kun je contact opnemen via info@montrathaimassage.nl."
+        "Je mag vragen welke gegevens Montra van je heeft, ze laten verbeteren of verwijderen, de verwerking laten beperken, bezwaar maken, je gegevens laten overdragen en een gegeven toestemming intrekken. Mail daarvoor naar info@montrathaimassage.nl. Je krijgt binnen een maand antwoord.",
+        "Ben je niet tevreden over hoe Montra met je gegevens omgaat, dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens (autoriteitpersoonsgegevens.nl)."
+      ]
+    },
+    {
+      "heading": "Beveiliging en wijzigingen",
+      "text": [
+        "Montra gaat zorgvuldig met je gegevens om en bewaart ze alleen op beveiligde apparaten en accounts. Deze verklaring kan veranderen; de nieuwste versie staat altijd op deze pagina. Laatst bijgewerkt: 29 november 2026."
       ]
     }
   ]

@@ -203,7 +203,7 @@
         "heading": "7. Liability and complaints",
         "text": [
           "To the extent permitted by law, Montra Thai Massage is not liable for damage caused by relevant information not being reported in advance.",
-          "Complaints can be submitted in writing within 7 days of the treatment. In the event of a dispute, we will first try to reach a solution together."
+          "Please report a complaint about a treatment as soon as possible after you notice the problem, preferably within two months, by WhatsApp or email. In the event of a dispute, we will first try to reach a solution together."
         ]
       },
       {
@@ -221,33 +221,56 @@
     ],
     "privacy": [
       {
+        "heading": "Who is responsible?",
+        "text": [
+          "Montra Thai Massage, Stephensonstraat 2D, 2723 RN Zoetermeer, the Netherlands, Chamber of Commerce (KvK) 93738390, is responsible for processing personal data as described in this statement. Questions? Email info@montrathaimassage.nl."
+        ]
+      },
+      {
         "heading": "What data is processed?",
         "text": [
-          "This website has no account area of its own. When you book through Treatwell, Treatwell processes the details you enter there. When you contact us via WhatsApp, phone or email, the details you share in that contact are processed."
+          "If you book through Treatwell, Montra receives your name, contact details and appointment details from Treatwell.",
+          "If you contact Montra by WhatsApp or email, Montra processes your name, phone number or email address and what you write in your message.",
+          "If you share something about your health, such as complaints, a pregnancy or medication, Ratree only uses it to adapt the massage safely to you. This is special category data. It is only processed because you share it yourself and consent to it.",
+          "When you visit the website, the hosting provider processes technical data such as your IP address to serve and secure the site. The website uses no analytics, no advertising cookies and no tracking."
         ]
       },
       {
-        "heading": "What is the data used for?",
+        "heading": "Why, and on what legal basis?",
         "text": [
-          "Contact and appointment details are used to answer questions, handle appointment requests and provide the service."
+          "To carry out your appointment and answer your questions (performance of a contract). Health information only with your explicit consent. Payment records and invoices for the accounts, because the law requires it. Website server logs for the security and operation of the site (legitimate interest)."
         ]
       },
       {
-        "heading": "External services",
+        "heading": "How long is data kept?",
         "text": [
-          "WhatsApp and email are subject to the terms and privacy rules of the respective provider. Google Maps is only loaded on this website after you deliberately click ‘Load map’."
+          "No longer than necessary. Messages and appointment details are deleted no later than two years after your last appointment. Health information is deleted as soon as it is no longer needed, or earlier if you ask. Financial records are kept for seven years, as Dutch tax law requires."
+        ]
+      },
+      {
+        "heading": "Who is data shared with?",
+        "text": [
+          "Montra does not sell data. Data only goes to parties needed for the service: Treatwell (online booking), Vercel (website hosting), WhatsApp and the email provider (messages) and Google Maps (only when you click ‘Load map’). For data you enter at Treatwell or WhatsApp, their privacy policies also apply. Some of these parties process data outside the European Union. That only happens with the legal safeguards in place, such as the EU-US Data Privacy Framework or the European Commission's standard contractual clauses."
         ]
       },
       {
         "heading": "Cookies",
         "text": [
-          "The website does not place marketing cookies when you open it. If you choose a language yourself, a small functional cookie remembers that choice. External content can only load data or cookies from the external provider after your action."
+          "The website itself places no tracking or advertising cookies. If you choose a language, a functional cookie (montra_lang) remembers that choice for one year. No consent is needed for this.",
+          "The booking calendar comes from Treatwell. It loads on the contact page and when you click ‘Book’. Treatwell may use its own cookies; see Treatwell's cookie policy. Google Maps only loads after you click ‘Load map’."
         ]
       },
       {
-        "heading": "Privacy questions",
+        "heading": "Your rights",
         "text": [
-          "Online booking runs through Treatwell; their terms and privacy policy apply to it. The booking calendar is loaded from Treatwell. WhatsApp and email are subject to the terms and privacy rules of the respective provider. Google Maps is only loaded on this website after you deliberately click ‘Load map’."
+          "You can ask which data Montra holds about you, have it corrected or deleted, restrict processing, object, receive your data in a portable form and withdraw consent you gave. Email info@montrathaimassage.nl. You will get a reply within one month.",
+          "If you are not happy with how Montra handles your data, you can file a complaint with the Dutch Data Protection Authority (Autoriteit Persoonsgegevens, autoriteitpersoonsgegevens.nl)."
+        ]
+      },
+      {
+        "heading": "Security and changes",
+        "text": [
+          "Montra handles your data with care and only keeps it on secured devices and accounts. This statement may change; the latest version is always on this page. Last updated: 29 November 2026."
         ]
       }
     ]

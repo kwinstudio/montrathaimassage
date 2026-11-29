@@ -65,6 +65,16 @@
   ],
   "redirects": [
     {
+      "source": "/algemene_voorwaarden",
+      "destination": "/privacy-en-voorwaarden#voorwaarden",
+      "permanent": true
+    },
+    {
+      "source": "/algemene_voorwaarden/",
+      "destination": "/privacy-en-voorwaarden#voorwaarden",
+      "permanent": true
+    },
+    {
       "source": "/",
       "has": [
         {

@@ -57,6 +57,14 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://montrathaimassage.nl/privacy-en-voorwaarden</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://montrathaimassage.nl/privacy-en-voorwaarden"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://montrathaimassage.nl/en/privacy-and-terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://montrathaimassage.nl/privacy-en-voorwaarden"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://montrathaimassage.nl/en</loc>
     <xhtml:link rel="alternate" hreflang="nl" href="https://montrathaimassage.nl/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://montrathaimassage.nl/en"/>
@@ -109,6 +117,14 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://montrathaimassage.nl/contact"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://montrathaimassage.nl/en/contact"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://montrathaimassage.nl/contact"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://montrathaimassage.nl/en/privacy-and-terms</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://montrathaimassage.nl/privacy-en-voorwaarden"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://montrathaimassage.nl/en/privacy-and-terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://montrathaimassage.nl/privacy-en-voorwaarden"/>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>

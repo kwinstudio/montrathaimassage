@@ -38,6 +38,8 @@ const LANGS = {
 };
 
 const PAGE_KEYS = ['home', 'treatments', 'choice', 'prices', 'about', 'reviews', 'contact'];
+// Pagina's die niet in het menu staan maar wel gebouwd worden (en in de sitemap komen).
+const EXTRA_KEYS = ['legal'];
 // De volgorde van een bezoek: ontmoeten → kiezen → behandelen → afrekenen → nagenieten → afspraak.
 const ROUTE = ['about', 'choice', 'treatments', 'prices', 'reviews', 'contact'];
 const pagePath = (lang, key) => {
@@ -373,6 +375,19 @@ function render(lang, key){
       <div class="map-card"><div class="map-placeholder" data-map><div><span class="map-icon">${PIN}</span><h3>${esc(streetAddress)}</h3><p>${esc(postalCity)}</p><button class="button button-primary" data-load-map>${esc(t.loadMap)}</button><small>${esc(t.mapNote)}</small></div></div></div>
     </section>`;
 
+  /* ---------- privacy, voorwaarden en bedrijfsgegevens: één pagina met ankers ---------- */
+  const legalHtml = (list) => list.map(s => `<section><h3>${esc(s.heading)}</h3>${s.text.map(p=>`<p>${esc(p)}</p>`).join('')}</section>`).join('');
+  const legalIds = lang === 'nl' ? {privacy: 'privacy', terms: 'voorwaarden', cancellation: 'annuleren', business: 'bedrijfsgegevens'} : {privacy: 'privacy', terms: 'terms', cancellation: 'cancellations', business: 'company-details'};
+  const legalHref = (k) => `${P('legal')}#${legalIds[k]}`;
+  const businessHtml = `<section><p><strong>Montra Thai Massage</strong><br>${esc(site.address)}<br>WhatsApp: ${esc(site.phoneDisplay)}<br>${esc(t.email)}: <a href="mailto:${esc(site.email)}">${esc(site.email)}</a><br>${esc(t.kvk)}: ${esc(site.kvk)}</p></section><section><h3>${esc(t.serviceHeading)}</h3><p>${esc(t.serviceText)}</p></section>`;
+  const legalPage = () => `
+    <section class="legal-page section-pad section-tight-top">
+      <nav class="legal-toc" aria-label="${esc(page.nav)}">${Object.entries(t.legalTitles).map(([k, v]) => `<a href="#${legalIds[k]}">${esc(v)}</a>`).join('')}</nav>
+      ${Object.keys(t.legalTitles).map(k => [k, {business: businessHtml, privacy: legalHtml(legal.privacy), terms: legalHtml(legal.terms), cancellation: t.cancellationHtml}[k]]).map(([k, html]) => `<article class="legal-block" id="${legalIds[k]}"><h2>${esc(t.legalTitles[k])}</h2><div class="legal-content">${html}</div></article>`).join('')}
+    </section>`;
+  const notFoundLinks = () => `
+    <section class="legal-page section-pad section-tight-top"><nav class="legal-toc" aria-label="${esc(t.footerNavAria)}">${PAGE_KEYS.map(k => `<a href="${P(k)}">${esc(k === 'home' ? S.home : t.pages[k].nav)}</a>`).join('')}</nav></section>`;
+
   /* ---------- pagina-inhoud ---------- */
   const body = {
     home: () => homeHero() + aboutSection({teaser: true}) + chooseSection() + treatmentsSection({preview: true}) + ribbon() + matSection() + ribbon() + pricesPreview() + reviewsSection() + restGallery() + faqSection() + bookingBand(),
@@ -381,13 +396,14 @@ function render(lang, key){
     prices: () => pageHero(page) + pricesSection() + nextStep() + bookingBand(),
     about: () => aboutSection() + gallerySection() + nextStep() + bookingBand(),
     reviews: () => reviewsSection({main: true}) + gallerySection() + nextStep() + bookingBand(),
-    contact: () => pageHero(page) + bookSection() + contactSection() + faqSection()
+    contact: () => pageHero(page) + bookSection() + contactSection() + faqSection(),
+    legal: () => pageHero(page) + legalPage(),
+    notfound: () => pageHero(page) + notFoundLinks()
   }[key]();
 
   const routeProgress = key === 'home' ? 0 : (stepIndex + 1) / ROUTE.length;
   const routeLink = (k, i) => `<li class="${i < stepIndex ? 'is-past' : ''}${k === key ? ' is-current' : ''}" data-route="${i + 1}"><a href="${P(k)}"${k === key ? ' aria-current="page"' : ''}><span class="route-label">${esc(t.pages[k].nav)}</span></a></li>`;
   const navLink = (k, label) => `<a href="${P(k)}"${k === key ? ' aria-current="page"' : ''}>${esc(label ?? t.pages[k].nav)}</a>`;
-  const legalHtml = (list) => list.map(s => `<section><h3>${esc(s.heading)}</h3>${s.text.map(p=>`<p>${esc(p)}</p>`).join('')}</section>`).join('');
 
   // Structured data als één @graph: bedrijf, website, pagina, kruimelpad, diensten en FAQ.
   const base = canonicalBase.replace(/\/$/, '');
@@ -458,7 +474,10 @@ function render(lang, key){
   <link rel="alternate" hreflang="nl" href="${esc(urlFor('nl', key))}">
   <link rel="alternate" hreflang="en" href="${esc(urlFor('en', key))}">
   <link rel="alternate" hreflang="x-default" href="${esc(urlFor('nl', key))}">
-  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="robots" content="${key === 'notfound' ? 'noindex,follow' : 'index,follow,max-image-preview:large'}">
+  <link rel="icon" href="/assets/icons/favicon-48.png" sizes="48x48" type="image/png">
+  <link rel="icon" href="/assets/icons/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="${esc(site.businessName)}">
   <meta name="twitter:card" content="summary_large_image">
@@ -501,7 +520,7 @@ function render(lang, key){
   </main>
 
   <div class="ribbon ribbon-footer" aria-hidden="true"></div>
-  <footer class="site-footer section-pad"><div class="footer-brand"><div><strong>Montra Thai Massage</strong><p>${esc(site.address)}</p></div></div><nav class="footer-nav" aria-label="${esc(t.footerNavAria)}">${PAGE_KEYS.map(k => navLink(k)).join('')}</nav><div class="footer-links">${Object.entries(t.legalTitles).map(([k, v]) => `<button data-legal="${k}">${esc(v)}</button>`).join('')}</div><div class="footer-bottom"><span>© 2026 Montra Thai Massage</span><span>${esc(site.noEroticText)}</span></div></footer>
+  <footer class="site-footer section-pad"><div class="footer-brand"><div><strong>Montra Thai Massage</strong><p>${esc(site.address)}<br>${esc(t.kvk)} ${esc(site.kvk)} · <a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p></div></div><nav class="footer-nav" aria-label="${esc(t.footerNavAria)}">${PAGE_KEYS.map(k => navLink(k)).join('')}</nav><div class="footer-links">${Object.entries(t.legalTitles).map(([k, v]) => `<a href="${legalHref(k)}">${esc(v)}</a>`).join('')}</div><div class="footer-bottom"><span>© 2026 Montra Thai Massage</span><span>${esc(site.noEroticText)}</span></div></footer>
 
   <div class="mobile-sticky"><a class="button button-book js-book" href="${esc(site.treatwell.bookingUrl)}" target="_blank" rel="noopener">${esc(t.book)} ${ARROW}</a><small><span class="stars" aria-hidden="true">★★★★★</span> ${esc(proof)}</small></div>
 
@@ -519,12 +538,6 @@ function render(lang, key){
     </div>
   </dialog>
 
-  <dialog class="modal legal-modal" id="legal-modal" aria-labelledby="legal-title"><div class="modal-shell legal-shell"><button class="modal-close" data-close aria-label="${esc(t.close)}">×</button><div class="modal-head"><span class="eyebrow">${esc(t.legalEyebrow)}</span><h2 id="legal-title"></h2></div><div class="legal-content" id="legal-content"></div></div></dialog>
-
-  <template id="terms-template">${legalHtml(legal.terms)}</template>
-  <template id="privacy-template">${legalHtml(legal.privacy)}</template>
-  <template id="cancellation-template">${t.cancellationHtml}</template>
-  <template id="business-template"><section><h3>${esc(t.businessHeading)}</h3><p><strong>Montra Thai Massage</strong><br>${esc(site.address)}<br>WhatsApp: ${esc(site.phoneDisplay)}<br>${esc(t.email)}: ${esc(site.email)}<br>${esc(t.kvk)}: ${esc(site.kvk)}</p></section><section><h3>${esc(t.serviceHeading)}</h3><p>${esc(t.serviceText)}</p></section></template>
   <script id="site-data" type="application/json">${runtimeData}</script>
   <script>document.documentElement.classList.replace('no-js','js')</script>
   <script src="/assets/site.js?v=${JS_V}" defer></script>
@@ -539,7 +552,7 @@ fs.rmSync(path.join(root,'dist'), {recursive:true, force:true});
 fs.mkdirSync(path.join(root,'dist','assets'), {recursive:true});
 const written = [];
 for (const lang of Object.keys(LANGS)) {
-  for (const key of PAGE_KEYS) {
+  for (const key of [...PAGE_KEYS, ...EXTRA_KEYS]) {
     const rel = pagePath(lang, key).replace(/^\//, '');
     const file = path.join(root, 'dist', rel, 'index.html');
     fs.mkdirSync(path.dirname(file), {recursive:true});
@@ -548,9 +561,13 @@ for (const lang of Object.keys(LANGS)) {
   }
 }
 
+// 404: Vercel toont dist/404.html bij een onbekende URL. Engelse variant op /en/404.
+fs.writeFileSync(path.join(root,'dist','404.html'), render('nl', 'notfound'));
+fs.writeFileSync(path.join(root,'dist','en','404.html'), render('en', 'notfound'));
+
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${Object.keys(LANGS).flatMap(lang => PAGE_KEYS.map(key => `  <url>
+${Object.keys(LANGS).flatMap(lang => [...PAGE_KEYS, ...EXTRA_KEYS].map(key => `  <url>
     <loc>${urlFor(lang, key)}</loc>
     <xhtml:link rel="alternate" hreflang="nl" href="${urlFor('nl', key)}"/>
     <xhtml:link rel="alternate" hreflang="en" href="${urlFor('en', key)}"/>
@@ -605,6 +622,7 @@ ${enPages}
 fs.copyFileSync(path.join(root,'assets','site.css'), path.join(root,'dist','assets','site.css'));
 fs.copyFileSync(path.join(root,'assets','site.js'), path.join(root,'dist','assets','site.js'));
 fs.cpSync(path.join(root,'assets','fonts'), path.join(root,'dist','assets','fonts'), {recursive:true});
+fs.cpSync(path.join(root,'assets','icons'), path.join(root,'dist','assets','icons'), {recursive:true});
 const imageDir = path.join(root,'assets','images');
 if (fs.existsSync(imageDir)) fs.cpSync(imageDir, path.join(root,'dist','assets','images'), {recursive:true});
 fs.copyFileSync(path.join(root,'robots.txt'), path.join(root,'dist','robots.txt'));

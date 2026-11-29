@@ -334,6 +334,22 @@
         "eyebrow": "Contact & locatie",
         "h1": "Boek je massage in Zoetermeer.",
         "lead": "Kies hieronder je behandeling en een vrije tijd. Een vraag over je klachten of een cadeaubon? Stuur Ratree een WhatsApp."
+      },
+      "legal": {
+        "slug": "privacy-en-voorwaarden",
+        "nav": "Privacy & voorwaarden",
+        "title": "Privacy, voorwaarden en bedrijfsgegevens | Montra Thai Massage",
+        "description": "Privacyverklaring, cookies, algemene voorwaarden, annuleren en bedrijfsgegevens van Montra Thai Massage in Zoetermeer.",
+        "h1": "Privacy, voorwaarden en bedrijfsgegevens",
+        "lead": "Alles wat je over je afspraak, je gegevens en Montra als bedrijf moet weten, op één pagina."
+      },
+      "notfound": {
+        "slug": "404",
+        "nav": "404",
+        "title": "Pagina niet gevonden | Montra Thai Massage",
+        "description": "Deze pagina bestaat niet (meer).",
+        "h1": "Deze pagina bestaat niet (meer).",
+        "lead": "Misschien is de link oud. Kies hieronder waar je heen wilt."
       }
     },
     "story": {
@@ -782,6 +798,22 @@
         "eyebrow": "Contact & location",
         "h1": "Book your massage in Zoetermeer.",
         "lead": "Pick your treatment and a free time below. A question about your complaints or a gift voucher? Send Ratree a WhatsApp."
+      },
+      "legal": {
+        "slug": "privacy-and-terms",
+        "nav": "Privacy & terms",
+        "title": "Privacy, terms and company details | Montra Thai Massage",
+        "description": "Privacy statement, cookies, terms and conditions, cancellations and company details of Montra Thai Massage in Zoetermeer.",
+        "h1": "Privacy, terms and company details",
+        "lead": "Everything you need to know about your appointment, your data and Montra as a business, on one page."
+      },
+      "notfound": {
+        "slug": "404",
+        "nav": "404",
+        "title": "Page not found | Montra Thai Massage",
+        "description": "This page does not exist (anymore).",
+        "h1": "This page does not exist (anymore).",
+        "lead": "The link may be out of date. Choose where you want to go below."
       }
     },
     "story": {
