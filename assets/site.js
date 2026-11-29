@@ -105,56 +105,39 @@
   const activeTreatments = treatments.filter(t => t.active);
 
   /* ---------- Online boeken via Treatwell ----------
-     Het widgetscript laadt pas als iemand richting een afspraakknop gaat (of op de contactpagina).
-     Lukt laden niet, dan gaat de bezoeker gewoon naar de Treatwell-boekpagina. */
+     Afspraakknoppen openen de Treatwell-agenda in een venster op de site (iframe, pas geladen bij de eerste klik).
+     Op de contactpagina staat de agenda al in de pagina: daar scrolt de knop ernaartoe.
+     Zonder JavaScript, of met ctrl/cmd-klik, is het een gewone link naar Treatwell. */
   const TW = site.treatwell || {};
-  const TW_JS = 'https://widget.treatwell.nl/common/venue-menu/javascript/widget-button.js?v1';
-  const TW_CSS = 'https://widget.treatwell.nl/common/venue-menu/css/widget-button.css';
-  let twLoading = null;
-  function loadTreatwell(){
-    if (window.wahanda?.openOnlineBookingWidget) return Promise.resolve();
-    if (twLoading) return twLoading;
-    if (!document.querySelector(`link[href="${TW_CSS}"]`)) {
-      const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = TW_CSS; l.media = 'screen'; document.head.appendChild(l);
-    }
-    twLoading = new Promise((resolve, reject) => {
-      const done = () => window.wahanda?.openOnlineBookingWidget ? resolve() : reject();
-      const existing = document.querySelector(`script[src="${TW_JS}"]`);
-      if (existing) { existing.addEventListener('load', done); existing.addEventListener('error', reject); }
-      else { const sc = document.createElement('script'); sc.src = TW_JS; sc.async = true; sc.onload = done; sc.onerror = reject; document.head.appendChild(sc); }
-      setTimeout(reject, 6000);
-    });
-    twLoading.catch(() => { twLoading = null; });
-    return twLoading;
-  }
+  const bookModal = qs('#book-modal');
+  const twSrc = (campaign) => `${TW.widgetUrl}?utm_source=widget&utm_medium=partners&utm_campaign=${campaign}`;
   function openBooking(){
     const inline = qs('[data-book-inline]');
     if (inline) { inline.scrollIntoView({behavior: 'smooth', block: 'start'}); return; }
-    loadTreatwell()
-      .then(() => window.wahanda.openOnlineBookingWidget(TW.widgetUrl))
-      .catch(() => { window.location.href = TW.bookingUrl; });
+    if (!bookModal) { window.location.href = TW.bookingUrl; return; }
+    const frame = qs('#book-frame', bookModal);
+    if (!frame.getAttribute('src')) frame.src = twSrc('website_booknow');
+    bookModal.showModal();
+    document.body.classList.add('modal-open');
   }
-  qsa('.js-book').forEach(el => {
-    ['pointerenter', 'focus', 'touchstart'].forEach(ev => el.addEventListener(ev, () => { loadTreatwell().catch(() => {}); }, {once: true, passive: true}));
-    el.addEventListener('click', e => {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; // nieuw tabblad mag gewoon
-      e.preventDefault();
-      openBooking();
-    });
-  });
+  qsa('.js-book').forEach(el => el.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; // nieuw tabblad mag gewoon
+    e.preventDefault();
+    openBooking();
+  }));
 
   // Contactpagina: de agenda staat in de pagina. Maakt het Treatwell-script geen iframe, dan zetten we hem er zelf in.
   const twInline = qs('#wahanda-online-booking-widget-iframe');
   if (twInline) {
     window.addEventListener('load', () => setTimeout(() => {
       if (twInline.querySelector('iframe')) return;
-      twInline.innerHTML = `<iframe title="${qs('[data-book-inline] h2')?.textContent || 'Treatwell'}" src="${TW.widgetUrl}" loading="lazy"></iframe>`;
+      twInline.innerHTML = `<iframe title="${qs('[data-book-inline] h2')?.textContent || 'Treatwell'}" src="${twSrc('website_embed')}" loading="lazy"></iframe>`;
     }, 2500));
   }
 
   qsa('[data-close]').forEach(btn => btn.addEventListener('click', () => { btn.closest('dialog')?.close(); document.body.classList.remove('modal-open'); }));
-  [legalModal, treatmentModal].forEach(d => d.addEventListener('click', e => { if(e.target === d){ d.close(); document.body.classList.remove('modal-open'); }}));
-  [legalModal, treatmentModal].forEach(d => d.addEventListener('close', () => document.body.classList.remove('modal-open')));
+  [legalModal, treatmentModal, bookModal].filter(Boolean).forEach(d => d.addEventListener('click', e => { if(e.target === d){ d.close(); document.body.classList.remove('modal-open'); }}));
+  [legalModal, treatmentModal, bookModal].filter(Boolean).forEach(d => d.addEventListener('close', () => document.body.classList.remove('modal-open')));
 
   function openTreatmentDetail(id){
     const t = activeTreatments.find(x => x.id === id);

@@ -338,6 +338,12 @@ a.button{text-decoration:none}
 .modal-shell{position:relative;padding:38px;overflow:auto;max-height:90vh}
 .modal-close{position:absolute;right:16px;top:14px;width:40px;height:40px;border:0;border-radius:50%;background:var(--plum-tint);font-size:24px;line-height:1;cursor:pointer;z-index:2}
 .modal-head{padding-right:44px;margin-bottom:24px}
+.book-modal{width:min(1000px,calc(100vw - 24px));height:90vh}
+.book-shell{display:flex;flex-direction:column;height:100%;padding:24px 24px 16px;overflow:hidden}
+.book-modal-head{padding-right:48px;margin-bottom:14px}
+.book-modal-head h2{font-size:1.5rem;margin:6px 0 0}
+#book-frame{flex:1;width:100%;border:0;border-radius:var(--r);box-shadow:0 0 0 1px var(--line);background:#fff}
+.book-shell .book-fallback{grid-column:auto;margin:12px 0 0}
 .modal-head h2{font-size:2.2rem;margin-bottom:10px}
 .modal-head p{color:var(--muted);margin:0}
 .form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
@@ -467,6 +473,7 @@ a.button{text-decoration:none}
   .mobile-sticky small{display:block;text-align:center;font-size:.74rem;color:var(--muted);margin-top:5px}
   .modal{width:100vw;max-width:none;max-height:94vh;border-radius:12px 12px 0 0;margin:auto 0 0 0}
   .modal-shell{padding:28px 16px 28px;max-height:94vh}
+  .book-modal{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0}.book-shell{padding:16px 12px 12px;max-height:none}
   .modal-head h2{font-size:1.8rem}
   .form-grid{grid-template-columns:1fr}
   .form-grid .full{grid-column:auto}
