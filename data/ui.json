@@ -461,7 +461,8 @@
     },
     "whatsappQuestion": "Vraag via WhatsApp",
     "bookOnline": "Online boeken",
-    "priceHint": "Klik op een prijs en die massage staat meteen klaar in de agenda."
+    "priceHint": "Klik op een prijs en die massage staat meteen klaar in de agenda.",
+    "vat": "Btw-id"
   },
   "en": {
     "htmlLang": "en",
@@ -925,6 +926,7 @@
     },
     "whatsappQuestion": "Ask via WhatsApp",
     "bookOnline": "Book online",
-    "priceHint": "Click a price and that massage is ready in the booking calendar."
+    "priceHint": "Click a price and that massage is ready in the booking calendar.",
+    "vat": "VAT ID"
   }
 }
