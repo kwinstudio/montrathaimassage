@@ -660,3 +660,5 @@ fs.mkdirSync(path.join(root,'dist','motion-demo'), {recursive:true});
 fs.copyFileSync(path.join(root,'demo','motion-demo.html'), path.join(root,'dist','motion-demo','index.html'));
 fs.mkdirSync(path.join(root,'dist','hero-tekst'), {recursive:true});
 fs.copyFileSync(path.join(root,'demo','hero-tekst.html'), path.join(root,'dist','hero-tekst','index.html'));
+fs.mkdirSync(path.join(root,'dist','hero-tekst-2'), {recursive:true});
+fs.copyFileSync(path.join(root,'demo','hero-tekst-2.html'), path.join(root,'dist','hero-tekst-2','index.html'));
