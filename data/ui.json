@@ -99,7 +99,7 @@
     "hoursEyebrow": "Openingstijden",
     "hoursNote": "Kom op afspraak. Online boeken kan altijd, ook buiten openingstijden.",
     "loadMap": "Kaart laden",
-    "mapNote": "Google Maps wordt pas geladen na jouw keuze.",
+    "mapNote": "Google Maps laadt alleen als je daar toestemming voor geeft.",
     "mapTitle": "Google Maps locatie Montra Thai Massage",
     "legalTitles": {
       "terms": "Algemene voorwaarden",
@@ -488,7 +488,16 @@
     "vat": "Btw-id",
     "followOn": "Montra op {name} (opent in een nieuw tabblad)",
     "followAria": "Volg Montra",
-    "agendaLoading": "Agenda van Treatwell wordt geladen"
+    "agendaLoading": "Agenda van Treatwell wordt geladen",
+    "consent": {
+      "title": "Google Maps op deze site",
+      "text": "Op de contactpagina staat een kaart van Google Maps. Google kan daarbij cookies plaatsen. Mag de kaart meteen laden?",
+      "accept": "Ja, kaart laden",
+      "decline": "Nee, liever niet",
+      "more": "Meer in de privacyverklaring",
+      "settings": "Cookie-instellingen",
+      "aria": "Toestemming voor cookies"
+    }
   },
   "en": {
     "htmlLang": "en",
@@ -590,7 +599,7 @@
     "hoursEyebrow": "Opening hours",
     "hoursNote": "Appointments only. You can book online any time, also outside opening hours.",
     "loadMap": "Load map",
-    "mapNote": "Google Maps only loads once you choose to.",
+    "mapNote": "Google Maps only loads with your permission.",
     "mapTitle": "Google Maps location of Montra Thai Massage",
     "legalTitles": {
       "terms": "Terms and conditions",
@@ -979,6 +988,15 @@
     "vat": "VAT ID",
     "followOn": "Montra on {name} (opens in a new tab)",
     "followAria": "Follow Montra",
-    "agendaLoading": "Loading the Treatwell calendar"
+    "agendaLoading": "Loading the Treatwell calendar",
+    "consent": {
+      "title": "Google Maps on this site",
+      "text": "The contact page shows a Google Maps map. Google may place cookies when it loads. Can the map load straight away?",
+      "accept": "Yes, load the map",
+      "decline": "No thanks",
+      "more": "More in the privacy statement",
+      "settings": "Cookie settings",
+      "aria": "Cookie consent"
+    }
   }
 }

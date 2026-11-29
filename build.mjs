@@ -539,8 +539,13 @@ function render(lang, key){
   </main>
 
   <div class="ribbon ribbon-footer" aria-hidden="true"></div>
-  <footer class="site-footer section-pad"><div class="footer-brand"><div><strong>Montra Thai Massage</strong><p>${esc(site.address)}<br>${esc(t.kvk)} ${esc(site.kvk)}${site.vatId ? ` · ${esc(t.vat)} ${esc(site.vatId)}` : ''}<br><a href="tel:+${site.phoneInternational}">${esc(site.phoneDisplay)}</a> · <a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p></div>${socialIcons('footer-follow')}</div><nav class="footer-nav" aria-label="${esc(t.footerNavAria)}">${PAGE_KEYS.map(k => navLink(k)).join('')}</nav><div class="footer-links">${Object.entries(t.legalTitles).map(([k, v]) => `<a href="${legalHref(k)}">${esc(v)}</a>`).join('')}</div><div class="footer-bottom"><span>© 2026 Montra Thai Massage</span><span>${esc(site.noEroticText)}</span></div></footer>
+  <footer class="site-footer section-pad"><div class="footer-brand"><div><strong>Montra Thai Massage</strong><p>${esc(site.address)}<br>${esc(t.kvk)} ${esc(site.kvk)}${site.vatId ? ` · ${esc(t.vat)} ${esc(site.vatId)}` : ''}<br><a href="tel:+${site.phoneInternational}">${esc(site.phoneDisplay)}</a> · <a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p></div>${socialIcons('footer-follow')}</div><nav class="footer-nav" aria-label="${esc(t.footerNavAria)}">${PAGE_KEYS.map(k => navLink(k)).join('')}</nav><div class="footer-links">${Object.entries(t.legalTitles).map(([k, v]) => `<a href="${legalHref(k)}">${esc(v)}</a>`).join('')}<button type="button" data-consent-open>${esc(t.consent.settings)}</button></div><div class="footer-bottom"><span>© 2026 Montra Thai Massage</span><span>${esc(site.noEroticText)}</span></div></footer>
 
+  <section class="consent" data-consent role="region" aria-label="${esc(t.consent.aria)}" hidden>
+    <strong>${esc(t.consent.title)}</strong>
+    <p>${esc(t.consent.text)} <a href="${legalHref('privacy')}">${esc(t.consent.more)}</a></p>
+    <div class="consent-actions"><button type="button" class="button button-primary" data-consent-choice="yes">${esc(t.consent.accept)}</button><button type="button" class="button button-ghost" data-consent-choice="no">${esc(t.consent.decline)}</button></div>
+  </section>
   <div class="mobile-sticky"><a class="button button-book js-book" href="${esc(site.treatwell.bookingUrl)}" target="_blank" rel="noopener">${esc(t.book)} ${ARROW}</a><small><span class="stars" aria-hidden="true">★★★★★</span> ${esc(proof)}</small></div>
 
 
