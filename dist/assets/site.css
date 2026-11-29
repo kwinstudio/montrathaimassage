@@ -126,6 +126,11 @@ main .ribbon{display:none}
 .hero .microcopy{color:rgba(255,255,255,.7)}
 .hero-facts{list-style:none;margin:0;padding:18px 0 0;display:flex;flex-wrap:wrap;gap:10px 34px;border-top:1px solid rgba(255,255,255,.22);font-size:.92rem;color:rgba(255,255,255,.88);animation:rise .9s .35s var(--ease) both}
 .hero-facts a{text-decoration:none;color:#fff;font-weight:600}
+/* Alles in de infobalk op één lijn: sterren even groot als de tekst en verticaal gecentreerd */
+.hero-facts{align-items:center}
+.hero-facts li{display:flex;align-items:center;line-height:1.3}
+.hero-facts li>a{display:inline-flex;align-items:center;gap:6px}
+.hero-facts .stars{font-size:1em;line-height:1;letter-spacing:.06em}
 .hero-facts a:hover{text-decoration:underline;text-underline-offset:4px}
 .hero-facts [data-open-today]:not(.is-set){display:none}
 .hero-facts [data-open-today]:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#59d18f;margin-right:8px;box-shadow:0 0 0 4px rgba(89,209,143,.18)}
