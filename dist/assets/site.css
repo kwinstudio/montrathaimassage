@@ -21,6 +21,9 @@ html{scroll-behavior:smooth}
 body{margin:0;color:var(--ink);background:#fff;font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
 body.modal-open{overflow:hidden}
 img{display:block;max-width:100%}
+/* <picture> (AVIF/WebP) mag de opmaak niet veranderen: de img gedraagt zich alsof hij er direct staat */
+picture{display:contents}
+picture>source{display:none}
 button,input,select,textarea{font:inherit;color:inherit}
 a{color:inherit}
 h1,h2,h3{font-family:var(--sans);font-weight:600;font-stretch:88%;letter-spacing:-.025em;margin:0}

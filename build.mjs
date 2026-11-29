@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 
 const root = process.cwd();
 const read = (p) => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'));
@@ -48,6 +49,76 @@ const canonicalBase = baseSite.seo.canonical;
 const urlFor = (lang, key) => new URL(pagePath(lang, key), canonicalBase).href;
 const absoluteUrl = (v) => /^https?:\/\//i.test(v) ? v : new URL(v, canonicalBase).href;
 
+/* ---------- snelle foto's ----------
+   Elke foto in assets/images krijgt kleinere AVIF- en WebP-versies in assets/images/opt/ (met een stukje hash in de naam,
+   zodat browsers ze een jaar mogen bewaren). De browser kiest zelf het formaat dat bij het scherm past.
+   Nieuwe foto (bijvoorbeeld via Pages CMS)? Die wordt bij de volgende build vanzelf omgezet.
+   Is sharp niet beschikbaar, dan gebruikt de build opt/manifest.json; ontbreekt een foto daar, dan valt hij terug op het origineel. */
+const IMG_DIR = path.join(root, 'assets', 'images');
+const OPT_DIR = path.join(IMG_DIR, 'opt');
+const MANIFEST = path.join(OPT_DIR, 'manifest.json');
+const IMG_WIDTHS = [320, 480, 800, 1200, 1600, 2400];
+const IMG_WIDTHS_FOR = {'logo-montra.png': [100, 160]};
+const IMAGES = await (async () => {
+  const prev = fs.existsSync(MANIFEST) ? JSON.parse(fs.readFileSync(MANIFEST, 'utf8')) : {};
+  if (!fs.existsSync(IMG_DIR)) return {};
+  let sharp = null;
+  try { sharp = (await import('sharp')).default; } catch { /* geen sharp: manifest gebruiken */ }
+  const files = fs.readdirSync(IMG_DIR).filter(f => /\.(jpe?g|png)$/i.test(f));
+  const out = {};
+  for (const f of files) {
+    const src = `/assets/images/${f}`;
+    const buf = fs.readFileSync(path.join(IMG_DIR, f));
+    const hash = crypto.createHash('sha1').update(buf).digest('hex').slice(0, 8);
+    const old = prev[src];
+    const ok = old && old.hash === hash && [...old.avif, ...old.webp].every(([, u]) => fs.existsSync(path.join(root, u.replace(/^\//, ''))));
+    if (ok) { out[src] = old; continue; }
+    if (!sharp) { console.warn(`! ${f}: geen geoptimaliseerde versies (sharp ontbreekt), origineel wordt gebruikt`); continue; }
+    fs.mkdirSync(OPT_DIR, {recursive: true});
+    const meta = await sharp(buf).metadata();
+    const turned = (meta.orientation || 1) >= 5;
+    const w = turned ? meta.height : meta.width, h = turned ? meta.width : meta.height;
+    const list = IMG_WIDTHS_FOR[f] || IMG_WIDTHS;
+    let widths = list.filter(x => x < w * 0.9); // geen versie die bijna even groot is als het origineel
+    if (!IMG_WIDTHS_FOR[f] && w <= 2400) widths.push(w);
+    if (!widths.length) widths = [w];
+    widths = [...new Set(widths)].sort((a, b) => a - b);
+    const base = f.replace(/\.[^.]+$/, '');
+    const entry = {hash, w, h, avif: [], webp: []};
+    for (const width of widths) {
+      const img = () => sharp(buf).rotate().resize({width, withoutEnlargement: true});
+      const a = `/assets/images/opt/${base}-${hash}-${width}.avif`;
+      const b = `/assets/images/opt/${base}-${hash}-${width}.webp`;
+      await img().avif({quality: 58, effort: 6, chromaSubsampling: '4:2:0'}).toFile(path.join(root, a.slice(1)));
+      await img().webp({quality: 80, effort: 6, smartSubsample: true}).toFile(path.join(root, b.slice(1)));
+      entry.avif.push([width, a]); entry.webp.push([width, b]);
+    }
+    out[src] = entry;
+    console.log(`  foto ${f}: ${widths.join(', ')} px`);
+  }
+  // Oude versies (van vervangen of verwijderde foto's) opruimen.
+  if (fs.existsSync(OPT_DIR)) {
+    const keep = new Set(Object.values(out).flatMap(e => [...e.avif, ...e.webp].map(([, u]) => path.basename(u))));
+    for (const f of fs.readdirSync(OPT_DIR)) if (f !== 'manifest.json' && !keep.has(f)) fs.rmSync(path.join(OPT_DIR, f));
+    fs.writeFileSync(MANIFEST, JSON.stringify(out, null, 1) + '\n');
+  }
+  return out;
+})();
+const srcset = (list) => list.map(([w, u]) => `${u} ${w}w`).join(', ');
+// <picture> met AVIF en WebP; het originele bestand blijft de terugval voor oude browsers.
+function pic(src, {alt = '', sizes = '100vw', cls = '', lazy = true, priority = false, id = ''} = {}){
+  const im = IMAGES[src];
+  const attrs = `${id ? ` id="${id}"` : ''}${cls ? ` class="${cls}"` : ''} src="${esc(src)}" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ''} decoding="async"${priority ? ' fetchpriority="high"' : ''}`;
+  if (!im) return `<img${attrs}>`;
+  return `<picture><source type="image/avif" srcset="${srcset(im.avif)}" sizes="${sizes}"><source type="image/webp" srcset="${srcset(im.webp)}" sizes="${sizes}"><img${attrs}></picture>`;
+}
+// Versienummer op css/js: verandert het bestand, dan verandert de link, dus browsers mogen het lang bewaren.
+const fileVersion = (rel) => crypto.createHash('sha1').update(fs.readFileSync(path.join(root, rel))).digest('hex').slice(0, 10);
+const CSS_V = fileVersion('assets/site.css');
+const JS_V = fileVersion('assets/site.js');
+// Lettertype staat op de eigen server (geen omweg via Google Fonts). font-display: swap = tekst meteen zichtbaar.
+const FONT_CSS = `@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-stretch:85% 100%;font-display:swap;src:url(/assets/fonts/instrument-sans-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-stretch:85% 100%;font-display:swap;src:url(/assets/fonts/instrument-sans-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}`;
+
 function render(lang, key){
   const {t, site, treatments, packages, legal} = LANGS[lang];
   const P = (k) => pagePath(lang, k);
@@ -57,6 +128,26 @@ function render(lang, key){
   const twTreatment = (tr) => tr?.treatwellId ? `${twMenu()}#serviceDetails=${tr.treatwellId}` : site.treatwell.bookingUrl;
   const twCart = (tr, d) => d?.treatwellOption ? `https://widget.treatwell.nl/availability?venueId=${site.treatwell.venueId}&proposedServices=${encodeURIComponent(JSON.stringify([{menuItemId: tr.treatwellId, optionIds: [d.treatwellOption]}]))}` : twTreatment(tr);
   const wa = (text) => `https://wa.me/${site.phoneInternational}?text=${encodeURIComponent(text)}`;
+  // Hero: staand op de telefoon, breed (hero-ratree-wide) vanaf 900px.
+  const heroWide = site.hero.image.endsWith('hero-ratree.jpg') ? IMAGES['/assets/images/hero-ratree-wide.jpg'] : null;
+  const heroIm = IMAGES[site.hero.image];
+  const HERO_SIZES_M = '(min-width: 900px) 100vw, 160vw';
+  const heroPicture = () => {
+    const wide = site.hero.image.endsWith('hero-ratree.jpg') ? (heroWide
+      ? `<source media="(min-width: 900px)" type="image/avif" srcset="${srcset(heroWide.avif)}" sizes="100vw"><source media="(min-width: 900px)" type="image/webp" srcset="${srcset(heroWide.webp)}" sizes="100vw">`
+      : '<source media="(min-width: 900px)" srcset="/assets/images/hero-ratree-wide.jpg">') : '';
+    const narrow = heroIm ? `<source type="image/avif" srcset="${srcset(heroIm.avif)}" sizes="${HERO_SIZES_M}"><source type="image/webp" srcset="${srcset(heroIm.webp)}" sizes="${HERO_SIZES_M}">` : '';
+    return `<picture>${wide}${narrow}<img class="hero-bg" src="${esc(site.hero.image)}" alt="${esc(site.hero.imageAlt)}" fetchpriority="high" decoding="async"></picture>`;
+  };
+  // Hero-foto al ophalen terwijl de css nog laadt (alleen AVIF; browsers zonder AVIF slaan dit over).
+  const heroPreload = [
+    heroWide ? `\n  <link rel="preload" as="image" type="image/avif" media="(min-width: 900px)" imagesrcset="${srcset(heroWide.avif)}" imagesizes="100vw" fetchpriority="high">` : '',
+    heroIm ? `\n  <link rel="preload" as="image" type="image/avif"${heroWide ? ' media="(max-width: 899.98px)"' : ''} imagesrcset="${srcset(heroIm.avif)}" imagesizes="${HERO_SIZES_M}" fetchpriority="high">` : ''
+  ].join('');
+  const logo = IMAGES['/assets/images/logo-montra.png'];
+  const logoImg = logo
+    ? `<picture><source type="image/avif" srcset="${srcset(logo.avif)}" sizes="60px"><source type="image/webp" srcset="${srcset(logo.webp)}" sizes="60px"><img class="brand-logo" src="/assets/images/logo-montra.png" alt="" width="200" height="216" decoding="async"></picture>`
+    : `<img class="brand-logo" src="/assets/images/logo-montra.png" alt="" width="200" height="216">`;
   const seo = key === 'home' ? {title: site.seo.title, description: site.seo.description} : {title: page.title, description: page.description};
 
   /* ---------- verhaallijn: één bezoek, van ochtend tot avond ---------- */
@@ -75,7 +166,7 @@ function render(lang, key){
   const treatmentCard = tr => `
   <article class="treatment-card" data-treatment-id="${esc(tr.id)}">
     <button class="treatment-media js-treatment-detail" data-treatment="${esc(tr.id)}" aria-label="${esc(fill(t.viewAria, {name: tr.name}))}">
-      <img src="${esc(tr.image)}" alt="${esc(tr.imageAlt)}" loading="lazy" decoding="async">
+      ${pic(tr.image, {alt: tr.imageAlt, sizes: '(min-width: 900px) 400px, 270px'})}
       <span class="type-chip">${esc(tr.typeLabel || t.massage)}</span>
     </button>
     <div class="treatment-body">
@@ -97,10 +188,7 @@ function render(lang, key){
   const proof = fill(S.proof, {r: site.reviews.rating.toFixed(1).replace('.', lang === 'nl' ? ',' : '.'), n: site.reviews.count});
   const homeHero = () => `
     <section class="hero" data-route-step="0">
-      <picture>
-        ${site.hero.image.endsWith('hero-ratree.jpg') ? '<source media="(min-width: 900px)" srcset="/assets/images/hero-ratree-wide.jpg">' : ''}
-        <img class="hero-bg" src="${esc(site.hero.image)}" alt="${esc(site.hero.imageAlt)}" fetchpriority="high">
-      </picture>
+      ${heroPicture()}
       <div class="hero-shade" aria-hidden="true"></div>
       <div class="hero-inner section-pad">
         <div class="hero-copy">
@@ -148,7 +236,7 @@ function render(lang, key){
   // Home, op de mat: de echte Thaise stof van de salon
   const matSection = () => `
     <section class="mat section-pad" data-route-step="3">
-      <figure class="mat-photo"><img src="/assets/images/gallery-02.jpg" alt="${esc(site.gallery[1]?.alt || S.mat.photoAlt)}" loading="lazy" decoding="async"></figure>
+      <figure class="mat-photo">${pic('/assets/images/gallery-02.jpg', {alt: site.gallery[1]?.alt || S.mat.photoAlt, sizes: '(min-width: 900px) 800px, 92vw'})}</figure>
       <div class="mat-copy">
         ${chapter('03', S.mat.label)}
         <h2>${esc(S.mat.title)}</h2>
@@ -199,7 +287,7 @@ function render(lang, key){
     const H = teaser ? 'h2' : 'h1';
     return `
     <section class="trust-section section-pad tone-1" id="over"${teaser ? ' data-route-step="1"' : ''}>
-      <div class="trust-media"><img src="${esc(site.trust.image)}" alt="${esc(site.trust.imageAlt)}" loading="lazy" decoding="async"></div>
+      <div class="trust-media">${pic(site.trust.image, {alt: site.trust.imageAlt, sizes: '(min-width: 900px) 480px, 92vw', lazy: teaser})}</div>
       <div class="trust-copy">
         ${teaser ? stepChapter('about') : pageChapter()}
         <${H}>${esc(site.trust.title)}</${H}>
@@ -210,7 +298,7 @@ function render(lang, key){
     ${teaser ? '' : `<section class="section section-pad points-section"><ol class="mat-points">${t.trustPoints.map(([title, text]) => `<li><strong>${esc(title)}</strong><span>${esc(text)}</span></li>`).join('')}</ol></section>`}`;
   };
 
-  const gallerySection = () => `<section class="gallery-section section-pad"><div class="section-heading"><span class="eyebrow">${esc(t.galleryEyebrow)}</span><h2>${esc(t.galleryTitle)}</h2></div><div class="gallery-grid">${site.gallery.map((g,i) => `<figure class="gallery-item gallery-${i+1}"><img src="${esc(g.src)}" alt="${esc(g.alt)}" loading="lazy" decoding="async"></figure>`).join('')}</div></section>`;
+  const gallerySection = () => `<section class="gallery-section section-pad"><div class="section-heading"><span class="eyebrow">${esc(t.galleryEyebrow)}</span><h2>${esc(t.galleryTitle)}</h2></div><div class="gallery-grid">${site.gallery.map((g,i) => `<figure class="gallery-item gallery-${i+1}">${pic(g.src, {alt: g.alt, sizes: i === 0 ? '(min-width: 900px) 600px, 110vw' : '(min-width: 900px) 600px, 92vw'})}</figure>`).join('')}</div></section>`;
 
   const reviewsSection = ({main} = {}) => {
     const H = main ? 'h1' : 'h2';
@@ -221,7 +309,7 @@ function render(lang, key){
     </section>`;
   };
 
-  const restGallery = () => `<div class="rest-strip section-pad tone-5" aria-hidden="true">${[0, 2, 5].map(i => site.gallery[i]).filter(Boolean).map(g => `<img src="${esc(g.src)}" alt="" loading="lazy" decoding="async">`).join('')}</div>`;
+  const restGallery = () => `<div class="rest-strip section-pad tone-5" aria-hidden="true">${[0, 2, 5].map(i => site.gallery[i]).filter(Boolean).map(g => pic(g.src, {sizes: '(min-width: 900px) 400px, 33vw'})).join('')}</div>`;
 
   const shortHours = site.openingHours.filter(h => h.open).map(h => `<li><span>${esc(t.days[h.dayIndex] || h.day)}</span><span>${esc(h.from)}–${esc(h.to)}</span></li>`).join('');
   const bookingBand = () => `
@@ -275,7 +363,7 @@ function render(lang, key){
   const bookSection = () => `
     <section class="book-section section-pad section-tight-top" id="${lang === 'nl' ? 'boeken' : 'book'}" data-book-inline>
       <div class="book-head"><span class="eyebrow">${esc(t.bookOnline)}</span><h2>${esc(site.booking.widgetTitle)}</h2><p>${esc(site.booking.note)}</p></div>
-      <div class="book-frame"><div id="wahanda-online-booking-widget-iframe" data-widget-url="${esc(tw.widgetUrl)}"></div></div>
+      <div class="book-frame"><div id="wahanda-online-booking-widget-iframe" data-widget-url="${esc(tw.widgetUrl)}"><iframe title="${esc(site.booking.widgetTitle)}" src="${esc(twMenu('website_embed'))}" loading="lazy"></iframe></div></div>
       <p class="book-fallback"><a class="text-link" href="${esc(tw.bookingUrl)}" target="_blank" rel="noopener">${esc(site.booking.widgetFallback)} <span aria-hidden="true">↗</span></a></p>
     </section>`;
   const contactSection = () => `
@@ -355,7 +443,8 @@ function render(lang, key){
 
   // Oude one-page links (/#prijzen) doorsturen naar de nieuwe pagina's.
   const legacyAnchors = {keuzehulp: P('choice'), prijzen: P('prices'), over: P('about'), contact: P('contact')};
-  const runtimeData = JSON.stringify({lang, page: key, site, treatments, packages, t: {...t.js, days: t.days}, story: S, legacyAnchors}).replace(/</g,'\\u003c');
+  const imageSets = Object.fromEntries(treatments.map(tr => IMAGES[tr.image] ? [tr.image, {avif: srcset(IMAGES[tr.image].avif), webp: srcset(IMAGES[tr.image].webp)}] : null).filter(Boolean));
+  const runtimeData = JSON.stringify({lang, page: key, site, treatments, packages, t: {...t.js, days: t.days}, story: S, legacyAnchors, imageSets}).replace(/</g,'\\u003c');
   const langSwitch = `<div class="lang-switch" role="group" aria-label="${esc(t.langAria)}">${Object.keys(LANGS).map(code => `<a href="${pagePath(code, key)}" hreflang="${code}" lang="${code}" data-lang="${code}"${code===lang?' aria-current="true"':''}>${code.toUpperCase()}</a>`).join('')}</div>`;
 
   return `<!doctype html>
@@ -383,20 +472,17 @@ function render(lang, key){
   <meta name="geo.region" content="NL-ZH">
   <meta name="geo.placename" content="Zoetermeer">
   <meta name="theme-color" content="#7a2468">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@85..100,400..700&display=swap">
-  <link rel="stylesheet" href="/assets/site.css">${key === 'contact' ? `
-  <link rel="preconnect" href="https://widget.treatwell.nl">
-  <link rel="stylesheet" href="https://widget.treatwell.nl/common/venue-menu/css/widget-button.css" media="screen">
-  <script src="https://widget.treatwell.nl/common/venue-menu/javascript/widget-button.js?v1" defer></script>` : ''}
+  <link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>${key === 'home' ? heroPreload : ''}
+  <style>${FONT_CSS}</style>
+  <link rel="stylesheet" href="/assets/site.css?v=${CSS_V}">${key === 'contact' ? `
+  <link rel="preconnect" href="https://widget.treatwell.nl">` : ''}
   <script type="application/ld+json">${JSON.stringify(schema)}</script>
 </head>
 <body class="page-${key}" data-step="${stepIndex + 1}">
   <a class="skip-link" href="#main">${esc(t.skip)}</a>
   <header class="site-header" id="top" style="--route:${routeProgress}">
     <div class="header-inner">
-      <a class="brand" href="${P('home')}" aria-label="${esc(t.brandAria)}"><img class="brand-logo" src="/assets/images/logo-montra.png" alt="" width="200" height="216"></a>
+      <a class="brand" href="${P('home')}" aria-label="${esc(t.brandAria)}">${logoImg}</a>
       <nav class="route" aria-label="${esc(S.routeAria)}">
         <ol>${ROUTE.map(routeLink).join('')}</ol>
       </nav>
@@ -427,7 +513,7 @@ function render(lang, key){
   <dialog class="modal treatment-modal" id="treatment-modal" aria-labelledby="treatment-detail-title">
     <div class="modal-shell treatment-detail-shell"><button class="modal-close" data-close aria-label="${esc(t.close)}">×</button>
       <div class="treatment-detail-grid">
-        <div class="treatment-detail-image"><img id="treatment-detail-image" src="" alt=""></div>
+        <div class="treatment-detail-image"><picture><source type="image/avif" id="treatment-detail-avif" sizes="(min-width: 900px) 560px, 100vw"><source type="image/webp" id="treatment-detail-webp" sizes="(min-width: 900px) 560px, 100vw"><img id="treatment-detail-image" alt="" decoding="async"></picture></div>
         <div class="treatment-detail-copy"><span class="eyebrow" id="treatment-detail-type"></span><h2 id="treatment-detail-title"></h2><p class="detail-lead" id="treatment-detail-description"></p><div class="detail-facts" id="treatment-detail-facts"></div><div class="detail-best"><strong>${esc(t.bestFor)}</strong><p id="treatment-detail-best"></p></div><div id="treatment-detail-prices" class="detail-prices"></div><button class="button button-book" id="treatment-detail-book">${esc(t.requestAppointment)}</button></div>
       </div>
     </div>
@@ -441,7 +527,7 @@ function render(lang, key){
   <template id="business-template"><section><h3>${esc(t.businessHeading)}</h3><p><strong>Montra Thai Massage</strong><br>${esc(site.address)}<br>WhatsApp: ${esc(site.phoneDisplay)}<br>${esc(t.email)}: ${esc(site.email)}<br>${esc(t.kvk)}: ${esc(site.kvk)}</p></section><section><h3>${esc(t.serviceHeading)}</h3><p>${esc(t.serviceText)}</p></section></template>
   <script id="site-data" type="application/json">${runtimeData}</script>
   <script>document.documentElement.classList.replace('no-js','js')</script>
-  <script src="/assets/site.js" defer></script>
+  <script src="/assets/site.js?v=${JS_V}" defer></script>
 </body>
 </html>`;
 }
@@ -518,6 +604,7 @@ ${enPages}
 
 fs.copyFileSync(path.join(root,'assets','site.css'), path.join(root,'dist','assets','site.css'));
 fs.copyFileSync(path.join(root,'assets','site.js'), path.join(root,'dist','assets','site.js'));
+fs.cpSync(path.join(root,'assets','fonts'), path.join(root,'dist','assets','fonts'), {recursive:true});
 const imageDir = path.join(root,'assets','images');
 if (fs.existsSync(imageDir)) fs.cpSync(imageDir, path.join(root,'dist','assets','images'), {recursive:true});
 fs.copyFileSync(path.join(root,'robots.txt'), path.join(root,'dist','robots.txt'));

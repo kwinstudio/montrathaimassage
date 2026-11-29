@@ -68,3 +68,10 @@ De hele site volgt één bezoek aan de salon, van ochtend tot avond:
 - Huisstijl uit het logo (`assets/images/logo-montra.png`): pruim #7a2468 (lotus) en goud #d9a334 (hand), op een witte basis. Letter Instrument Sans. Goud is alleen voor de afspraakknop, zodat die overal opvalt.
 - Hero: echte foto van Ratree aan het werk (`hero-ratree.jpg`, breed: `hero-ratree-wide.jpg`).
 - Bewezen principes: reviews naast elke afspraakknop (social proof), één opvallende knopkleur (Von Restorff), grote knoppen in duimbereik op mobiel (Fitts), weinig keuzes per scherm (Hick), voortgangslijn (goal gradient), "Vandaag open tot ..." uit de echte openingstijden, en echte besparing bij pakketten en strippenkaarten (anchoring). Geen nep-schaarste of aftelklokken.
+
+## Snelheid
+
+- Foto's: `build.mjs` maakt van elke foto in `assets/images/` kleinere AVIF- en WebP-versies in `assets/images/opt/` (met `sharp`, staat in `devDependencies`). De browser kiest zelf het formaat dat bij het scherm past; het origineel blijft de terugval. Een nieuwe foto via Pages CMS wordt bij de volgende build vanzelf omgezet. De eerste keer duurt dat even; daarna hergebruikt de build `assets/images/opt/manifest.json`.
+- Lettertype (Instrument Sans) staat in `assets/fonts/`, niet meer bij Google Fonts.
+- Treatwell-agenda op de contactpagina is een gewone iframe die pas laadt als je ernaartoe scrolt; geen Treatwell-script meer in de pagina.
+- `site.css` en `site.js` krijgen een versienummer (`?v=…`) in de link; samen met de cache-headers in `vercel.json` hoeven terugkerende bezoekers ze niet opnieuw te downloaden.
