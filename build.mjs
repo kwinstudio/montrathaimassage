@@ -137,7 +137,7 @@ function render(lang, key){
       <a class="choose-link" href="${P('choice')}"><span>${esc(S.choose.finder)}</span><strong>${esc(t.choiceTeaserCta)} <span aria-hidden="true">→</span></strong></a>
     </section>`;
 
-  // Home, op de mat: Ratree aan het werk, op de echte Thaise stof van de salon
+  // Home, op de mat: de echte Thaise stof van de salon
   const matSection = () => `
     <section class="mat section-pad" data-route-step="3">
       <figure class="mat-photo"><img src="/assets/images/gallery-02.jpg" alt="${esc(site.gallery[1]?.alt || S.mat.photoAlt)}" loading="lazy" decoding="async"></figure>
@@ -214,7 +214,7 @@ function render(lang, key){
     const H = main ? 'h1' : 'h2';
     return `
     <section class="reviews-section section-pad tone-5" id="reviews"${main ? '' : ' data-route-step="5"'}>
-      <div class="review-copy">${main ? pageChapter() : stepChapter('reviews')}<${H}>${esc(main ? t.reviewsTitle : S.rest.title)}</${H}><div class="review-actions"><a class="button button-light" href="${esc(site.reviews.googleMapsUrl)}" target="_blank" rel="noopener">${esc(t.reviewsView)}</a><a class="text-link" href="${esc(site.reviews.writeReviewUrl)}" target="_blank" rel="noopener">${esc(t.reviewsWrite)}</a></div></div>
+      <div class="review-copy">${main ? pageChapter() : stepChapter('reviews')}<${H}>${esc(main ? t.reviewsTitle : S.rest.title)}</${H}><div class="review-actions"><a class="button button-primary" href="${esc(site.reviews.googleMapsUrl)}" target="_blank" rel="noopener">${esc(t.reviewsView)}</a><a class="text-link" href="${esc(site.reviews.writeReviewUrl)}" target="_blank" rel="noopener">${esc(t.reviewsWrite)}</a></div></div>
       <div class="review-score"><div class="score-line"><strong>${site.reviews.rating.toFixed(1)}</strong><span class="stars" aria-hidden="true">★★★★★</span></div><p>${esc(fill(t.reviewsCount, {n: site.reviews.count}))}</p></div>
     </section>`;
   };
@@ -313,7 +313,7 @@ function render(lang, key){
   <meta property="og:description" content="${esc(seo.description)}">
   <meta property="og:url" content="${esc(urlFor(lang, key))}">
   <meta property="og:image" content="${esc(absoluteUrl(site.hero.image))}">
-  <meta name="theme-color" content="#0f3b34">
+  <meta name="theme-color" content="#7a2468">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@85..100,400..700&display=swap">
@@ -324,7 +324,7 @@ function render(lang, key){
   <a class="skip-link" href="#main">${esc(t.skip)}</a>
   <header class="site-header" id="top" style="--route:${routeProgress}">
     <div class="header-inner">
-      <a class="brand" href="${P('home')}" aria-label="${esc(t.brandAria)}"><span class="brand-mark" aria-hidden="true"></span><span><strong>Montra</strong><small>Thai Massage</small></span></a>
+      <a class="brand" href="${P('home')}" aria-label="${esc(t.brandAria)}"><img class="brand-logo" src="/assets/images/logo-montra.png" alt="" width="200" height="216"></a>
       <nav class="route" aria-label="${esc(S.routeAria)}">
         <ol>${ROUTE.map(routeLink).join('')}</ol>
       </nav>
@@ -343,7 +343,7 @@ function render(lang, key){
   </main>
 
   <div class="ribbon ribbon-footer" aria-hidden="true"></div>
-  <footer class="site-footer section-pad"><div class="footer-brand"><span class="brand-mark" aria-hidden="true"></span><div><strong>Montra Thai Massage</strong><p>${esc(site.address)}</p></div></div><nav class="footer-nav" aria-label="${esc(t.footerNavAria)}">${PAGE_KEYS.map(k => navLink(k)).join('')}</nav><div class="footer-links">${Object.entries(t.legalTitles).map(([k, v]) => `<button data-legal="${k}">${esc(v)}</button>`).join('')}</div><div class="footer-bottom"><span>© 2026 Montra Thai Massage</span><span>${esc(site.noEroticText)}</span></div></footer>
+  <footer class="site-footer section-pad"><div class="footer-brand"><div><strong>Montra Thai Massage</strong><p>${esc(site.address)}</p></div></div><nav class="footer-nav" aria-label="${esc(t.footerNavAria)}">${PAGE_KEYS.map(k => navLink(k)).join('')}</nav><div class="footer-links">${Object.entries(t.legalTitles).map(([k, v]) => `<button data-legal="${k}">${esc(v)}</button>`).join('')}</div><div class="footer-bottom"><span>© 2026 Montra Thai Massage</span><span>${esc(site.noEroticText)}</span></div></footer>
 
   <div class="mobile-sticky"><button class="button button-book js-book">${esc(t.book)} <span aria-hidden="true">→</span></button><small><span class="stars" aria-hidden="true">★★★★★</span> ${esc(proof)}</small></div>
 

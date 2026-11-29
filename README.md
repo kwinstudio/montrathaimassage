@@ -63,8 +63,8 @@ De hele site volgt één bezoek aan de salon, van ochtend tot avond:
 `00 Aankomen → 01 Ontmoeten (Over Ratree) → 02 Kiezen (Massagekeuze) → 03 Behandelen → 04 Afrekenen (Prijzen) → 05 Nagenieten (Reviews) → 06 Afspraak (Contact)`
 
 - De navigatie is de route. Het magenta lijntje eronder laat zien hoe ver je in het bezoek bent; op de homepage loopt het mee tijdens het scrollen.
-- Elke stap heeft een eigen licht: van licht salie (ochtend) via geel en abrikoos (middag) naar pruim (schemer) en nacht. Pagina's gebruiken het licht van hun stap (`tone-0` t/m `tone-6` in `site.css`).
+- Achtergronden zijn wit; alleen de afspraakband en footer zijn donker pruim.
 - Onderaan elke pagina staat de volgende stap, zodat je van pagina naar pagina door het bezoek loopt.
-- Huisstijl: jade (#0f5b4e) en saffraan (#f0a23a), letter Instrument Sans. Saffraan is alleen voor de afspraakknop, zodat die overal opvalt.
+- Huisstijl uit het logo (`assets/images/logo-montra.png`): pruim #7a2468 (lotus) en goud #d9a334 (hand), op een witte basis. Letter Instrument Sans. Goud is alleen voor de afspraakknop, zodat die overal opvalt.
 - Hero: echte foto van Ratree aan het werk (`hero-ratree.jpg`, breed: `hero-ratree-wide.jpg`).
 - Bewezen principes: reviews naast elke afspraakknop (social proof), één opvallende knopkleur (Von Restorff), grote knoppen in duimbereik op mobiel (Fitts), weinig keuzes per scherm (Hick), voortgangslijn (goal gradient), "Vandaag open tot ..." uit de echte openingstijden, en echte besparing bij pakketten en strippenkaarten (anchoring). Geen nep-schaarste of aftelklokken.
