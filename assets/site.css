@@ -28,6 +28,10 @@ h1{font-size:clamp(2.7rem,6vw,5.6rem);line-height:.96;letter-spacing:-.035em}
 h2{font-size:clamp(2rem,3.8vw,3.3rem);line-height:1.02}
 h3{font-size:1.3rem;line-height:1.15;letter-spacing:-.015em}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+::selection{background:var(--jade);color:#fff}
+html{scrollbar-color:var(--jade) transparent;accent-color:var(--jade)}
+.icon-arrow{display:inline-block;vertical-align:-2px;margin-left:4px;transition:transform .2s ease}
+a:hover>.icon-arrow,button:hover>.icon-arrow,a:hover .icon-arrow{transform:translateX(3px)}
 .skip-link{position:fixed;left:12px;top:-80px;background:var(--ink);color:#fff;padding:10px 14px;z-index:999;border-radius:var(--r)}
 .skip-link:focus{top:12px}
 .section-pad{padding-left:max(22px,calc((100vw - var(--max))/2));padding-right:max(22px,calc((100vw - var(--max))/2))}
@@ -147,10 +151,10 @@ main .ribbon{display:none}
 /* 02 Kiezen */
 .choose{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:end;padding-top:96px;padding-bottom:96px}
 .choose-copy p{color:var(--muted);margin:16px 0 0;max-width:560px}
-.choose-link{display:grid;gap:10px;text-decoration:none;padding:28px 30px;background:var(--plum-tint);border-radius:var(--r);border-left:4px solid var(--accent);transition:transform .2s ease}
+.choose-link{display:grid;gap:10px;text-decoration:none;padding:28px 30px;background:var(--plum-tint);border-radius:var(--r);border:1px solid var(--line);transition:transform .2s ease}
 .choose-link span{color:var(--muted)}
 .choose-link strong{font-size:1.4rem;letter-spacing:-.02em}
-.choose-link:hover{transform:translateX(4px)}
+.choose-link:hover{border-color:var(--accent)}.choose-link:hover .icon-arrow{transform:translateX(3px)}
 
 /* 03 Behandelen */
 .treatment-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
@@ -175,14 +179,12 @@ main .ribbon{display:none}
 .mat-photo img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--r)}
 .mat-copy h2{margin-bottom:20px}
 .mat-copy>p{color:var(--muted);max-width:560px;margin:0 0 30px}
-.mat-points{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:p}
-.mat-points li{display:grid;grid-template-columns:44px 1fr;gap:4px 10px;padding:16px 0;border-top:1px solid var(--line);counter-increment:p}
-.mat-points li:before{content:counter(p,decimal-leading-zero);grid-row:span 2;font-weight:800;color:var(--accent);font-size:.85rem;padding-top:2px}
+.mat-points{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.mat-points li{display:grid;gap:4px;padding:16px 0;border-top:1px solid var(--line)}
 .mat-points span{color:var(--muted);font-size:.94rem}
 .points-section .mat-points{grid-template-columns:repeat(3,1fr);gap:28px}
 .points-section .mat-points li{border-top:2px solid var(--ink)}
-.points-section .mat-points li:before{color:var(--accent)}
-.points-section .mat-points span{color:var(--muted)}
+.points-section .points-section .mat-points span{color:var(--muted)}
 
 /* 04 Afrekenen: tijd als lengte */
 .time-blocks{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-width:900px}

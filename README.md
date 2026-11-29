@@ -60,7 +60,7 @@ Paginatitels, SEO-teksten en URL's staan in `data/ui.json` onder `pages`. Verand
 
 De hele site volgt één bezoek aan de salon, van ochtend tot avond:
 
-`00 Aankomen → 01 Ontmoeten (Over Ratree) → 02 Kiezen (Massagekeuze) → 03 Behandelen → 04 Afrekenen (Prijzen) → 05 Nagenieten (Reviews) → 06 Afspraak (Contact)`
+`Aankomen → Ontmoeten (Over Ratree) → Kiezen (Massagekeuze) → Behandelen → Afrekenen (Prijzen) → Nagenieten (Reviews) → Afspraak (Contact)` — zonder zichtbare nummers; de koppen en de voortgangslijn in het menu vertellen de route.
 
 - De navigatie is de route. Het magenta lijntje eronder laat zien hoe ver je in het bezoek bent; op de homepage loopt het mee tijdens het scrollen.
 - Achtergronden zijn wit; alleen de afspraakband en footer zijn donker pruim.

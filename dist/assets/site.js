@@ -66,7 +66,7 @@
 
   // Rustige motion: elementen komen zacht binnen als ze in beeld scrollen.
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const revealEls = qsa('main .chapter, main h1, main h2, .lead, .page-lead, .treatment-card, .time-blocks li, .mat-points li, .package-card, .pass-card, .next-step a, .rest-strip img, .trust-media, .mat-photo, .choose-link, .review-score, .booking-hours, .gallery-item, .contact-card, .hours-card, .map-card, .price-table-wrap');
+  const revealEls = qsa('main section:not(.hero) h2, .treatment-card, .time-blocks li, .package-card, .pass-card, .trust-media, .mat-photo, .gallery-item, .rest-strip img');
   if (!reduce && 'IntersectionObserver' in window) {
     const groups = new Map();
     revealEls.forEach(el => {

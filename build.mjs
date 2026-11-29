@@ -58,9 +58,12 @@ function render(lang, key){
   const S = t.story;
   const stepIndex = ROUTE.indexOf(key); // -1 op home
   const num = (i) => String(i).padStart(2, '0');
-  const chapter = (n, label) => `<div class="chapter"><span class="chapter-n">${esc(n)}</span><span class="chapter-label">${esc(label)}</span></div>`;
-  const stepChapter = (k) => chapter(num(ROUTE.indexOf(k) + 1), S.steps[k].label);
-  const pageChapter = () => chapter(`${S.step} ${num(stepIndex + 1)} ${S.of} ${num(ROUTE.length)}`, S.steps[key].label);
+  // Geen nummers of labels boven koppen: de kop zelf vertelt waar je bent.
+  const chapter = () => '';
+  const stepChapter = () => '';
+  const pageChapter = () => '';
+  const ARROW = `<svg class="icon-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const PIN = `<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6.1-6.5-11.2A6.5 6.5 0 0 1 18.5 9.8C18.5 14.9 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="9.8" r="2.3" fill="currentColor"/></svg>`;
   const ribbon = () => `<div class="ribbon" aria-hidden="true"></div>`;
 
   /* ---------- bouwstenen ---------- */
@@ -100,7 +103,7 @@ function render(lang, key){
           <h1>${esc(site.hero.title)}</h1>
           <p class="lead">${esc(site.hero.copy)}</p>
           <div class="hero-actions">
-            <button class="button button-book button-lg js-book">${esc(site.hero.primaryCta)} <span aria-hidden="true">→</span></button>
+            <button class="button button-book button-lg js-book">${esc(site.hero.primaryCta)} ${ARROW}</button>
             <a class="text-link" href="${P('choice')}">${esc(site.hero.secondaryCta)}</a>
           </div>
           <p class="microcopy">${esc(S.friction)}</p>
@@ -118,7 +121,7 @@ function render(lang, key){
     <section class="section section-pad ${preview ? 'tone-3' : ''}" id="behandelingen"${preview ? ' data-route-step="3"' : ''}>
       ${preview ? `<div class="section-heading">${stepChapter('treatments')}<h2>${esc(t.treatmentsTitle)}</h2></div>` : ''}
       <div class="treatment-grid">${(preview ? treatments.slice(0, 6) : treatments).map(treatmentCard).join('')}</div>
-      ${preview ? `<div class="section-more"><a class="button button-ghost" href="${P('treatments')}">${esc(t.allTreatments)} <span aria-hidden="true">→</span></a></div>` : ''}
+      ${preview ? `<div class="section-more"><a class="button button-ghost" href="${P('treatments')}">${esc(t.allTreatments)} ${ARROW}</a></div>` : ''}
     </section>`;
 
   const choiceSection = () => `
@@ -134,7 +137,7 @@ function render(lang, key){
   const chooseSection = () => `
     <section class="choose section-pad tone-2" data-route-step="2">
       <div class="choose-copy">${stepChapter('choice')}<h2>${esc(t.choiceTeaserTitle)}</h2><p>${esc(t.choiceTeaserText)}</p></div>
-      <a class="choose-link" href="${P('choice')}"><span>${esc(S.choose.finder)}</span><strong>${esc(t.choiceTeaserCta)} <span aria-hidden="true">→</span></strong></a>
+      <a class="choose-link" href="${P('choice')}"><span>${esc(S.choose.finder)}</span><strong>${esc(t.choiceTeaserCta)} ${ARROW}</strong></a>
     </section>`;
 
   // Home, op de mat: de echte Thaise stof van de salon
@@ -158,7 +161,7 @@ function render(lang, key){
     <section class="section section-pad tone-4" data-route-step="4">
       <div class="section-heading">${stepChapter('prices')}<h2>${esc(S.prices.title)}</h2><p>${esc(S.prices.text)}</p></div>
       <ol class="time-blocks">${blockPrices.map(b => `<li style="--m:${b.m}"><span>${b.m} ${esc(S.prices.min)}</span><strong>${euro(b.p)}</strong></li>`).join('')}</ol>
-      <div class="section-more"><a class="button button-ghost" href="${P('prices')}">${esc(S.prices.all)} <span aria-hidden="true">→</span></a></div>
+      <div class="section-more"><a class="button button-ghost" href="${P('prices')}">${esc(S.prices.all)} ${ARROW}</a></div>
     </section>`;
 
   const priceRows = treatments.map(tr => {
@@ -202,7 +205,7 @@ function render(lang, key){
         ${teaser ? stepChapter('about') : pageChapter()}
         <${H}>${esc(site.trust.title)}</${H}>
         <p class="trust-intro">${esc(site.trust.text)}</p>
-        ${teaser ? `<a class="text-link" href="${P('about')}">${esc(S.meet.more)} <span aria-hidden="true">→</span></a>` : `<p>${esc(site.trust.secondaryText || '')}</p><p>${esc(site.trust.closingText || '')}</p>`}
+        ${teaser ? `<a class="text-link" href="${P('about')}">${esc(S.meet.more)} ${ARROW}</a>` : `<p>${esc(site.trust.secondaryText || '')}</p><p>${esc(site.trust.closingText || '')}</p>`}
       </div>
     </section>
     ${teaser ? '' : `<section class="section section-pad points-section"><ol class="mat-points">${t.trustPoints.map(([title, text]) => `<li><strong>${esc(title)}</strong><span>${esc(text)}</span></li>`).join('')}</ol></section>`}`;
@@ -225,7 +228,7 @@ function render(lang, key){
   const bookingBand = () => `
     <section class="booking-band section-pad tone-6"${key === 'home' ? ' data-route-step="6"' : ''}>
       <div class="booking-copy">${key === 'home' ? stepChapter('contact') : chapter(num(ROUTE.length), S.book.label)}<h2>${esc(site.booking.title)}</h2><p>${esc(site.booking.note)}</p>
-        <div class="booking-actions"><button class="button button-book button-lg js-book">${esc(t.book)} <span aria-hidden="true">→</span></button><a class="text-link" href="tel:+${site.phoneInternational}">${esc(S.book.or)} ${esc(site.phoneDisplay)}</a></div>
+        <div class="booking-actions"><button class="button button-book button-lg js-book">${esc(t.book)} ${ARROW}</button><a class="text-link" href="tel:+${site.phoneInternational}">${esc(S.book.or)} ${esc(site.phoneDisplay)}</a></div>
         <p class="microcopy"><span class="stars" aria-hidden="true">★★★★★</span> ${esc(proof)} · <span data-open-today></span></p>
       </div>
       <div class="booking-hours"><span class="eyebrow">${esc(S.book.hours)}</span><ul>${shortHours}</ul></div>
@@ -239,8 +242,8 @@ function render(lang, key){
     return `
     <section class="next-step section-pad tone-${stepIndex + 2}">
       <a href="${P(nk)}">
-        <span class="next-kicker">${esc(S.next)} · ${num(stepIndex + 2)} ${esc(S.steps[nk].label)}</span>
-        <strong>${esc(np.nav)} <span aria-hidden="true">→</span></strong>
+        <span class="next-kicker">${esc(S.next)}</span>
+        <strong>${esc(np.nav)} ${ARROW}</strong>
         <span class="next-lead">${esc(np.lead || np.description)}</span>
       </a>
     </section>`;
@@ -253,7 +256,7 @@ function render(lang, key){
     <section class="contact-section section-pad section-tight-top" id="contact">
       <div class="contact-card"><span class="eyebrow">${esc(t.contactEyebrow)}</span><h2>Montra Thai Massage</h2><a href="tel:+${site.phoneInternational}">${esc(site.phoneDisplay)}</a><a href="mailto:${esc(site.email)}">${esc(site.email)}</a><p>${esc(site.address)}</p><div class="contact-actions"><a class="button button-book" href="https://wa.me/${site.phoneInternational}" target="_blank" rel="noopener">WhatsApp</a><a class="button button-ghost" href="${esc(site.reviews.googleMapsUrl)}" target="_blank" rel="noopener">${esc(t.directions)}</a></div><div class="social-links" aria-label="${esc(t.socialAria)}">${socialLinks}</div><small>${esc(t.kvk)} ${esc(site.kvk)}</small></div>
       <div class="hours-card"><span class="eyebrow">${esc(t.hoursEyebrow)}</span>${openingRows}<p class="hours-note">${esc(t.hoursNote)}</p></div>
-      <div class="map-card"><div class="map-placeholder" data-map><div><span class="map-icon" aria-hidden="true">⌖</span><h3>${esc(streetAddress)}</h3><p>${esc(postalCity)}</p><button class="button button-primary" data-load-map>${esc(t.loadMap)}</button><small>${esc(t.mapNote)}</small></div></div></div>
+      <div class="map-card"><div class="map-placeholder" data-map><div><span class="map-icon">${PIN}</span><h3>${esc(streetAddress)}</h3><p>${esc(postalCity)}</p><button class="button button-primary" data-load-map>${esc(t.loadMap)}</button><small>${esc(t.mapNote)}</small></div></div></div>
     </section>`;
 
   /* ---------- pagina-inhoud ---------- */
@@ -268,7 +271,7 @@ function render(lang, key){
   }[key]();
 
   const routeProgress = key === 'home' ? 0 : (stepIndex + 1) / ROUTE.length;
-  const routeLink = (k, i) => `<li class="${i < stepIndex ? 'is-past' : ''}${k === key ? ' is-current' : ''}" data-route="${i + 1}"><a href="${P(k)}"${k === key ? ' aria-current="page"' : ''}><span class="route-n">${num(i + 1)}</span><span class="route-label">${esc(t.pages[k].nav)}</span></a></li>`;
+  const routeLink = (k, i) => `<li class="${i < stepIndex ? 'is-past' : ''}${k === key ? ' is-current' : ''}" data-route="${i + 1}"><a href="${P(k)}"${k === key ? ' aria-current="page"' : ''}><span class="route-label">${esc(t.pages[k].nav)}</span></a></li>`;
   const navLink = (k, label) => `<a href="${P(k)}"${k === key ? ' aria-current="page"' : ''}>${esc(label ?? t.pages[k].nav)}</a>`;
   const legalHtml = (list) => list.map(s => `<section><h3>${esc(s.heading)}</h3>${s.text.map(p=>`<p>${esc(p)}</p>`).join('')}</section>`).join('');
 
@@ -333,8 +336,8 @@ function render(lang, key){
       <button class="menu-toggle" aria-label="${esc(t.menuOpen)}" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
     </div>
     <div class="mobile-menu" id="mobile-menu" hidden>
-      <a href="${P('home')}"${key === 'home' ? ' aria-current="page"' : ''}><span class="route-n">00</span>${esc(S.home)}</a>
-      ${ROUTE.map((k, i) => `<a href="${P(k)}"${k === key ? ' aria-current="page"' : ''}><span class="route-n">${num(i + 1)}</span>${esc(t.pages[k].nav)}</a>`).join('')}
+      <a href="${P('home')}"${key === 'home' ? ' aria-current="page"' : ''}>${esc(S.home)}</a>
+      ${ROUTE.map((k, i) => `<a href="${P(k)}"${k === key ? ' aria-current="page"' : ''}>${esc(t.pages[k].nav)}</a>`).join('')}
       <button class="button button-book js-book">${esc(t.book)}</button>
     </div>
   </header>
@@ -345,7 +348,7 @@ function render(lang, key){
   <div class="ribbon ribbon-footer" aria-hidden="true"></div>
   <footer class="site-footer section-pad"><div class="footer-brand"><div><strong>Montra Thai Massage</strong><p>${esc(site.address)}</p></div></div><nav class="footer-nav" aria-label="${esc(t.footerNavAria)}">${PAGE_KEYS.map(k => navLink(k)).join('')}</nav><div class="footer-links">${Object.entries(t.legalTitles).map(([k, v]) => `<button data-legal="${k}">${esc(v)}</button>`).join('')}</div><div class="footer-bottom"><span>© 2026 Montra Thai Massage</span><span>${esc(site.noEroticText)}</span></div></footer>
 
-  <div class="mobile-sticky"><button class="button button-book js-book">${esc(t.book)} <span aria-hidden="true">→</span></button><small><span class="stars" aria-hidden="true">★★★★★</span> ${esc(proof)}</small></div>
+  <div class="mobile-sticky"><button class="button button-book js-book">${esc(t.book)} ${ARROW}</button><small><span class="stars" aria-hidden="true">★★★★★</span> ${esc(proof)}</small></div>
 
   <dialog class="modal booking-modal" id="booking-modal" aria-labelledby="booking-title">
     <div class="modal-shell"><button class="modal-close" data-close aria-label="${esc(t.close)}">×</button><div class="modal-head"><span class="eyebrow">${esc(t.bookingModalEyebrow)}</span><h2 id="booking-title">${esc(t.bookingModalTitle)}</h2><p>${esc(site.booking.note)}</p><p class="modal-proof"><span class="stars" aria-hidden="true">★★★★★</span> ${esc(proof)}</p></div><form id="booking-form" novalidate><div class="form-grid"><label><span>${esc(t.fieldTreatment)}</span><select id="booking-treatment" required></select></label><label><span>${esc(t.fieldDuration)}</span><select id="booking-duration" required></select></label><label><span>${esc(t.fieldDate)}</span><input id="booking-date" type="date" lang="${t.htmlLang}" required></label><label><span>${esc(t.fieldTime)}</span><select id="booking-time" required></select></label><label class="full"><span>${esc(t.fieldName)}</span><input id="booking-name" type="text" autocomplete="name" required placeholder="${esc(t.namePlaceholder)}"></label><label class="full"><span>${esc(t.fieldNote)} <em>${esc(t.optional)}</em></span><textarea id="booking-note" rows="3" placeholder="${esc(t.notePlaceholder)}"></textarea></label></div><div class="form-status" id="booking-status" aria-live="polite"></div><button class="button button-book button-block button-lg" type="submit">${esc(t.submit)}</button><small class="form-fineprint">${esc(t.fineprint)}</small></form></div>
