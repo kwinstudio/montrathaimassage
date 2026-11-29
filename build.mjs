@@ -166,6 +166,9 @@ function render(lang, key){
   // Strook Thaise stof; schuift bij scrollen iets langzamer mee (site.js)
   const fabricStrip = () => `<div class="fabric-strip" aria-hidden="true"><div></div></div>`;
 
+  // Rustige laadplaats zolang de Treatwell-agenda laadt (site.js haalt hem weg)
+  const agendaSkel = () => `<div class="agenda-skel" aria-hidden="true"><div class="agenda-skel-mark"><span class="agenda-skel-lotus"></span>${esc(t.agendaLoading)}</div><i class="bar"></i><div class="agenda-skel-grid">${'<i></i>'.repeat(10)}</div><i class="bar"></i><div class="agenda-skel-grid">${'<i></i>'.repeat(6)}</div></div>`;
+
   /* ---------- bouwstenen ---------- */
   const treatmentCard = tr => `
   <article class="treatment-card" data-treatment-id="${esc(tr.id)}">
@@ -217,7 +220,8 @@ function render(lang, key){
   const treatmentsSection = ({preview} = {}) => `
     <section class="section section-pad ${preview ? 'tone-3' : ''}" id="behandelingen"${preview ? ' data-route-step="3"' : ''}>
       ${preview ? `<div class="section-heading">${stepChapter('treatments')}<h2>${esc(t.treatmentsTitle)}</h2></div>` : ''}
-      <div class="treatment-grid">${(preview ? treatments.slice(0, 6) : treatments).map(treatmentCard).join('')}</div>
+      <div class="treatment-grid${preview ? ' treatment-grid-swipe' : ''}">${(preview ? treatments.slice(0, 6) : treatments).map(treatmentCard).join('')}</div>
+      ${preview ? `<div class="swipe-dots" aria-hidden="true"></div>` : ''}
       ${preview ? `<div class="section-more"><a class="button button-ghost" href="${P('treatments')}">${esc(t.allTreatments)} ${ARROW}</a></div>` : ''}
     </section>`;
 
@@ -367,7 +371,7 @@ function render(lang, key){
   const bookSection = () => `
     <section class="book-section section-pad section-tight-top" id="${lang === 'nl' ? 'boeken' : 'book'}" data-book-inline>
       <div class="book-head"><span class="eyebrow">${esc(t.bookOnline)}</span><h2>${esc(site.booking.widgetTitle)}</h2><p>${esc(site.booking.note)}</p></div>
-      <div class="book-frame"><div id="wahanda-online-booking-widget-iframe" data-widget-url="${esc(tw.widgetUrl)}"><iframe title="${esc(site.booking.widgetTitle)}" src="${esc(twMenu('website_embed'))}" loading="lazy"></iframe></div></div>
+      <div class="book-frame">${agendaSkel()}<div id="wahanda-online-booking-widget-iframe" data-widget-url="${esc(tw.widgetUrl)}"><iframe title="${esc(site.booking.widgetTitle)}" src="${esc(twMenu('website_embed'))}" loading="lazy"></iframe></div></div>
       <p class="book-fallback"><a class="text-link" href="${esc(tw.bookingUrl)}" target="_blank" rel="noopener">${esc(site.booking.widgetFallback)} <span aria-hidden="true">↗</span></a></p>
     </section>`;
   const contactSection = () => `
@@ -529,7 +533,7 @@ function render(lang, key){
 
 
   ${key === 'contact' ? '' : `<dialog class="modal book-modal" id="book-modal" aria-labelledby="book-modal-title">
-    <div class="modal-shell book-shell"><button class="modal-close" data-close aria-label="${esc(t.close)}">×</button><div class="book-modal-head"><span class="eyebrow">${esc(t.bookOnline)}</span><h2 id="book-modal-title">${esc(site.booking.widgetTitle)}</h2></div><iframe id="book-frame" title="${esc(site.booking.widgetTitle)}"></iframe><p class="book-fallback"><a class="text-link" href="${esc(site.treatwell.bookingUrl)}" target="_blank" rel="noopener">${esc(site.booking.widgetFallback)} <span aria-hidden="true">↗</span></a></p></div>
+    <div class="modal-shell book-shell"><button class="modal-close" data-close aria-label="${esc(t.close)}">×</button><div class="book-modal-head"><span class="eyebrow">${esc(t.bookOnline)}</span><h2 id="book-modal-title">${esc(site.booking.widgetTitle)}</h2></div><div class="book-frame-wrap">${agendaSkel()}<iframe id="book-frame" title="${esc(site.booking.widgetTitle)}"></iframe></div><p class="book-fallback"><a class="text-link" href="${esc(site.treatwell.bookingUrl)}" target="_blank" rel="noopener">${esc(site.booking.widgetFallback)} <span aria-hidden="true">↗</span></a></p></div>
   </dialog>`}
 
   <dialog class="modal treatment-modal" id="treatment-modal" aria-labelledby="treatment-detail-title">

@@ -559,3 +559,44 @@ main>.fabric-strip+section{border-top:0}
 .faq-item summary:hover{color:var(--jade)}
 .faq-item p{margin:0 0 22px;max-width:680px;color:var(--muted)}
 @media (max-width:700px){.faq-section{padding-top:64px;padding-bottom:64px}.faq-item summary{font-size:1rem;padding:16px 0}}
+
+/* ---------- Motion ronde 2 (gekozen door Kwin, 29 nov) ---------- */
+/* Laadplaats voor de Treatwell-agenda */
+.book-frame-wrap{position:relative;flex:1;display:flex}
+.book-frame{position:relative}
+.agenda-skel{position:absolute;inset:0;z-index:1;background:#fff;border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:12px;transition:opacity .4s ease}
+.agenda-skel.is-done{opacity:0;pointer-events:none}
+.agenda-skel-mark{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.92rem;margin-bottom:6px}
+.agenda-skel-lotus{width:34px;height:36px;background:url(/assets/images/logo-montra.png) center/contain no-repeat;animation:lotus 2.4s ease-in-out infinite}
+.agenda-skel .bar{display:block;height:12px;width:30%;border-radius:6px;background:#f1eaf0;position:relative;overflow:hidden}
+.agenda-skel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.agenda-skel-grid i{height:42px;border-radius:8px;background:#f1eaf0;position:relative;overflow:hidden}
+.agenda-skel .bar::after,.agenda-skel-grid i::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent);animation:shimmer 1.4s infinite}
+@keyframes shimmer{to{transform:translateX(100%)}}
+@keyframes lotus{50%{transform:scale(1.08);opacity:.7}}
+/* Foto's worden zacht scherp */
+img.is-loading{opacity:0;filter:blur(16px);transform:scale(1.04)}
+img.is-loaded{transition:opacity .6s ease,filter .9s ease,transform .9s var(--ease)}
+/* Vragen die openschuiven */
+.faq-item p{overflow:hidden}
+.faq-item.is-closing summary::after{transform:none}
+/* Plek die even oplicht na een sprong */
+.is-target{animation:target-flash 2s ease-out}
+@keyframes target-flash{0%,30%{background-color:#f3e3ef;box-shadow:inset 4px 0 0 var(--jade)}}
+/* Bovenbalk schuift weg op de telefoon */
+.site-header{transition:transform .35s var(--ease)}
+.site-header.is-hidden{transform:translateY(-100%)}
+/* Foto die meevliegt naar de behandeling */
+.fly-photo{position:fixed;z-index:10;object-fit:cover;border-radius:var(--r);pointer-events:none;margin:0}
+/* Veegstrook behandelingen op de telefoon */
+.swipe-dots{display:none}
+@media(max-width:700px){
+  .treatment-grid-swipe{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:2px 16px 6px;scroll-padding-left:16px;scrollbar-width:none}
+  .treatment-grid-swipe::-webkit-scrollbar{display:none}
+  .treatment-grid-swipe .treatment-card{flex:0 0 80%;display:flex;flex-direction:column;scroll-snap-align:start}
+  .treatment-grid-swipe .treatment-media{aspect-ratio:4/3;height:auto}
+  .treatment-grid-swipe .treatment-body{flex:1}
+  .swipe-dots{display:flex;justify-content:center;gap:6px;margin-top:14px}
+  .swipe-dots i{width:7px;height:7px;border-radius:4px;background:#d9ced6;transition:background .2s,width .25s var(--ease)}
+  .swipe-dots i.on{background:var(--jade);width:18px}
+}
