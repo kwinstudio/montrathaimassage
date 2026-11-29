@@ -401,51 +401,51 @@
   ]
  },
  "/assets/images/reumamassage.jpg": {
-  "hash": "b185885f",
-  "w": 1423,
+  "hash": "77cf61ae",
+  "w": 1600,
   "h": 1067,
   "avif": [
    [
     320,
-    "/assets/images/opt/reumamassage-b185885f-320.avif"
+    "/assets/images/opt/reumamassage-77cf61ae-320.avif"
    ],
    [
     480,
-    "/assets/images/opt/reumamassage-b185885f-480.avif"
+    "/assets/images/opt/reumamassage-77cf61ae-480.avif"
    ],
    [
     800,
-    "/assets/images/opt/reumamassage-b185885f-800.avif"
+    "/assets/images/opt/reumamassage-77cf61ae-800.avif"
    ],
    [
     1200,
-    "/assets/images/opt/reumamassage-b185885f-1200.avif"
+    "/assets/images/opt/reumamassage-77cf61ae-1200.avif"
    ],
    [
-    1423,
-    "/assets/images/opt/reumamassage-b185885f-1423.avif"
+    1600,
+    "/assets/images/opt/reumamassage-77cf61ae-1600.avif"
    ]
   ],
   "webp": [
    [
     320,
-    "/assets/images/opt/reumamassage-b185885f-320.webp"
+    "/assets/images/opt/reumamassage-77cf61ae-320.webp"
    ],
    [
     480,
-    "/assets/images/opt/reumamassage-b185885f-480.webp"
+    "/assets/images/opt/reumamassage-77cf61ae-480.webp"
    ],
    [
     800,
-    "/assets/images/opt/reumamassage-b185885f-800.webp"
+    "/assets/images/opt/reumamassage-77cf61ae-800.webp"
    ],
    [
     1200,
-    "/assets/images/opt/reumamassage-b185885f-1200.webp"
+    "/assets/images/opt/reumamassage-77cf61ae-1200.webp"
    ],
    [
-    1423,
-    "/assets/images/opt/reumamassage-b185885f-1423.webp"
+    1600,
+    "/assets/images/opt/reumamassage-77cf61ae-1600.webp"
    ]
   ]
  },
@@ -1022,51 +1022,51 @@
   ]
  },
  "/assets/images/zwangerschapsmassage.jpg": {
-  "hash": "d5463df3",
-  "w": 1600,
-  "h": 1067,
+  "hash": "069c3971",
+  "w": 1440,
+  "h": 1080,
   "avif": [
    [
     320,
-    "/assets/images/opt/zwangerschapsmassage-d5463df3-320.avif"
+    "/assets/images/opt/zwangerschapsmassage-069c3971-320.avif"
    ],
    [
     480,
-    "/assets/images/opt/zwangerschapsmassage-d5463df3-480.avif"
+    "/assets/images/opt/zwangerschapsmassage-069c3971-480.avif"
    ],
    [
     800,
-    "/assets/images/opt/zwangerschapsmassage-d5463df3-800.avif"
+    "/assets/images/opt/zwangerschapsmassage-069c3971-800.avif"
    ],
    [
     1200,
-    "/assets/images/opt/zwangerschapsmassage-d5463df3-1200.avif"
+    "/assets/images/opt/zwangerschapsmassage-069c3971-1200.avif"
    ],
    [
-    1600,
-    "/assets/images/opt/zwangerschapsmassage-d5463df3-1600.avif"
+    1440,
+    "/assets/images/opt/zwangerschapsmassage-069c3971-1440.avif"
    ]
   ],
   "webp": [
    [
     320,
-    "/assets/images/opt/zwangerschapsmassage-d5463df3-320.webp"
+    "/assets/images/opt/zwangerschapsmassage-069c3971-320.webp"
    ],
    [
     480,
-    "/assets/images/opt/zwangerschapsmassage-d5463df3-480.webp"
+    "/assets/images/opt/zwangerschapsmassage-069c3971-480.webp"
    ],
    [
     800,
-    "/assets/images/opt/zwangerschapsmassage-d5463df3-800.webp"
+    "/assets/images/opt/zwangerschapsmassage-069c3971-800.webp"
    ],
    [
     1200,
-    "/assets/images/opt/zwangerschapsmassage-d5463df3-1200.webp"
+    "/assets/images/opt/zwangerschapsmassage-069c3971-1200.webp"
    ],
    [
-    1600,
-    "/assets/images/opt/zwangerschapsmassage-d5463df3-1600.webp"
+    1440,
+    "/assets/images/opt/zwangerschapsmassage-069c3971-1440.webp"
    ]
   ]
  }
