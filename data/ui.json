@@ -48,9 +48,9 @@
     "pricesEyebrow": "Prijzen",
     "pricesTitle": "Alles in één oogopslag.",
     "treatment": "Behandeling",
-    "passesAria": "Strippenkaart en cadeaubon",
-    "passesEyebrow": "Strippenkaart & cadeaubon",
-    "passesTitle": "Voordelig vaker komen of cadeau geven.",
+    "passesAria": "Cadeaubon",
+    "passesEyebrow": "Cadeaubon",
+    "passesTitle": "Iemand verrassen met een massage.",
     "passKicker": "Strippenkaart",
     "pass5": "5× 60 minuten",
     "pass10": "10× 60 minuten",
@@ -308,10 +308,10 @@
         "slug": "prijzen",
         "nav": "Prijzen",
         "title": "Prijzen Thaise massage Zoetermeer | Montra Thai Massage",
-        "description": "Actuele prijzen van alle massages bij Montra Thai Massage in Zoetermeer, plus pakketten, strippenkaarten en cadeaubonnen.",
+        "description": "Actuele prijzen van alle massages bij Montra Thai Massage in Zoetermeer, plus cadeaubonnen.",
         "eyebrow": "Prijzen",
         "h1": "Alles in één oogopslag.",
-        "lead": "Alle tarieven zijn inclusief btw. Liever vaker komen of iemand verrassen? Kijk dan naar de pakketten, strippenkaarten en cadeaubonnen."
+        "lead": "Alle tarieven zijn inclusief btw. Iemand verrassen? Er zijn ook cadeaubonnen."
       },
       "about": {
         "slug": "over-ratree",
@@ -334,6 +334,72 @@
         "h1": "Kom langs in Zoetermeer.",
         "lead": "Vraag je afspraak aan via WhatsApp of bel even. De salon bevestigt altijd of het gekozen moment beschikbaar is."
       }
+    },
+    "story": {
+      "routeAria": "Je bezoek aan Montra, stap voor stap",
+      "step": "Stap",
+      "of": "van",
+      "next": "Volgende stap",
+      "home": "Begin",
+      "steps": {
+        "about": {
+          "label": "Ontmoeten"
+        },
+        "choice": {
+          "label": "Kiezen"
+        },
+        "treatments": {
+          "label": "Behandelen"
+        },
+        "prices": {
+          "label": "Afrekenen"
+        },
+        "reviews": {
+          "label": "Nagenieten"
+        },
+        "contact": {
+          "label": "Afspraak"
+        }
+      },
+      "arrive": {
+        "label": "Aankomen",
+        "booking": "Afspraak via WhatsApp"
+      },
+      "meet": {
+        "more": "Meer over Ratree"
+      },
+      "choose": {
+        "finder": "Twijfel je? Vijf vragen en je weet het."
+      },
+      "prices": {
+        "title": "Je betaalt per tijdsblok.",
+        "text": "Dezelfde prijs voor elke massage met vaste duur. Cadeaubonnen vind je op de prijzenpagina.",
+        "min": "min",
+        "all": "Alle prijzen"
+      },
+      "mat": {
+        "label": "Op de mat",
+        "title": "Op de mat bij Ratree.",
+        "photoAlt": "Ratree aan het werk tijdens een massage bij Montra"
+      },
+      "rest": {
+        "title": "Na afloop: zo ervaren anderen het."
+      },
+      "book": {
+        "label": "Afspraak",
+        "or": "Of bel",
+        "hours": "Openingstijden"
+      },
+      "end": {
+        "title": "Je bent aan het eind van de route.",
+        "text": "Kies een moment en stuur je aanvraag via WhatsApp. Montra bevestigt zelf of het past."
+      },
+      "friction": "Geen account nodig. Je stuurt een WhatsApp-bericht, Montra bevestigt.",
+      "openToday": "Vandaag open tot {t}",
+      "openLater": "Vandaag open vanaf {t}",
+      "closedToday": "Vandaag gesloten, {day} weer open",
+      "proof": "{r} uit {n} Google-reviews",
+      "save": "€ {n} voordeliger dan los"
     }
   },
   "en": {
@@ -385,9 +451,9 @@
     "pricesEyebrow": "Prices",
     "pricesTitle": "Everything at a glance.",
     "treatment": "Treatment",
-    "passesAria": "Multi-session pass and gift voucher",
-    "passesEyebrow": "Session pass & gift voucher",
-    "passesTitle": "Come more often for less, or give it as a gift.",
+    "passesAria": "Gift voucher",
+    "passesEyebrow": "Gift voucher",
+    "passesTitle": "Surprise someone with a massage.",
     "passKicker": "Session pass",
     "pass5": "5× 60 minutes",
     "pass10": "10× 60 minutes",
@@ -645,10 +711,10 @@
         "slug": "prices",
         "nav": "Prices",
         "title": "Thai massage prices Zoetermeer | Montra Thai Massage",
-        "description": "Current prices for all massages at Montra Thai Massage in Zoetermeer, plus packages, session passes and gift vouchers.",
+        "description": "Current prices for all massages at Montra Thai Massage in Zoetermeer, plus gift vouchers.",
         "eyebrow": "Prices",
         "h1": "Everything at a glance.",
-        "lead": "All rates include VAT. Want to come more often or surprise someone? Take a look at the packages, session passes and gift vouchers."
+        "lead": "All rates include VAT. Want to surprise someone? Gift vouchers are available too."
       },
       "about": {
         "slug": "about",
@@ -671,6 +737,72 @@
         "h1": "Visit us in Zoetermeer.",
         "lead": "Request your appointment via WhatsApp or give us a call. The salon always confirms whether your chosen time is available."
       }
+    },
+    "story": {
+      "routeAria": "Your visit to Montra, step by step",
+      "step": "Step",
+      "of": "of",
+      "next": "Next step",
+      "home": "Start",
+      "steps": {
+        "about": {
+          "label": "Meet"
+        },
+        "choice": {
+          "label": "Choose"
+        },
+        "treatments": {
+          "label": "Treatment"
+        },
+        "prices": {
+          "label": "Prices"
+        },
+        "reviews": {
+          "label": "Afterwards"
+        },
+        "contact": {
+          "label": "Appointment"
+        }
+      },
+      "arrive": {
+        "label": "Arrival",
+        "booking": "Book via WhatsApp"
+      },
+      "meet": {
+        "more": "More about Ratree"
+      },
+      "choose": {
+        "finder": "Not sure? Five questions and you'll know."
+      },
+      "prices": {
+        "title": "You pay per time slot.",
+        "text": "The same price for every massage with a set duration. Gift vouchers are on the prices page.",
+        "min": "min",
+        "all": "All prices"
+      },
+      "mat": {
+        "label": "On the mat",
+        "title": "On the mat with Ratree.",
+        "photoAlt": "Ratree at work during a massage at Montra"
+      },
+      "rest": {
+        "title": "Afterwards: how others experienced it."
+      },
+      "book": {
+        "label": "Appointment",
+        "or": "Or call",
+        "hours": "Opening hours"
+      },
+      "end": {
+        "title": "You've reached the end of the route.",
+        "text": "Pick a moment and send your request via WhatsApp. Montra will confirm whether it works."
+      },
+      "friction": "No account needed. Send a WhatsApp message and Montra confirms.",
+      "openToday": "Open today until {t}",
+      "openLater": "Open today from {t}",
+      "closedToday": "Closed today, open again {day}",
+      "proof": "{r} from {n} Google reviews",
+      "save": "€ {n} less than booking separately"
     }
   }
 }

@@ -55,3 +55,16 @@ Open daarna `http://localhost:4173`.
 | Contact | `/contact` | `/en/contact` |
 
 Paginatitels, SEO-teksten en URL's staan in `data/ui.json` onder `pages`. Verander je een URL, pas dan ook de redirects in `vercel.json` aan. De sitemap wordt automatisch gemaakt. Oude links zoals `/#prijzen` sturen vanzelf door naar de nieuwe pagina.
+
+## Verhaallijn van het ontwerp
+
+De hele site volgt één bezoek aan de salon, van ochtend tot avond:
+
+`Aankomen → Ontmoeten (Over Ratree) → Kiezen (Massagekeuze) → Behandelen → Afrekenen (Prijzen) → Nagenieten (Reviews) → Afspraak (Contact)` — zonder zichtbare nummers; de koppen en de voortgangslijn in het menu vertellen de route.
+
+- De navigatie is de route. Het magenta lijntje eronder laat zien hoe ver je in het bezoek bent; op de homepage loopt het mee tijdens het scrollen.
+- Achtergronden zijn wit; alleen de afspraakband en footer zijn donker pruim.
+- Onderaan elke pagina staat de volgende stap, zodat je van pagina naar pagina door het bezoek loopt.
+- Huisstijl uit het logo (`assets/images/logo-montra.png`): pruim #7a2468 (lotus) en goud #d9a334 (hand), op een witte basis. Letter Instrument Sans. Goud is alleen voor de afspraakknop, zodat die overal opvalt.
+- Hero: echte foto van Ratree aan het werk (`hero-ratree.jpg`, breed: `hero-ratree-wide.jpg`).
+- Bewezen principes: reviews naast elke afspraakknop (social proof), één opvallende knopkleur (Von Restorff), grote knoppen in duimbereik op mobiel (Fitts), weinig keuzes per scherm (Hick), voortgangslijn (goal gradient), "Vandaag open tot ..." uit de echte openingstijden, en echte besparing bij pakketten en strippenkaarten (anchoring). Geen nep-schaarste of aftelklokken.
