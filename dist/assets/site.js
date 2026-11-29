@@ -100,95 +100,61 @@
   });
   qsa('#mobile-menu a, #mobile-menu .js-book').forEach(el => el.addEventListener('click', () => { mobileMenu.hidden = true; menuButton?.setAttribute('aria-expanded','false'); }));
 
-  const bookingModal = qs('#booking-modal');
   const legalModal = qs('#legal-modal');
   const treatmentModal = qs('#treatment-modal');
-  const treatmentSelect = qs('#booking-treatment');
-  const durationSelect = qs('#booking-duration');
-  const dateInput = qs('#booking-date');
-  const timeSelect = qs('#booking-time');
-  const status = qs('#booking-status');
-  const nameInput = qs('#booking-name');
-  const noteInput = qs('#booking-note');
-
   const activeTreatments = treatments.filter(t => t.active);
-  const bookableItems = [
-    ...activeTreatments.map(t => ({type:'treatment', id:t.id, name:t.name, durations:t.durations || []})),
-    ...packages.map(p => ({type:'package', id:`package:${p.id}`, name:p.name, durations:[{minutes:p.duration,price:p.price}]}))
-  ];
-  treatmentSelect.innerHTML = `<option value="">${T.chooseTreatment}</option>` + bookableItems.map(x => `<option value="${x.id}">${x.name}</option>`).join('');
 
-  const today = new Date();
-  const localIso = new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
-  dateInput.min = localIso;
-
-  function selectedItem(){ return bookableItems.find(x => x.id === treatmentSelect.value); }
-  function updateDurations(){
-    const item = selectedItem();
-    if (!item) { durationSelect.innerHTML = `<option value="">${T.chooseTreatmentFirst}</option>`; durationSelect.disabled = true; updateTimes(); return; }
-    if (!item.durations.length) {
-      durationSelect.innerHTML = `<option value="contact">${T.durationOnRequest}</option>`;
-      durationSelect.disabled = false;
-    } else {
-      durationSelect.innerHTML = `<option value="">${T.chooseDuration}</option>` + item.durations.map(d => `<option value="${d.minutes}" data-price="${d.price}">${d.minutes} ${T.minutes} · ${euro(d.price)}</option>`).join('');
-      durationSelect.disabled = false;
+  /* ---------- Online boeken via Treatwell ----------
+     Het widgetscript laadt pas als iemand richting een afspraakknop gaat (of op de contactpagina).
+     Lukt laden niet, dan gaat de bezoeker gewoon naar de Treatwell-boekpagina. */
+  const TW = site.treatwell || {};
+  const TW_JS = 'https://widget.treatwell.nl/common/venue-menu/javascript/widget-button.js?v1';
+  const TW_CSS = 'https://widget.treatwell.nl/common/venue-menu/css/widget-button.css';
+  let twLoading = null;
+  function loadTreatwell(){
+    if (window.wahanda?.openOnlineBookingWidget) return Promise.resolve();
+    if (twLoading) return twLoading;
+    if (!document.querySelector(`link[href="${TW_CSS}"]`)) {
+      const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = TW_CSS; l.media = 'screen'; document.head.appendChild(l);
     }
-    updateTimes();
+    twLoading = new Promise((resolve, reject) => {
+      const done = () => window.wahanda?.openOnlineBookingWidget ? resolve() : reject();
+      const existing = document.querySelector(`script[src="${TW_JS}"]`);
+      if (existing) { existing.addEventListener('load', done); existing.addEventListener('error', reject); }
+      else { const sc = document.createElement('script'); sc.src = TW_JS; sc.async = true; sc.onload = done; sc.onerror = reject; document.head.appendChild(sc); }
+      setTimeout(reject, 6000);
+    });
+    twLoading.catch(() => { twLoading = null; });
+    return twLoading;
   }
-
-  const toMin = t => { if(!t) return 0; const [h,m]=t.split(':').map(Number); return h*60+m; };
-  const minToTime = n => `${String(Math.floor(n/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`;
-  function updateTimes(){
-    status.textContent = '';
-    const date = dateInput.value ? new Date(`${dateInput.value}T12:00:00`) : null;
-    if (!date) { timeSelect.innerHTML = `<option value="">${T.chooseDateFirst}</option>`; timeSelect.disabled = true; return; }
-    const hours = site.openingHours.find(h => Number(h.dayIndex) === date.getDay());
-    if (!hours?.open) { timeSelect.innerHTML = `<option value="">${T.closedDay}</option>`; timeSelect.disabled = true; status.textContent = T.pickOpenDay; return; }
-    const item = selectedItem();
-    const durationVal = durationSelect.value;
-    const duration = Number(durationVal) || 30;
-    let start = toMin(hours.from), end = toMin(hours.to);
-    const slots = [];
-    for (let t=start; t+duration<=end; t+=30) slots.push(minToTime(t));
-    if (!slots.length) { timeSelect.innerHTML = `<option value="">${T.noSlot}</option>`; timeSelect.disabled=true; return; }
-    timeSelect.innerHTML = `<option value="">${T.chooseTime}</option>`+slots.map(t=>`<option value="${t}">${t}</option>`).join('');
-    timeSelect.disabled = false;
-    if (item && !item.durations.length) status.textContent = T.agreedFirst;
+  function openBooking(){
+    const inline = qs('[data-book-inline]');
+    if (inline) { inline.scrollIntoView({behavior: 'smooth', block: 'start'}); return; }
+    loadTreatwell()
+      .then(() => window.wahanda.openOnlineBookingWidget(TW.widgetUrl))
+      .catch(() => { window.location.href = TW.bookingUrl; });
   }
-  treatmentSelect.addEventListener('change', updateDurations);
-  durationSelect.addEventListener('change', updateTimes);
-  dateInput.addEventListener('change', updateTimes);
-  updateDurations();
-
-  function openBooking(id){
-    if (id) {
-      treatmentSelect.value = id;
-      updateDurations();
-      if (durationSelect.options.length === 2 && durationSelect.options[1]?.value) durationSelect.selectedIndex = 1;
-    }
-    bookingModal.showModal();
-    document.body.classList.add('modal-open');
-    setTimeout(() => treatmentSelect.focus(), 30);
-  }
-  qsa('.js-book').forEach(btn => btn.addEventListener('click', () => openBooking(btn.dataset.treatment || '')));
-  qsa('.js-package-book').forEach(btn => btn.addEventListener('click', () => openBooking(`package:${btn.dataset.package}`)));
-  qsa('[data-close]').forEach(btn => btn.addEventListener('click', () => { btn.closest('dialog')?.close(); document.body.classList.remove('modal-open'); }));
-  [bookingModal, legalModal, treatmentModal].forEach(d => d.addEventListener('click', e => { if(e.target === d){ d.close(); document.body.classList.remove('modal-open'); }}));
-  [bookingModal, legalModal, treatmentModal].forEach(d => d.addEventListener('close', () => document.body.classList.remove('modal-open')));
-
-  qs('#booking-form').addEventListener('submit', e => {
-    e.preventDefault(); status.textContent = '';
-    const item = selectedItem();
-    if (!item || !dateInput.value || !timeSelect.value || !nameInput.value.trim()) { status.textContent=T.fillAll; return; }
-    const durationOption = durationSelect.options[durationSelect.selectedIndex];
-    const durationText = durationSelect.value === 'contact' ? T.onRequest : `${durationSelect.value} ${T.minutes}`;
-    const priceText = durationSelect.value === 'contact' ? T.onRequest : euro(durationOption?.dataset.price || 0);
-    const [y,m,d] = dateInput.value.split('-');
-    const lines = [site.booking.whatsappIntro,'',`${T.waTreatment}: ${item.name}`,`${T.waDuration}: ${durationText}`,`${T.waPrice}: ${priceText}`,`${T.waDate}: ${d}-${m}-${y}`,`${T.waTime}: ${timeSelect.value}`,`${T.waName}: ${nameInput.value.trim()}`];
-    if (noteInput.value.trim()) lines.push(`${T.waNote}: ${noteInput.value.trim()}`);
-    lines.push('',site.booking.whatsappOutro);
-    window.open(`https://wa.me/${site.phoneInternational}?text=${encodeURIComponent(lines.join('\n'))}`,'_blank','noopener');
+  qsa('.js-book').forEach(el => {
+    ['pointerenter', 'focus', 'touchstart'].forEach(ev => el.addEventListener(ev, () => { loadTreatwell().catch(() => {}); }, {once: true, passive: true}));
+    el.addEventListener('click', e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; // nieuw tabblad mag gewoon
+      e.preventDefault();
+      openBooking();
+    });
   });
+
+  // Contactpagina: de agenda staat in de pagina. Maakt het Treatwell-script geen iframe, dan zetten we hem er zelf in.
+  const twInline = qs('#wahanda-online-booking-widget-iframe');
+  if (twInline) {
+    window.addEventListener('load', () => setTimeout(() => {
+      if (twInline.querySelector('iframe')) return;
+      twInline.innerHTML = `<iframe title="${qs('[data-book-inline] h2')?.textContent || 'Treatwell'}" src="${TW.widgetUrl}" loading="lazy"></iframe>`;
+    }, 2500));
+  }
+
+  qsa('[data-close]').forEach(btn => btn.addEventListener('click', () => { btn.closest('dialog')?.close(); document.body.classList.remove('modal-open'); }));
+  [legalModal, treatmentModal].forEach(d => d.addEventListener('click', e => { if(e.target === d){ d.close(); document.body.classList.remove('modal-open'); }}));
+  [legalModal, treatmentModal].forEach(d => d.addEventListener('close', () => document.body.classList.remove('modal-open')));
 
   function openTreatmentDetail(id){
     const t = activeTreatments.find(x => x.id === id);
@@ -212,9 +178,8 @@
 
   qsa('.js-treatment-detail').forEach(btn => btn.addEventListener('click', () => openTreatmentDetail(btn.dataset.treatment)));
   qs('#treatment-detail-book')?.addEventListener('click', (e) => {
-    const id = e.currentTarget.dataset.treatment;
     treatmentModal.close();
-    openBooking(id);
+    openBooking();
   });
 
   qsa('[data-legal]').forEach(btn => btn.addEventListener('click', () => {
@@ -307,7 +272,7 @@
     const t=chooseResult();
     const special=t.id==='oncology';
     helperContent.innerHTML=`<div class="choice-result"><span class="eyebrow">${special?T.resultSpecial:T.resultMatch}</span><h3>${t.name}</h3><div class="result-type">${t.typeLabel || ''}</div><div class="result-card"><p>${t.description}</p><div class="result-facts"><span>${t.intensity || ''}</span><span>${t.oilLabel || ''}</span></div></div><p><small>${special?T.resultSpecialNote:T.resultNote}</small></p><div class="choice-result-actions"><button class="button button-book" id="choice-book">${special?T.contactUs:T.requestAppointment}</button><button class="button button-ghost" id="choice-detail">${T.viewTreatment}</button><button class="text-link" id="choice-restart">${T.restart}</button></div></div>`;
-    qs('#choice-book').addEventListener('click',()=>openBooking(t.id));
+    qs('#choice-book').addEventListener('click',()=>{ if(special) window.open(`https://wa.me/${site.phoneInternational}`,'_blank','noopener'); else openBooking(); });
     qs('#choice-detail').addEventListener('click',()=>openTreatmentDetail(t.id));
     qs('#choice-restart').addEventListener('click',resetChoice);
   }

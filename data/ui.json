@@ -26,7 +26,7 @@
     "durationsOnRequest": "Tarief en duur in overleg",
     "package": "Pakket",
     "minutes": "minuten",
-    "requestAppointment": "Afspraak aanvragen",
+    "requestAppointment": "Afspraak maken",
     "closed": "Gesloten",
     "days": [
       "Zondag",
@@ -84,13 +84,13 @@
     "reviewsTitle": "Ervaringen check je rechtstreeks bij Google.",
     "reviewsView": "Bekijk reviews op Google",
     "reviewsWrite": "Schrijf een review ↗",
-    "bookingEyebrow": "Afspraak aanvragen",
+    "bookingEyebrow": "Afspraak maken",
     "contactEyebrow": "Contact",
     "directions": "Route plannen",
     "socialAria": "Social en online profielen",
     "kvk": "KvK",
     "hoursEyebrow": "Openingstijden",
-    "hoursNote": "Afspraak gewenst? Vraag eerst een moment aan; de salon bevestigt de beschikbaarheid.",
+    "hoursNote": "Kom op afspraak. Online boeken kan altijd, ook buiten openingstijden.",
     "loadMap": "Kaart laden",
     "mapNote": "Google Maps wordt pas geladen na jouw keuze.",
     "mapTitle": "Google Maps locatie Montra Thai Massage",
@@ -116,7 +116,7 @@
     "fineprint": "Je aanvraag is pas definitief nadat Montra Thai Massage via WhatsApp heeft bevestigd.",
     "bestFor": "Past vooral bij",
     "legalEyebrow": "Informatie",
-    "cancellationHtml": "<section><h3>Afspraak aanvragen</h3><p>Een gekozen moment op deze website is een aanvraag. Montra Thai Massage bevestigt via WhatsApp of het tijdstip beschikbaar is.</p></section><section><h3>Annuleren</h3><p>Bij annulering minder dan 24 uur voor de afspraak behoudt Montra Thai Massage zich het recht voor om kosten in rekening te brengen.</p><p>Bij te late aankomst kan de behandeling worden ingekort zonder prijsreductie.</p></section>",
+    "cancellationHtml": "<section><h3>Afspraak maken</h3><p>Je boekt online via Treatwell. Daar zie je welke tijden vrij zijn en ontvang je de bevestiging van je afspraak. Bellen of een WhatsApp sturen kan ook.</p></section><section><h3>Annuleren</h3><p>Bij annulering minder dan 24 uur voor de afspraak behoudt Montra Thai Massage zich het recht voor om kosten in rekening te brengen.</p><p>Bij te late aankomst kan de behandeling worden ingekort zonder prijsreductie.</p></section>",
     "businessHeading": "Bedrijfsgegevens",
     "phone": "Telefoon",
     "email": "E-mail",
@@ -153,7 +153,7 @@
       "resultSpecialNote": "Bespreek je situatie eerst met Ratree. Deze keuzehulp geeft geen medisch advies.",
       "resultNote": "Deze suggestie is gebaseerd op je vijf antwoorden en is geen medische diagnose.",
       "contactUs": "Neem contact op",
-      "requestAppointment": "Afspraak aanvragen",
+      "requestAppointment": "Afspraak maken",
       "viewTreatment": "Bekijk behandeling",
       "restart": "Opnieuw kiezen",
       "questions": [
@@ -284,7 +284,7 @@
         "slug": "",
         "nav": "Home",
         "title": "Thaise massage Zoetermeer | Montra Thai Massage",
-        "description": "Thaise massage in Zoetermeer bij Ratree: traditioneel, met olie, sport of deep tissue. 30 min €35, 60 min €65. Afspraak via WhatsApp."
+        "description": "Thaise massage in Zoetermeer bij Ratree: traditioneel, met olie, sport of deep tissue. 30 min €35, 60 min €65. Online boeken via Treatwell."
       },
       "treatments": {
         "slug": "behandelingen",
@@ -299,7 +299,7 @@
         "slug": "massagekeuze",
         "nav": "Massagekeuze",
         "title": "Welke massage past bij mij? | Montra Thai Massage",
-        "description": "Welke Thaise massage past bij jou? Beantwoord vijf korte vragen en vraag daarna een afspraak aan bij Montra in Zoetermeer.",
+        "description": "Welke Thaise massage past bij jou? Beantwoord vijf korte vragen en boek daarna je afspraak bij Montra in Zoetermeer.",
         "eyebrow": "Persoonlijke massagekeuze",
         "h1": "Vijf vragen, dan weet je welke massage past.",
         "lead": "Klik aan wat voor jou geldt en je krijgt meteen een suggestie. Twijfel je dan nog, vraag het Ratree."
@@ -329,10 +329,10 @@
         "slug": "contact",
         "nav": "Contact",
         "title": "Contact & openingstijden | Montra Thai Massage Zoetermeer",
-        "description": "Adres, openingstijden, telefoon en WhatsApp van Montra Thai Massage, Poortugaalstraat 51 in Zoetermeer.",
+        "description": "Online boeken, adres, openingstijden, telefoon en WhatsApp van Montra Thai Massage, Poortugaalstraat 51 in Zoetermeer.",
         "eyebrow": "Contact & locatie",
-        "h1": "Kom langs in Zoetermeer.",
-        "lead": "Vraag je afspraak aan via WhatsApp of bel even. De salon bevestigt altijd of het gekozen moment beschikbaar is."
+        "h1": "Boek je massage in Zoetermeer.",
+        "lead": "Kies hieronder je behandeling en een vrije tijd. Een vraag over je klachten of een cadeaubon? Stuur Ratree een WhatsApp of bel even."
       }
     },
     "story": {
@@ -363,7 +363,7 @@
       },
       "arrive": {
         "label": "Aankomen",
-        "booking": "Afspraak via WhatsApp"
+        "booking": "Online boeken"
       },
       "meet": {
         "more": "Meer over Ratree"
@@ -392,9 +392,9 @@
       },
       "end": {
         "title": "Zin gekregen? Plan je massage.",
-        "text": "Kies een moment en stuur je aanvraag via WhatsApp. Montra bevestigt zelf of het past."
+        "text": "Kies een behandeling en een vrije tijd in de agenda. Een vraag stellen kan via WhatsApp."
       },
-      "friction": "Geen account nodig. Je stuurt een WhatsApp-bericht, Montra bevestigt.",
+      "friction": "Je ziet meteen welke tijden vrij zijn.",
       "openToday": "Vandaag open tot {t}",
       "openLater": "Vandaag open vanaf {t}",
       "closedToday": "Vandaag gesloten, {day} weer open",
@@ -410,7 +410,7 @@
         ],
         [
           "Hoe maak ik een afspraak?",
-          "Via WhatsApp of telefonisch op {phone}. Op deze site kies je behandeling, duur, datum en tijd; je stuurt dat als WhatsApp-bericht. Montra bevestigt daarna of het moment vrij is."
+          "Online via Treatwell: kies je behandeling, dag en een vrije tijd, en je afspraak staat vast. Je vindt de agenda op de contactpagina en achter elke knop “Afspraak maken”. Bellen of WhatsAppen op {phone} kan ook."
         ],
         [
           "Waar zit Montra Thai Massage?",
@@ -418,7 +418,7 @@
         ],
         [
           "Wanneer is de salon open?",
-          "{hours}. Kom niet zonder afspraak: vraag eerst een moment aan."
+          "{hours}. Kom niet zonder afspraak: boek eerst online of bel even."
         ],
         [
           "Welke massage kies ik bij vaste schouders of rugklachten?",
@@ -441,7 +441,9 @@
           "Nee. Montra Thai Massage biedt geen erotische en/of seksuele diensten aan."
         ]
       ]
-    }
+    },
+    "whatsappQuestion": "Vraag via WhatsApp",
+    "bookOnline": "Online boeken"
   },
   "en": {
     "htmlLang": "en",
@@ -470,7 +472,7 @@
     "durationsOnRequest": "Price and duration on request",
     "package": "Package",
     "minutes": "minutes",
-    "requestAppointment": "Request appointment",
+    "requestAppointment": "Book now",
     "closed": "Closed",
     "days": [
       "Sunday",
@@ -528,13 +530,13 @@
     "reviewsTitle": "Read real experiences directly on Google.",
     "reviewsView": "View reviews on Google",
     "reviewsWrite": "Write a review ↗",
-    "bookingEyebrow": "Request an appointment",
+    "bookingEyebrow": "Book an appointment",
     "contactEyebrow": "Contact",
     "directions": "Get directions",
     "socialAria": "Social and online profiles",
     "kvk": "Chamber of Commerce (KvK)",
     "hoursEyebrow": "Opening hours",
-    "hoursNote": "Want an appointment? Request a time first; the salon will confirm availability.",
+    "hoursNote": "Appointments only. You can book online any time, also outside opening hours.",
     "loadMap": "Load map",
     "mapNote": "Google Maps only loads once you choose to.",
     "mapTitle": "Google Maps location of Montra Thai Massage",
@@ -560,7 +562,7 @@
     "fineprint": "Your request is only final once Montra Thai Massage has confirmed it via WhatsApp.",
     "bestFor": "Best suited for",
     "legalEyebrow": "Information",
-    "cancellationHtml": "<section><h3>Requesting an appointment</h3><p>A time you choose on this website is a request. Montra Thai Massage will confirm via WhatsApp whether that time is available.</p></section><section><h3>Cancellations</h3><p>If you cancel less than 24 hours before your appointment, Montra Thai Massage reserves the right to charge a fee.</p><p>If you arrive late, the treatment may be shortened without a reduction in price.</p></section>",
+    "cancellationHtml": "<section><h3>Booking</h3><p>You book online through Treatwell. It shows which times are free and sends you the confirmation of your appointment. You can also call or send a WhatsApp.</p></section><section><h3>Cancellations</h3><p>If you cancel less than 24 hours before your appointment, Montra Thai Massage reserves the right to charge a fee.</p><p>If you arrive late, the treatment may be shortened without a reduction in price.</p></section>",
     "businessHeading": "Company details",
     "phone": "Phone",
     "email": "Email",
@@ -597,7 +599,7 @@
       "resultSpecialNote": "Please discuss your situation with Ratree first. This finder does not give medical advice.",
       "resultNote": "This suggestion is based on your five answers and is not a medical diagnosis.",
       "contactUs": "Get in touch",
-      "requestAppointment": "Request appointment",
+      "requestAppointment": "Book now",
       "viewTreatment": "View treatment",
       "restart": "Start again",
       "questions": [
@@ -728,7 +730,7 @@
         "slug": "",
         "nav": "Home",
         "title": "Thai Massage Zoetermeer | Montra Thai Massage",
-        "description": "Thai massage in Zoetermeer with Ratree: traditional, oil, sports or deep tissue. 30 min €35, 60 min €65. Book via WhatsApp."
+        "description": "Thai massage in Zoetermeer with Ratree: traditional, oil, sports or deep tissue. 30 min €35, 60 min €65. Book online through Treatwell."
       },
       "treatments": {
         "slug": "treatments",
@@ -743,7 +745,7 @@
         "slug": "massage-finder",
         "nav": "Massage finder",
         "title": "Which massage suits me? | Montra Thai Massage",
-        "description": "Answer five short questions and find out which Thai massage suits you. Then request an appointment at Montra in Zoetermeer right away.",
+        "description": "Answer five short questions and find out which Thai massage suits you. Then book an appointment at Montra in Zoetermeer right away.",
         "eyebrow": "Personal massage finder",
         "h1": "Five questions, and you know which massage fits.",
         "lead": "Tick what applies to you and you get a suggestion right away. Still unsure? Ask Ratree."
@@ -773,10 +775,10 @@
         "slug": "contact",
         "nav": "Contact",
         "title": "Contact & opening hours | Montra Thai Massage Zoetermeer",
-        "description": "Address, opening hours, phone and WhatsApp for Montra Thai Massage, Poortugaalstraat 51 in Zoetermeer.",
+        "description": "Book online, plus address, opening hours, phone and WhatsApp for Montra Thai Massage, Poortugaalstraat 51 in Zoetermeer.",
         "eyebrow": "Contact & location",
-        "h1": "Visit us in Zoetermeer.",
-        "lead": "Request your appointment via WhatsApp or give us a call. The salon always confirms whether your chosen time is available."
+        "h1": "Book your massage in Zoetermeer.",
+        "lead": "Pick your treatment and a free time below. A question about your complaints or a gift voucher? Send Ratree a WhatsApp or give us a call."
       }
     },
     "story": {
@@ -807,7 +809,7 @@
       },
       "arrive": {
         "label": "Arrival",
-        "booking": "Book via WhatsApp"
+        "booking": "Book online"
       },
       "meet": {
         "more": "More about Ratree"
@@ -836,9 +838,9 @@
       },
       "end": {
         "title": "Feel like it? Plan your massage.",
-        "text": "Pick a moment and send your request via WhatsApp. Montra will confirm whether it works."
+        "text": "Pick a treatment and a free time in the calendar. Questions are welcome on WhatsApp."
       },
-      "friction": "No account needed. Send a WhatsApp message and Montra confirms.",
+      "friction": "You see straight away which times are free.",
       "openToday": "Open today until {t}",
       "openLater": "Open today from {t}",
       "closedToday": "Closed today, open again {day}",
@@ -854,7 +856,7 @@
         ],
         [
           "How do I book?",
-          "Through WhatsApp or by phone on {phone}. On this site you pick a treatment, duration, date and time, and send it as a WhatsApp message. Montra then confirms whether the time is free."
+          "Online through Treatwell: pick your treatment, day and a free time, and your appointment is set. The calendar is on the contact page and behind every “Book now” button. You can also call or WhatsApp {phone}."
         ],
         [
           "Where is Montra Thai Massage?",
@@ -862,7 +864,7 @@
         ],
         [
           "When is the salon open?",
-          "{hours}. Please do not walk in without an appointment; request a time first."
+          "{hours}. Please do not walk in without an appointment; book online first or give us a call."
         ],
         [
           "Which massage should I pick for stiff shoulders or back pain?",
@@ -885,6 +887,8 @@
           "No. Montra Thai Massage does not offer erotic and/or sexual services."
         ]
       ]
-    }
+    },
+    "whatsappQuestion": "Ask via WhatsApp",
+    "bookOnline": "Book online"
   }
 }

@@ -15,15 +15,15 @@
       "title": "Ratree adjusts the massage to you.",
       "text": "Before you start, you say where it hurts and how firm you like it. Ratree works from that. Too hard or too soft? Just say so, even halfway through.",
       "secondaryText": "If you mostly want to unwind, the warm oil massage is a good pick. If your muscles are tight from sport or long hours at a desk, go for something firmer, like Deep Tissue or the sports massage.",
-      "closingText": "Still not sure? Try the massage finder (five questions) or ask Ratree when you request your appointment.",
+      "closingText": "Still not sure? Try the massage finder (five questions) or send Ratree a WhatsApp.",
       "imageAlt": "Ratree, massage therapist at Montra Thai Massage Zoetermeer"
     },
     "booking": {
-      "title": "Request your appointment via WhatsApp.",
-      "text": "Pick a treatment, duration, date and time. The site turns it into a WhatsApp message; you press send.",
-      "note": "This is an appointment request. Montra Thai Massage will confirm via WhatsApp whether your chosen time is available.",
-      "whatsappIntro": "Hello Montra Thai Massage, I would like to request an appointment.",
-      "whatsappOutro": "Is this time still available? I look forward to hearing whether you can confirm the appointment."
+      "title": "Book your appointment online.",
+      "text": "The calendar shows which times are still free. Pick your treatment, day and time, and your appointment is set.",
+      "note": "You book through Treatwell and see straight away which times are free. Want to ask something first? Send Ratree a WhatsApp.",
+      "widgetTitle": "Choose your treatment and time",
+      "widgetFallback": "Calendar not loading? Open it on Treatwell"
     },
     "galleryAlts": [
       "Atmosphere at Montra Thai Massage",
@@ -35,7 +35,7 @@
     ],
     "seo": {
       "title": "Thai Massage Zoetermeer | Montra Thai Massage",
-      "description": "Thai massage in Zoetermeer with Ratree: traditional, oil, sports or deep tissue. 30 min €35, 60 min €65. Book via WhatsApp."
+      "description": "Thai massage in Zoetermeer with Ratree: traditional, oil, sports or deep tissue. 30 min €35, 60 min €65. Book online through Treatwell."
     }
   },
   "treatments": {
@@ -140,7 +140,7 @@
       {
         "heading": "3. Appointments and cancellations",
         "text": [
-          "Appointments can be requested by phone, email, WhatsApp or via the website.",
+          "Appointments can be booked online through Treatwell, or made by phone, email or WhatsApp.",
           "If you cancel less than 24 hours before the appointment, Montra Thai Massage reserves the right to charge a fee.",
           "If you arrive late, the treatment may be shortened without a reduction in price.",
           "Montra Thai Massage reserves the right to cancel or change an appointment if necessary."
@@ -192,7 +192,7 @@
       {
         "heading": "What data is processed?",
         "text": [
-          "This website has no account area and does not store the booking form. When you contact us via WhatsApp, phone or email, the details you share in that contact are processed."
+          "This website has no account area of its own. When you book through Treatwell, Treatwell processes the details you enter there. When you contact us via WhatsApp, phone or email, the details you share in that contact are processed."
         ]
       },
       {
@@ -216,7 +216,7 @@
       {
         "heading": "Privacy questions",
         "text": [
-          "For questions about personal data, please contact info@montrathaimassage.nl."
+          "Online booking runs through Treatwell; their terms and privacy policy apply to it. The booking calendar is loaded from Treatwell. WhatsApp and email are subject to the terms and privacy rules of the respective provider. Google Maps is only loaded on this website after you deliberately click ‘Load map’."
         ]
       }
     ]

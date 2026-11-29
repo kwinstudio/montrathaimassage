@@ -78,7 +78,7 @@ function render(lang, key){
       <div class="treatment-topline"><h3>${esc(tr.name)}</h3><span>${tr.durations?.length ? `${t.fromLower} ${euro(Math.min(...tr.durations.map(d=>d.price)))}` : esc(t.onRequest)}</span></div>
       <p>${esc(tr.teaser || tr.description)}</p>
       <div class="treatment-meta"><span>${esc(tr.intensity || t.tailored)}</span><span>${esc(tr.oilLabel || '')}</span></div>
-      <div class="treatment-actions"><button class="button button-ghost js-treatment-detail" data-treatment="${esc(tr.id)}">${esc(t.viewTreatment)}</button><button class="text-link js-book" data-treatment="${esc(tr.id)}">${esc(t.bookShort)} <span aria-hidden="true">↗</span></button></div>
+      <div class="treatment-actions"><button class="button button-ghost js-treatment-detail" data-treatment="${esc(tr.id)}">${esc(t.viewTreatment)}</button><a class="text-link js-book" href="${esc(site.treatwell.bookingUrl)}" target="_blank" rel="noopener" data-treatment="${esc(tr.id)}">${esc(t.bookShort)} <span aria-hidden="true">↗</span></a></div>
     </div>
   </article>`;
 
@@ -104,7 +104,7 @@ function render(lang, key){
           <h1>${esc(site.hero.title)}</h1>
           <p class="lead">${esc(site.hero.copy)}</p>
           <div class="hero-actions">
-            <button class="button button-book button-lg js-book">${esc(site.hero.primaryCta)} ${ARROW}</button>
+            <a class="button button-book button-lg js-book" href="${esc(site.treatwell.bookingUrl)}" target="_blank" rel="noopener">${esc(site.hero.primaryCta)} ${ARROW}</a>
             <a class="text-link" href="${P('choice')}">${esc(site.hero.secondaryCta)}</a>
           </div>
           <p class="microcopy">${esc(S.friction)}</p>
@@ -222,7 +222,7 @@ function render(lang, key){
   const bookingBand = () => `
     <section class="booking-band section-pad tone-6"${key === 'home' ? ' data-route-step="6"' : ''}>
       <div class="booking-copy">${key === 'home' ? stepChapter('contact') : chapter(num(ROUTE.length), S.book.label)}<h2>${esc(site.booking.title)}</h2><p>${esc(site.booking.note)}</p>
-        <div class="booking-actions"><button class="button button-book button-lg js-book">${esc(t.book)} ${ARROW}</button><a class="text-link" href="tel:+${site.phoneInternational}">${esc(S.book.or)} ${esc(site.phoneDisplay)}</a></div>
+        <div class="booking-actions"><a class="button button-book button-lg js-book" href="${esc(site.treatwell.bookingUrl)}" target="_blank" rel="noopener">${esc(t.book)} ${ARROW}</a><a class="text-link" href="tel:+${site.phoneInternational}">${esc(S.book.or)} ${esc(site.phoneDisplay)}</a><a class="text-link" href="https://wa.me/${site.phoneInternational}" target="_blank" rel="noopener">${esc(t.whatsappQuestion)}</a></div>
         <p class="microcopy"><span class="stars" aria-hidden="true">★★★★★</span> ${esc(proof)} · <span data-open-today></span></p>
       </div>
       <div class="booking-hours"><span class="eyebrow">${esc(S.book.hours)}</span><ul>${shortHours}</ul></div>
@@ -266,9 +266,16 @@ function render(lang, key){
     </section>` : '';
   const openingRows = site.openingHours.map(h => `<div class="hours-row"><span>${esc(t.days[h.dayIndex] || h.day)}</span><strong>${h.open ? `${esc(h.from)}–${esc(h.to)}` : esc(t.closed)}</strong></div>`).join('');
   const socialLinks = (site.socials || []).filter(s => s.url).map(s => `<a class="social-link social-${esc(s.kind || 'link')}" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)} <span aria-hidden="true">↗</span></a>`).join('');
+  const tw = site.treatwell;
+  const bookSection = () => `
+    <section class="book-section section-pad section-tight-top" id="${lang === 'nl' ? 'boeken' : 'book'}" data-book-inline>
+      <div class="book-head"><span class="eyebrow">${esc(t.bookOnline)}</span><h2>${esc(site.booking.widgetTitle)}</h2><p>${esc(site.booking.note)}</p></div>
+      <div class="book-frame"><div id="wahanda-online-booking-widget-iframe" data-widget-url="${esc(tw.widgetUrl)}"></div></div>
+      <p class="book-fallback"><a class="text-link" href="${esc(tw.bookingUrl)}" target="_blank" rel="noopener">${esc(site.booking.widgetFallback)} <span aria-hidden="true">↗</span></a></p>
+    </section>`;
   const contactSection = () => `
     <section class="contact-section section-pad section-tight-top" id="contact">
-      <div class="contact-card"><span class="eyebrow">${esc(t.contactEyebrow)}</span><h2>Montra Thai Massage</h2><a href="tel:+${site.phoneInternational}">${esc(site.phoneDisplay)}</a><a href="mailto:${esc(site.email)}">${esc(site.email)}</a><p>${esc(site.address)}</p><div class="contact-actions"><a class="button button-book" href="https://wa.me/${site.phoneInternational}" target="_blank" rel="noopener">WhatsApp</a><a class="button button-ghost" href="${esc(site.reviews.googleMapsUrl)}" target="_blank" rel="noopener">${esc(t.directions)}</a></div><div class="social-links" aria-label="${esc(t.socialAria)}">${socialLinks}</div><small>${esc(t.kvk)} ${esc(site.kvk)}</small></div>
+      <div class="contact-card"><span class="eyebrow">${esc(t.contactEyebrow)}</span><h2>Montra Thai Massage</h2><a href="tel:+${site.phoneInternational}">${esc(site.phoneDisplay)}</a><a href="mailto:${esc(site.email)}">${esc(site.email)}</a><p>${esc(site.address)}</p><div class="contact-actions"><a class="button button-ghost" href="https://wa.me/${site.phoneInternational}" target="_blank" rel="noopener">${esc(t.whatsappQuestion)}</a><a class="button button-ghost" href="${esc(site.reviews.googleMapsUrl)}" target="_blank" rel="noopener">${esc(t.directions)}</a></div><div class="social-links" aria-label="${esc(t.socialAria)}">${socialLinks}</div><small>${esc(t.kvk)} ${esc(site.kvk)}</small></div>
       <div class="hours-card"><span class="eyebrow">${esc(t.hoursEyebrow)}</span>${openingRows}<p class="hours-note">${esc(t.hoursNote)}</p></div>
       <div class="map-card"><div class="map-placeholder" data-map><div><span class="map-icon">${PIN}</span><h3>${esc(streetAddress)}</h3><p>${esc(postalCity)}</p><button class="button button-primary" data-load-map>${esc(t.loadMap)}</button><small>${esc(t.mapNote)}</small></div></div></div>
     </section>`;
@@ -281,7 +288,7 @@ function render(lang, key){
     prices: () => pageHero(page) + pricesSection() + nextStep() + bookingBand(),
     about: () => aboutSection() + gallerySection() + nextStep() + bookingBand(),
     reviews: () => reviewsSection({main: true}) + gallerySection() + nextStep() + bookingBand(),
-    contact: () => pageHero(page) + contactSection() + faqSection()
+    contact: () => pageHero(page) + bookSection() + contactSection() + faqSection()
   }[key]();
 
   const routeProgress = key === 'home' ? 0 : (stepIndex + 1) / ROUTE.length;
@@ -315,7 +322,7 @@ function render(lang, key){
     address: {'@type': 'PostalAddress', streetAddress, postalCode: (postalCity.match(/\d{4}\s?[A-Z]{2}/) || ['2729 HB'])[0], addressLocality: 'Zoetermeer', addressRegion: 'Zuid-Holland', addressCountry: 'NL'},
     areaServed: {'@type': 'City', name: 'Zoetermeer'},
     hasMap: site.reviews.googleMapsUrl,
-    sameAs: [site.reviews.googleMapsUrl],
+    sameAs: [site.reviews.googleMapsUrl, site.treatwell.bookingUrl],
     knowsAbout: ['Thaise massage', 'Thai massage', ...treatments.map(tr => tr.name)],
     employee: {'@type': 'Person', name: 'Ratree', jobTitle: lang === 'nl' ? 'Masseuse' : 'Massage therapist', worksFor: {'@id': bizId}},
     identifier: {'@type': 'PropertyValue', propertyID: 'KvK', value: site.kvk},
@@ -325,7 +332,9 @@ function render(lang, key){
       opens: h.from,
       closes: h.to
     })),
-    hasOfferCatalog: {'@type': 'OfferCatalog', name: t.pages.treatments.nav, itemListElement: offers}
+    hasOfferCatalog: {'@type': 'OfferCatalog', name: t.pages.treatments.nav, itemListElement: offers},
+    acceptsReservations: true,
+    potentialAction: {'@type': 'ReserveAction', name: t.book, target: {'@type': 'EntryPoint', urlTemplate: site.treatwell.bookingUrl, inLanguage: t.htmlLang, actionPlatform: ['https://schema.org/DesktopWebPlatform', 'https://schema.org/MobileWebPlatform']}, result: {'@type': 'Reservation', name: t.book}}
   };
   const graph = [
     business,
@@ -372,7 +381,10 @@ function render(lang, key){
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@85..100,400..700&display=swap">
-  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/site.css">${key === 'contact' ? `
+  <link rel="preconnect" href="https://widget.treatwell.nl">
+  <link rel="stylesheet" href="https://widget.treatwell.nl/common/venue-menu/css/widget-button.css" media="screen">
+  <script src="https://widget.treatwell.nl/common/venue-menu/javascript/widget-button.js?v1" defer></script>` : ''}
   <script type="application/ld+json">${JSON.stringify(schema)}</script>
 </head>
 <body class="page-${key}" data-step="${stepIndex + 1}">
@@ -384,13 +396,13 @@ function render(lang, key){
         <ol>${ROUTE.map(routeLink).join('')}</ol>
       </nav>
       ${langSwitch}
-      <button class="button button-book header-cta js-book">${esc(t.book)}</button>
+      <a class="button button-book header-cta js-book" href="${esc(site.treatwell.bookingUrl)}" target="_blank" rel="noopener">${esc(t.book)}</a>
       <button class="menu-toggle" aria-label="${esc(t.menuOpen)}" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
     </div>
     <div class="mobile-menu" id="mobile-menu" hidden>
       <a href="${P('home')}"${key === 'home' ? ' aria-current="page"' : ''}>${esc(S.home)}</a>
       ${ROUTE.map((k, i) => `<a href="${P(k)}"${k === key ? ' aria-current="page"' : ''}>${esc(t.pages[k].nav)}</a>`).join('')}
-      <button class="button button-book js-book">${esc(t.book)}</button>
+      <a class="button button-book js-book" href="${esc(site.treatwell.bookingUrl)}" target="_blank" rel="noopener">${esc(t.book)}</a>
     </div>
   </header>
 
@@ -400,11 +412,8 @@ function render(lang, key){
   <div class="ribbon ribbon-footer" aria-hidden="true"></div>
   <footer class="site-footer section-pad"><div class="footer-brand"><div><strong>Montra Thai Massage</strong><p>${esc(site.address)}</p></div></div><nav class="footer-nav" aria-label="${esc(t.footerNavAria)}">${PAGE_KEYS.map(k => navLink(k)).join('')}</nav><div class="footer-links">${Object.entries(t.legalTitles).map(([k, v]) => `<button data-legal="${k}">${esc(v)}</button>`).join('')}</div><div class="footer-bottom"><span>© 2026 Montra Thai Massage</span><span>${esc(site.noEroticText)}</span></div></footer>
 
-  <div class="mobile-sticky"><button class="button button-book js-book">${esc(t.book)} ${ARROW}</button><small><span class="stars" aria-hidden="true">★★★★★</span> ${esc(proof)}</small></div>
+  <div class="mobile-sticky"><a class="button button-book js-book" href="${esc(site.treatwell.bookingUrl)}" target="_blank" rel="noopener">${esc(t.book)} ${ARROW}</a><small><span class="stars" aria-hidden="true">★★★★★</span> ${esc(proof)}</small></div>
 
-  <dialog class="modal booking-modal" id="booking-modal" aria-labelledby="booking-title">
-    <div class="modal-shell"><button class="modal-close" data-close aria-label="${esc(t.close)}">×</button><div class="modal-head"><span class="eyebrow">${esc(t.bookingModalEyebrow)}</span><h2 id="booking-title">${esc(t.bookingModalTitle)}</h2><p>${esc(site.booking.note)}</p><p class="modal-proof"><span class="stars" aria-hidden="true">★★★★★</span> ${esc(proof)}</p></div><form id="booking-form" novalidate><div class="form-grid"><label><span>${esc(t.fieldTreatment)}</span><select id="booking-treatment" required></select></label><label><span>${esc(t.fieldDuration)}</span><select id="booking-duration" required></select></label><label><span>${esc(t.fieldDate)}</span><input id="booking-date" type="date" lang="${t.htmlLang}" required></label><label><span>${esc(t.fieldTime)}</span><select id="booking-time" required></select></label><label class="full"><span>${esc(t.fieldName)}</span><input id="booking-name" type="text" autocomplete="name" required placeholder="${esc(t.namePlaceholder)}"></label><label class="full"><span>${esc(t.fieldNote)} <em>${esc(t.optional)}</em></span><textarea id="booking-note" rows="3" placeholder="${esc(t.notePlaceholder)}"></textarea></label></div><div class="form-status" id="booking-status" aria-live="polite"></div><button class="button button-book button-block button-lg" type="submit">${esc(t.submit)}</button><small class="form-fineprint">${esc(t.fineprint)}</small></form></div>
-  </dialog>
 
   <dialog class="modal treatment-modal" id="treatment-modal" aria-labelledby="treatment-detail-title">
     <div class="modal-shell treatment-detail-shell"><button class="modal-close" data-close aria-label="${esc(t.close)}">×</button>
@@ -471,10 +480,11 @@ fs.writeFileSync(path.join(root,'dist','sitemap.xml'), sitemap);
 
 > ${s.seo.description}
 
-${s.businessName} is een massagesalon in Zoetermeer (Zuid-Holland). Masseuse: Ratree. Afspraken gaan via WhatsApp of telefoon; de salon bevestigt zelf of een tijdstip vrij is. ${s.noEroticText}
+${s.businessName} is een massagesalon in Zoetermeer (Zuid-Holland). Masseuse: Ratree. Afspraken boek je online via Treatwell (${s.treatwell.bookingUrl}); daar zie je welke tijden vrij zijn. Bellen of WhatsAppen kan ook, bijvoorbeeld voor vragen of een cadeaubon. ${s.noEroticText}
 
 ## Contact
 - Adres: ${s.address}
+- Online boeken: ${s.treatwell.bookingUrl} (Treatwell)
 - Telefoon / WhatsApp: ${s.phoneDisplay} (https://wa.me/${s.phoneInternational})
 - E-mail: ${s.email}
 - KvK: ${s.kvk}
