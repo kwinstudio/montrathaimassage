@@ -279,17 +279,21 @@ function render(lang, key){
 
   const aboutSection = ({teaser} = {}) => {
     const H = teaser ? 'h2' : 'h1';
+    const A = site.trust.about;
     return `
     <section class="trust-section section-pad tone-1" id="over"${teaser ? ' data-route-step="1"' : ''}>
       <div class="trust-media">${pic(site.trust.image, {alt: site.trust.imageAlt, sizes: '(min-width: 900px) 480px, 92vw', lazy: teaser})}</div>
       <div class="trust-copy">
         ${teaser ? stepChapter('about') : pageChapter()}
-        <${H}>${esc(site.trust.title)}</${H}>
-        <p class="trust-intro">${esc(site.trust.text)}</p>
+        ${teaser || !A ? `<${H}>${esc(site.trust.title)}</${H}>
+        <p class="trust-intro">${esc(site.trust.text)}</p>` : `<h1>${esc(A.title)}</h1>
+        <p class="trust-intro">${esc(A.intro)}</p>
+        <blockquote class="ratree-voice">${A.voice.map(v => `<p>${esc(v)}</p>`).join('')}<footer>${esc(A.signature)}</footer></blockquote>
+        <p>${esc(site.trust.text)}</p>`}
         ${teaser ? `<a class="text-link" href="${P('about')}">${esc(S.meet.more)} ${ARROW}</a>` : `<p>${esc(site.trust.secondaryText || '')}</p><p>${esc(site.trust.closingText || '')}</p>`}
       </div>
     </section>
-    ${teaser ? '' : `<section class="section section-pad points-section"><ol class="mat-points">${t.trustPoints.map(([title, text]) => `<li><strong>${esc(title)}</strong><span>${esc(text)}</span></li>`).join('')}</ol></section>`}`;
+    ${teaser ? '' : `<section class="section section-pad points-section"><ol class="mat-points">${(A?.points || t.trustPoints).map(([title, text]) => `<li><strong>${esc(title)}</strong><span>${esc(text)}</span></li>`).join('')}</ol></section>`}`;
   };
 
   const gallerySection = () => `<section class="gallery-section section-pad"><div class="section-heading"><span class="eyebrow">${esc(t.galleryEyebrow)}</span><h2>${esc(t.galleryTitle)}</h2></div><div class="gallery-grid">${site.gallery.map((g,i) => `<figure class="gallery-item gallery-${i+1}">${pic(g.src, {alt: g.alt, sizes: i === 0 ? '(min-width: 900px) 600px, 110vw' : '(min-width: 900px) 600px, 92vw'})}</figure>`).join('')}</div></section>`;
@@ -431,7 +435,7 @@ function render(lang, key){
     hasMap: site.reviews.googleMapsUrl,
     sameAs: [site.reviews.googleMapsUrl, site.treatwell.bookingUrl, ...followLinks.map(s => s.url)],
     knowsAbout: ['Thaise massage', 'Thai massage', ...treatments.map(tr => tr.name)],
-    employee: {'@type': 'Person', name: 'Ratree', jobTitle: lang === 'nl' ? 'Masseuse' : 'Massage therapist', worksFor: {'@id': bizId}},
+    employee: {'@type': 'Person', name: 'Ratree', jobTitle: lang === 'nl' ? 'Masseuse' : 'Massage therapist', worksFor: {'@id': bizId}, knowsAbout: 'Thaise massage', hasCredential: {'@type': 'EducationalOccupationalCredential', credentialCategory: 'certificate', name: lang === 'nl' ? 'Certificaat Thaise massage' : 'Certificate in Thai massage'}, ...(site.trust.about ? {description: site.trust.about.intro} : {})},
     identifier: {'@type': 'PropertyValue', propertyID: 'KvK', value: site.kvk},
     ...(site.vatId ? {vatID: site.vatId} : {}),
     openingHoursSpecification: site.openingHours.filter(h=>h.open).map(h => ({
@@ -591,7 +595,7 @@ fs.writeFileSync(path.join(root,'dist','sitemap.xml'), sitemap);
 
 > ${s.seo.description}
 
-${s.businessName} is een massagesalon in Zoetermeer (Zuid-Holland). Masseuse: Ratree. Afspraken boek je online via Treatwell (${s.treatwell.bookingUrl}); daar zie je welke tijden vrij zijn. Vragen of een cadeaubon: stuur een WhatsApp-bericht. De eigenaar wordt liever niet gebeld. ${s.noEroticText}
+${s.businessName} is een massagesalon in Zoetermeer (Zuid-Holland). Masseuse: Ratree, officieel gecertificeerd in Thaise massage en volgt regelmatig bijscholing. Afspraken boek je online via Treatwell (${s.treatwell.bookingUrl}); daar zie je welke tijden vrij zijn. Vragen of een cadeaubon: stuur een WhatsApp-bericht. De eigenaar wordt liever niet gebeld. ${s.noEroticText}
 
 ## Contact
 - Adres: ${s.address}

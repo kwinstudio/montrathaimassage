@@ -596,3 +596,9 @@ img.is-loaded{transition:opacity .6s ease,filter .9s ease,transform .9s var(--ea
   .swipe-dots i{width:7px;height:7px;border-radius:4px;background:#d9ced6;transition:background .2s,width .25s var(--ease)}
   .swipe-dots i.on{background:var(--jade);width:18px}
 }
+
+/* ---------- Ratree in haar eigen woorden (Over-pagina) ---------- */
+.ratree-voice{margin:28px 0;padding:4px 0 4px 22px;border-left:3px solid var(--jade)}
+.ratree-voice p{font-size:1.12rem;line-height:1.6;color:var(--ink)!important;margin:0 0 12px}
+.ratree-voice footer{font-weight:600;color:var(--jade);font-size:.95rem}
+.ratree-voice footer::before{content:"— "}

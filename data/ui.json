@@ -318,7 +318,7 @@
         "slug": "over-ratree",
         "nav": "Over Ratree",
         "title": "Over Ratree | Montra Thai Massage Zoetermeer",
-        "description": "Ratree is de masseuse van Montra Thai Massage in Zoetermeer. Lees hoe ze werkt en wat je kunt verwachten."
+        "description": "Ratree is gecertificeerd in Thaise massage en masseuse bij Montra Thai Massage in Zoetermeer. Lees hoe ze werkt en wat je kunt verwachten."
       },
       "reviews": {
         "slug": "reviews",
@@ -424,6 +424,10 @@
         [
           "Wat kost een Thaise massage bij Montra?",
           "Een Thaise massage kost {prices}. De andere massages kosten van €{min} tot €{max}, afhankelijk van soort en duur. Alle prijzen zijn inclusief btw. Bij de Thaise massage en de ontspanningsmassage geeft Treatwell in daluren tot 5% korting."
+        ],
+        [
+          "Is Ratree gecertificeerd?",
+          "Ja. Ratree is officieel gecertificeerd in Thaise massagetechnieken en volgt regelmatig bijscholing."
         ],
         [
           "Hoe maak ik een afspraak?",
@@ -786,7 +790,7 @@
         "slug": "about",
         "nav": "About Ratree",
         "title": "About Ratree | Montra Thai Massage Zoetermeer",
-        "description": "Ratree is the massage therapist at Montra Thai Massage in Zoetermeer. Read how she works and what to expect."
+        "description": "Ratree is certified in Thai massage and works at Montra Thai Massage in Zoetermeer. Read how she works and what to expect."
       },
       "reviews": {
         "slug": "reviews",
@@ -892,6 +896,10 @@
         [
           "How much does a Thai massage at Montra cost?",
           "A Thai massage costs {prices}. The other massages range from €{min} to €{max}, depending on type and duration. All prices include VAT. For the Thai massage and the relaxation massage, Treatwell gives up to 5% off at quiet times."
+        ],
+        [
+          "Is Ratree certified?",
+          "Yes. Ratree is officially certified in Thai massage techniques and regularly takes further training."
         ],
         [
           "How do I book?",
