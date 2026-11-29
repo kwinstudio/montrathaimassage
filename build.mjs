@@ -199,7 +199,8 @@ function render(lang, key){
         <div class="hero-copy">
           ${chapter('00', S.arrive.label)}
           <h1>${esc(site.hero.title)}</h1>
-          <p class="lead">${esc(site.hero.copy)}</p>
+          ${site.hero.typeWords?.length ? `<p class="lead hero-type"><span class="sr-only">${esc(site.hero.typeLead)} ${esc(site.hero.typeWords.join(', '))}.</span><span aria-hidden="true">${esc(site.hero.typeLead)} <span class="tw" data-words="${esc(JSON.stringify(site.hero.typeWords))}">${esc(site.hero.typeWords[0])}</span><span class="tw-caret"></span></span></p>
+          <p class="lead lead-rest">${esc(site.hero.typeRest)}</p>` : `<p class="lead">${esc(site.hero.copy)}</p>`}
           <div class="hero-actions">
             <a class="button button-book button-lg js-book" href="${esc(site.treatwell.bookingUrl)}" target="_blank" rel="noopener">${esc(site.hero.primaryCta)} ${ARROW}</a>
             <a class="text-link" href="${P('choice')}">${esc(site.hero.secondaryCta)}</a>
