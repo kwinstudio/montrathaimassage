@@ -372,7 +372,7 @@ function render(lang, key){
     </section>`;
   const contactSection = () => `
     <section class="contact-section section-pad section-tight-top" id="contact">
-      <div class="contact-card"><span class="eyebrow">${esc(t.contactEyebrow)}</span><h2>Montra Thai Massage</h2><a href="https://wa.me/${site.phoneInternational}" target="_blank" rel="noopener">WhatsApp ${esc(site.phoneDisplay)}</a><a href="mailto:${esc(site.email)}">${esc(site.email)}</a><p>${esc(site.address)}</p><div class="contact-actions"><a class="button button-ghost" href="https://wa.me/${site.phoneInternational}" target="_blank" rel="noopener">${esc(t.whatsappQuestion)}</a><a class="button button-ghost" href="${esc(site.reviews.googleMapsUrl)}" target="_blank" rel="noopener">${esc(t.directions)}</a></div><div class="social-links" aria-label="${esc(t.socialAria)}">${socialLinks}</div><small>${esc(t.kvk)} ${esc(site.kvk)}</small></div>
+      <div class="contact-card"><span class="eyebrow">${esc(t.contactEyebrow)}</span><h2>Montra Thai Massage</h2><a href="https://wa.me/${site.phoneInternational}" target="_blank" rel="noopener">WhatsApp ${esc(site.phoneDisplay)}</a><a href="mailto:${esc(site.email)}">${esc(site.email)}</a><p>${esc(site.address)}</p><div class="contact-actions"><a class="button button-ghost" href="https://wa.me/${site.phoneInternational}" target="_blank" rel="noopener">${esc(t.whatsappQuestion)}</a><a class="button button-ghost" href="${esc(site.reviews.googleMapsUrl)}" target="_blank" rel="noopener">${esc(t.directions)}</a></div><div class="social-links" aria-label="${esc(t.socialAria)}">${socialLinks}</div><small>${esc(t.kvk)} ${esc(site.kvk)}${site.vatId ? ` · ${esc(t.vat)} ${esc(site.vatId)}` : ''}</small></div>
       <div class="hours-card"><span class="eyebrow">${esc(t.hoursEyebrow)}</span>${openingRows}<p class="hours-note">${esc(t.hoursNote)}</p></div>
       <div class="map-card"><div class="map-placeholder" data-map><div><span class="map-icon">${PIN}</span><h3>${esc(streetAddress)}</h3><p>${esc(postalCity)}</p><button class="button button-primary" data-load-map>${esc(t.loadMap)}</button><small>${esc(t.mapNote)}</small></div></div></div>
     </section>`;
@@ -381,7 +381,7 @@ function render(lang, key){
   const legalHtml = (list) => list.map(s => `<section><h3>${esc(s.heading)}</h3>${s.text.map(p=>`<p>${esc(p)}</p>`).join('')}</section>`).join('');
   const legalIds = lang === 'nl' ? {privacy: 'privacy', terms: 'voorwaarden', cancellation: 'annuleren', business: 'bedrijfsgegevens'} : {privacy: 'privacy', terms: 'terms', cancellation: 'cancellations', business: 'company-details'};
   const legalHref = (k) => `${P('legal')}#${legalIds[k]}`;
-  const businessHtml = `<section><p><strong>Montra Thai Massage</strong><br>${esc(site.address)}<br>WhatsApp: ${esc(site.phoneDisplay)}<br>${esc(t.email)}: <a href="mailto:${esc(site.email)}">${esc(site.email)}</a><br>${esc(t.kvk)}: ${esc(site.kvk)}</p></section><section><h3>${esc(t.serviceHeading)}</h3><p>${esc(t.serviceText)}</p></section>`;
+  const businessHtml = `<section><p><strong>Montra Thai Massage</strong><br>${esc(site.address)}<br>WhatsApp: ${esc(site.phoneDisplay)}<br>${esc(t.email)}: <a href="mailto:${esc(site.email)}">${esc(site.email)}</a><br>${esc(t.kvk)}: ${esc(site.kvk)}${site.vatId ? `<br>${esc(t.vat)}: ${esc(site.vatId)}` : ''}</p></section><section><h3>${esc(t.serviceHeading)}</h3><p>${esc(t.serviceText)}</p></section>`;
   const legalPage = () => `
     <section class="legal-page section-pad section-tight-top">
       <nav class="legal-toc" aria-label="${esc(page.nav)}">${Object.entries(t.legalTitles).map(([k, v]) => `<a href="#${legalIds[k]}">${esc(v)}</a>`).join('')}</nav>
@@ -437,6 +437,7 @@ function render(lang, key){
     knowsAbout: ['Thaise massage', 'Thai massage', ...treatments.map(tr => tr.name)],
     employee: {'@type': 'Person', name: 'Ratree', jobTitle: lang === 'nl' ? 'Masseuse' : 'Massage therapist', worksFor: {'@id': bizId}},
     identifier: {'@type': 'PropertyValue', propertyID: 'KvK', value: site.kvk},
+    ...(site.vatId ? {vatID: site.vatId} : {}),
     openingHoursSpecification: site.openingHours.filter(h=>h.open).map(h => ({
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: `https://schema.org/${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][h.dayIndex]}`,
@@ -522,7 +523,7 @@ function render(lang, key){
   </main>
 
   <div class="ribbon ribbon-footer" aria-hidden="true"></div>
-  <footer class="site-footer section-pad"><div class="footer-brand"><div><strong>Montra Thai Massage</strong><p>${esc(site.address)}<br>${esc(t.kvk)} ${esc(site.kvk)} · <a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p></div></div><nav class="footer-nav" aria-label="${esc(t.footerNavAria)}">${PAGE_KEYS.map(k => navLink(k)).join('')}</nav><div class="footer-links">${Object.entries(t.legalTitles).map(([k, v]) => `<a href="${legalHref(k)}">${esc(v)}</a>`).join('')}</div><div class="footer-bottom"><span>© 2026 Montra Thai Massage</span><span>${esc(site.noEroticText)}</span></div></footer>
+  <footer class="site-footer section-pad"><div class="footer-brand"><div><strong>Montra Thai Massage</strong><p>${esc(site.address)}<br>${esc(t.kvk)} ${esc(site.kvk)}${site.vatId ? ` · ${esc(t.vat)} ${esc(site.vatId)}` : ''} · <a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p></div></div><nav class="footer-nav" aria-label="${esc(t.footerNavAria)}">${PAGE_KEYS.map(k => navLink(k)).join('')}</nav><div class="footer-links">${Object.entries(t.legalTitles).map(([k, v]) => `<a href="${legalHref(k)}">${esc(v)}</a>`).join('')}</div><div class="footer-bottom"><span>© 2026 Montra Thai Massage</span><span>${esc(site.noEroticText)}</span></div></footer>
 
   <div class="mobile-sticky"><a class="button button-book js-book" href="${esc(site.treatwell.bookingUrl)}" target="_blank" rel="noopener">${esc(t.book)} ${ARROW}</a><small><span class="stars" aria-hidden="true">★★★★★</span> ${esc(proof)}</small></div>
 
@@ -602,6 +603,7 @@ ${s.businessName} is een massagesalon in Zoetermeer (Zuid-Holland). Masseuse: Ra
 - WhatsApp: ${s.phoneDisplay} (https://wa.me/${s.phoneInternational}), liever niet bellen
 - E-mail: ${s.email}
 - KvK: ${s.kvk}
+- Btw-id: ${s.vatId}
 - Google-reviews: ${s.reviews.rating.toFixed(1)} uit ${s.reviews.count} (${s.reviews.googleMapsUrl})
 
 ## Openingstijden
