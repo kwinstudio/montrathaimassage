@@ -99,8 +99,9 @@
     {
       "heading": "Cookies",
       "text": [
-        "De website zelf plaatst geen tracking- of advertentiecookies. Kies je een taal, dan onthoudt een functioneel cookie (montra_lang) die keuze voor een jaar. Daarvoor is geen toestemming nodig.",
-        "De boekingsagenda komt van Treatwell. Die wordt geladen op de contactpagina en wanneer je op ‘Afspraak maken’ klikt. Treatwell kan daarbij eigen cookies gebruiken; zie het cookiebeleid van Treatwell. Google Maps wordt pas geladen nadat je bewust op ‘Kaart laden’ klikt."
+        "De website zelf plaatst geen tracking- of advertentiecookies. Twee functionele cookies onthouden je keuzes: montra_lang (je taal) en montra_consent (of Google Maps mag laden). Beide worden een jaar bewaard. Voor functionele cookies is geen toestemming nodig.",
+        "Google Maps laadt alleen als je daar toestemming voor geeft, via de melding op de site of de knop ‘Kaart laden’. Google kan dan eigen cookies plaatsen; zie het privacybeleid van Google. Je kunt je keuze altijd wijzigen via ‘Cookie-instellingen’ onderaan elke pagina.",
+        "De boekingsagenda komt van Treatwell. Die wordt geladen op de contactpagina en wanneer je op ‘Afspraak maken’ klikt. Treatwell kan daarbij eigen cookies gebruiken; zie het cookiebeleid van Treatwell."
       ]
     },
     {

@@ -270,6 +270,9 @@ function render(lang, key){
           <h3>${esc(t.passesTitle)}</h3>
         </div>
         <div class="passes-cards">
+          ${[[5, 300, 'waPass5', 'pass5'], [10, 585, 'waPass10', 'pass10']].map(([n, price, waKey, label]) => `<a class="pass-card${n === 10 ? ' pass-card-featured' : ''}" href="${wa(t[waKey])}" target="_blank" rel="noopener">
+            <span class="pass-kicker">${esc(t.passKicker)}</span><strong>${esc(t[label])}</strong><b>${euro(price)}</b>${saving(60, n, price)}<small>${esc(t.passNot)}</small><span class="pass-link">${esc(t.passLink)}</span>
+          </a>`).join('')}
           <a class="pass-card pass-card-gift" href="${wa(t.waGift)}" target="_blank" rel="noopener">
             <span class="pass-kicker">${esc(t.giftKicker)}</span><strong>${esc(t.giftTitle)}</strong><b>${esc(t.giftPrice)}</b><small>${esc(t.giftNote)}</small><span class="pass-link">${esc(t.passLink)}</span>
           </a>
@@ -358,11 +361,19 @@ function render(lang, key){
   const openingRows = site.openingHours.map(h => `<div class="hours-row"><span>${esc(t.days[h.dayIndex] || h.day)}</span><strong>${h.open ? `${esc(h.from)}–${esc(h.to)}` : esc(t.closed)}</strong></div>`).join('');
   const SOCIAL_ICONS = {
     instagram: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg>',
+    google: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 21.5s-6.5-6.1-6.5-11.2a6.5 6.5 0 0 1 13 0c0 5.1-6.5 11.2-6.5 11.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10.2" r="2.4" fill="currentColor"/></svg>',
     facebook: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M13.6 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21h3.1z" fill="currentColor"/></svg>'
+  };
+  // Alleen voor de contactkaart: eenvoudige tekens voor de andere kanalen (Kwin 29 nov: alleen logo's).
+  const CARD_ICONS = {
+    ...SOCIAL_ICONS,
+    whatsapp: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.2 7.6c-.3 0-.7.1-.9.5-.3.4-.8 1-.8 2.2s.9 2.5 1 2.7c.1.2 1.8 2.9 4.5 3.9 2.2.9 2.7.7 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3-1.7-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2-1.3-.8-.7-1.3-1.5-1.4-1.8-.2-.3 0-.4.1-.5l.4-.5.3-.5c.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.5-.6-.5h-.5z" fill="currentColor"/></svg>',
+    google: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20.6 12.2c0-.7-.1-1.3-.2-1.9H12v3.6h4.8a4.2 4.2 0 0 1-1.8 2.7v2.2h2.9c1.7-1.6 2.7-3.9 2.7-6.6z" fill="currentColor"/><path d="M12 21c2.4 0 4.5-.8 5.9-2.2l-2.9-2.2c-.8.5-1.8.9-3 .9-2.3 0-4.3-1.6-5-3.7H4v2.3A9 9 0 0 0 12 21z" fill="currentColor"/><path d="M7 13.8a5.4 5.4 0 0 1 0-3.6V7.9H4a9 9 0 0 0 0 8.2l3-2.3z" fill="currentColor"/><path d="M12 6.6c1.3 0 2.5.5 3.4 1.3l2.6-2.6A9 9 0 0 0 4 7.9l3 2.3c.7-2.1 2.7-3.6 5-3.6z" fill="currentColor"/></svg>',
+    treatwell: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="m9 14.8 2.1 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
   };
   const followLinks = (site.socials || []).filter(s => s.url && SOCIAL_ICONS[s.kind]);
   const socialIcons = (cls) => followLinks.length ? `<div class="${cls}" role="group" aria-label="${esc(t.followAria)}">${followLinks.map(s => `<a class="social-icon social-${esc(s.kind)}" href="${esc(s.url)}" target="_blank" rel="noopener" aria-label="${esc(fill(t.followOn, {name: s.label}))}">${SOCIAL_ICONS[s.kind]}</a>`).join('')}</div>` : '';
-  const socialLinks = (site.socials || []).filter(s => s.url).map(s => `<a class="social-link social-${esc(s.kind || 'link')}" href="${esc(s.url)}" target="_blank" rel="noopener">${SOCIAL_ICONS[s.kind] || ''}${esc(s.label)} <span aria-hidden="true">↗</span></a>`).join('');
+  const socialLinks = (site.socials || []).filter(s => s.url).map(s => `<a class="card-icon social-${esc(s.kind || 'link')}" href="${esc(s.url)}" target="_blank" rel="noopener" aria-label="${esc(s.label)}" title="${esc(s.label)}">${CARD_ICONS[s.kind] || esc(s.label)}</a>`).join('');
   const tw = site.treatwell;
   const bookSection = () => `
     <section class="book-section section-pad section-tight-top" id="${lang === 'nl' ? 'boeken' : 'book'}" data-book-inline>
@@ -378,7 +389,7 @@ function render(lang, key){
     </section>` : '';
   const contactSection = () => `
     <section class="contact-section section-pad section-tight-top" id="contact">
-      <div class="contact-card"><span class="eyebrow">${esc(t.contactEyebrow)}</span><h2>Montra Thai Massage</h2><a href="https://wa.me/${site.phoneInternational}" target="_blank" rel="noopener">WhatsApp ${esc(site.phoneDisplay)}</a><a href="tel:+${site.phoneInternational}">${esc(t.phone)} ${esc(site.phoneDisplay)}</a><a href="mailto:${esc(site.email)}">${esc(site.email)}</a><p>${esc(site.address)}</p><div class="contact-actions"><a class="button button-ghost" href="https://wa.me/${site.phoneInternational}" target="_blank" rel="noopener">${esc(t.whatsappQuestion)}</a><a class="button button-ghost" href="${esc(site.reviews.googleMapsUrl)}" target="_blank" rel="noopener">${esc(t.directions)}</a></div><div class="social-links" aria-label="${esc(t.socialAria)}">${socialLinks}</div><small>${esc(t.kvk)} ${esc(site.kvk)}${site.vatId ? ` · ${esc(t.vat)} ${esc(site.vatId)}` : ''}</small></div>
+      <div class="contact-card"><span class="eyebrow">${esc(t.contactEyebrow)}</span><h2>Montra Thai Massage</h2><a href="https://wa.me/${site.phoneInternational}" target="_blank" rel="noopener">WhatsApp ${esc(site.phoneDisplay)}</a><a href="tel:+${site.phoneInternational}">${esc(t.phone)} ${esc(site.phoneDisplay)}</a><a href="mailto:${esc(site.email)}">${esc(site.email)}</a><p>${esc(site.address)}</p><p class="no-erotic">${esc(site.noEroticText)}</p><div class="contact-actions"><a class="button button-ghost" href="https://wa.me/${site.phoneInternational}" target="_blank" rel="noopener">${esc(t.whatsappQuestion)}</a><a class="button button-ghost" href="${esc(site.reviews.googleMapsUrl)}" target="_blank" rel="noopener">${esc(t.directions)}</a></div><div class="social-links" aria-label="${esc(t.socialAria)}">${socialLinks}</div><small>${esc(t.kvk)} ${esc(site.kvk)}${site.vatId ? ` · ${esc(t.vat)} ${esc(site.vatId)}` : ''}</small></div>
       <div class="hours-card"><span class="eyebrow">${esc(t.hoursEyebrow)}</span>${openingRows}<p class="hours-note">${esc(t.hoursNote)}</p></div>
       <div class="map-card"><div class="map-placeholder" data-map><div><span class="map-icon">${PIN}</span><h3>${esc(streetAddress)}</h3><p>${esc(postalCity)}</p><button class="button button-primary" data-load-map>${esc(t.loadMap)}</button><small>${esc(t.mapNote)}</small></div></div></div>
     </section>`;
@@ -439,7 +450,7 @@ function render(lang, key){
     address: {'@type': 'PostalAddress', streetAddress, postalCode: (postalCity.match(/\d{4}\s?[A-Z]{2}/) || ['2723 RN'])[0], addressLocality: 'Zoetermeer', addressRegion: 'Zuid-Holland', addressCountry: 'NL'},
     areaServed: {'@type': 'City', name: 'Zoetermeer'},
     hasMap: site.reviews.googleMapsUrl,
-    sameAs: [site.reviews.googleMapsUrl, site.treatwell.bookingUrl, ...followLinks.map(s => s.url)],
+    sameAs: [...new Set([site.reviews.googleMapsUrl, site.treatwell.bookingUrl, ...followLinks.map(s => s.url)])],
     knowsAbout: ['Thaise massage', 'Thai massage', ...treatments.map(tr => tr.name)],
     employee: {'@type': 'Person', name: 'Ratree', jobTitle: lang === 'nl' ? 'Masseuse' : 'Massage therapist', worksFor: {'@id': bizId}, knowsAbout: 'Thaise massage', hasCredential: {'@type': 'EducationalOccupationalCredential', credentialCategory: 'certificate', name: lang === 'nl' ? 'Certificaat Thaise massage' : 'Certificate in Thai massage'}, ...(site.trust.about ? {description: site.trust.about.intro} : {})},
     identifier: {'@type': 'PropertyValue', propertyID: 'KvK', value: site.kvk},
@@ -529,8 +540,13 @@ function render(lang, key){
   </main>
 
   <div class="ribbon ribbon-footer" aria-hidden="true"></div>
-  <footer class="site-footer section-pad"><div class="footer-brand"><div><strong>Montra Thai Massage</strong><p>${esc(site.address)}<br>${esc(t.kvk)} ${esc(site.kvk)}${site.vatId ? ` · ${esc(t.vat)} ${esc(site.vatId)}` : ''}<br><a href="tel:+${site.phoneInternational}">${esc(site.phoneDisplay)}</a> · <a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p></div>${socialIcons('footer-follow')}</div><nav class="footer-nav" aria-label="${esc(t.footerNavAria)}">${PAGE_KEYS.map(k => navLink(k)).join('')}</nav><div class="footer-links">${Object.entries(t.legalTitles).map(([k, v]) => `<a href="${legalHref(k)}">${esc(v)}</a>`).join('')}</div><div class="footer-bottom"><span>© 2026 Montra Thai Massage</span><span>${esc(site.noEroticText)}</span></div></footer>
+  <footer class="site-footer section-pad"><div class="footer-brand"><div><strong>Montra Thai Massage</strong><p>${esc(site.address)}<br>${esc(t.kvk)} ${esc(site.kvk)}${site.vatId ? ` · ${esc(t.vat)} ${esc(site.vatId)}` : ''}<br><a href="tel:+${site.phoneInternational}">${esc(site.phoneDisplay)}</a> · <a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p></div>${socialIcons('footer-follow')}</div><nav class="footer-nav" aria-label="${esc(t.footerNavAria)}">${PAGE_KEYS.map(k => navLink(k)).join('')}</nav><div class="footer-links">${Object.entries(t.legalTitles).map(([k, v]) => `<a href="${legalHref(k)}">${esc(v)}</a>`).join('')}<button type="button" data-consent-open>${esc(t.consent.settings)}</button></div><div class="footer-bottom"><span>© 2026 Montra Thai Massage</span><span>${esc(site.noEroticText)}</span></div></footer>
 
+  <section class="consent" data-consent role="region" aria-label="${esc(t.consent.aria)}" hidden>
+    <strong>${esc(t.consent.title)}</strong>
+    <p>${esc(t.consent.text)} <a href="${legalHref('privacy')}">${esc(t.consent.more)}</a></p>
+    <div class="consent-actions"><button type="button" class="button button-primary" data-consent-choice="yes">${esc(t.consent.accept)}</button><button type="button" class="button button-ghost" data-consent-choice="no">${esc(t.consent.decline)}</button></div>
+  </section>
   <div class="mobile-sticky"><a class="button button-book js-book" href="${esc(site.treatwell.bookingUrl)}" target="_blank" rel="noopener">${esc(t.book)} ${ARROW}</a><small><span class="stars" aria-hidden="true">★★★★★</span> ${esc(proof)}</small></div>
 
 
@@ -601,7 +617,7 @@ fs.writeFileSync(path.join(root,'dist','sitemap.xml'), sitemap);
 
 > ${s.seo.description}
 
-${s.businessName} is een massagesalon in Zoetermeer (Zuid-Holland). Masseuse: Ratree, officieel gecertificeerd in Thaise massage en volgt regelmatig bijscholing. Afspraken boek je online via Treatwell (${s.treatwell.bookingUrl}); daar zie je welke tijden vrij zijn. Vragen of een cadeaubon: stuur een WhatsApp-bericht. De eigenaar wordt liever niet gebeld. ${s.noEroticText}
+${s.businessName} is een massagesalon in Zoetermeer (Zuid-Holland). Masseuse: Ratree, officieel gecertificeerd in Thaise massage en volgt regelmatig bijscholing. Afspraken boek je online via Treatwell (${s.treatwell.bookingUrl}); daar zie je welke tijden vrij zijn. Vragen of een cadeaubon: stuur een WhatsApp-bericht. ${s.noEroticText}
 
 ## Contact
 - Adres: ${s.address}
@@ -618,7 +634,7 @@ ${hours}
 ## Behandelingen en prijzen (inclusief btw)
 ${tl}
 
-Cadeaubon op aanvraag. Annuleren of verplaatsen is gratis tot 24 uur voor de afspraak; binnen 24 uur wordt 50% van het behandelbedrag gerekend, bij niet verschijnen zonder bericht 100%. Te laat komen kan de behandeling inkorten tegen het volledige tarief.
+Strippenkaart: 5× 60 minuten €300 of 10× 60 minuten €585, aan te vragen via WhatsApp; niet geldig voor aromatherapie en hotstone massage. Cadeaubon op aanvraag. Duo massage (met z'n tweeën tegelijk) is mogelijk in overleg via WhatsApp. Geen erotische en/of seksuele diensten. Annuleren of verplaatsen is gratis tot 24 uur voor de afspraak; binnen 24 uur wordt 50% van het behandelbedrag gerekend, bij niet verschijnen zonder bericht 100%. Te laat komen kan de behandeling inkorten tegen het volledige tarief.
 
 ## Pagina's (Nederlands)
 ${pages}

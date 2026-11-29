@@ -73,9 +73,9 @@
     {
       "day": "Dinsdag",
       "dayIndex": 2,
-      "open": false,
-      "from": null,
-      "to": null
+      "open": true,
+      "from": "18:00",
+      "to": "20:00"
     },
     {
       "day": "Woensdag",
@@ -87,9 +87,9 @@
     {
       "day": "Donderdag",
       "dayIndex": 4,
-      "open": false,
-      "from": null,
-      "to": null
+      "open": true,
+      "from": "18:00",
+      "to": "20:00"
     },
     {
       "day": "Vrijdag",
@@ -159,7 +159,7 @@
       "kind": "facebook"
     },
     {
-      "label": "Google",
+      "label": "Google Maps",
       "url": "https://www.google.com/maps/search/?api=1&query=Montra+Thai+Massage+Stephensonstraat+2D+Zoetermeer&query_place_id=ChIJT42taffPxUcRsH1gfRQK1To",
       "kind": "google"
     }

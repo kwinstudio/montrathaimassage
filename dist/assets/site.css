@@ -266,9 +266,9 @@ main .ribbon{display:none}
 .package-price strong{display:block;font-size:1.6rem}
 .package-price span{display:block;font-size:.8rem;color:rgba(255,255,255,.7)}
 .package-card .button{grid-column:1/-1;justify-self:start}
-.passes-feature{margin-top:56px;display:grid;grid-template-columns:.7fr 1.3fr;gap:40px;align-items:start}
+.passes-feature{margin-top:56px;display:grid;grid-template-columns:1fr;gap:20px;align-items:start}
 .passes-feature-copy h3{font-size:1.8rem}
-.passes-cards{display:grid;grid-template-columns:minmax(0,420px);gap:12px}
+.passes-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .pass-card{display:grid;gap:4px;align-content:start;text-decoration:none;padding:22px;border-radius:var(--r);background:#fff;box-shadow:0 0 0 1px var(--line);transition:box-shadow .2s ease}
 .pass-card:hover{box-shadow:0 0 0 2px var(--accent)}
 .pass-card-featured{box-shadow:0 0 0 2px var(--jade)}
@@ -302,9 +302,11 @@ a.button{text-decoration:none}
 .contact-card>p{color:var(--muted);margin:14px 0 20px}
 .contact-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
 .contact-card small{color:var(--muted)}
-.social-links{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 20px}
-.social-link{text-decoration:none;color:var(--jade);font-weight:700;font-size:.86rem;display:inline-flex;align-items:center;gap:6px}
-.social-link svg{width:18px;height:18px}
+.no-erotic{font-size:.9rem;color:var(--muted);border-left:3px solid var(--jade);padding-left:10px;margin:0 0 18px}
+.social-links{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 20px}
+.card-icon{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--jade);border:1px solid var(--line);transition:background .2s,border-color .2s,color .2s}
+.card-icon svg{width:20px;height:20px}
+.card-icon:hover,.card-icon:focus-visible{background:var(--jade);border-color:var(--jade);color:#fff}
 .hours-row{display:flex;justify-content:space-between;gap:20px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.9rem}
 .hours-note{font-size:.82rem;color:var(--muted);margin-top:16px}
 .map-card{padding:0;overflow:hidden}
@@ -336,6 +338,13 @@ a.button{text-decoration:none}
 
 /* Mobiele boekknop */
 .mobile-sticky{display:none}
+.consent{position:fixed;left:20px;bottom:20px;z-index:60;max-width:380px;background:#fff;color:var(--ink);border:1px solid var(--line);border-top:3px solid var(--jade);border-radius:var(--r);padding:18px 20px;box-shadow:0 12px 32px rgba(36,22,31,.16)}
+.consent[hidden]{display:none}
+.consent strong{display:block;font-size:1rem;margin-bottom:6px}
+.consent p{margin:0 0 14px;font-size:.9rem;color:var(--muted)}
+.consent p a{color:var(--jade)}
+.consent-actions{display:flex;gap:10px;flex-wrap:wrap}
+.consent-actions .button{padding:10px 16px;font-size:.9rem}
 
 /* Modals */
 .modal{border:0;padding:0;border-radius:var(--r);width:min(720px,calc(100vw - 24px));max-height:90vh;box-shadow:0 30px 100px rgba(0,0,0,.3);color:var(--ink)}
@@ -485,6 +494,7 @@ a.button{text-decoration:none}
   .site-footer{padding-bottom:104px}
   .mobile-sticky{display:block;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 14px max(10px,env(safe-area-inset-bottom));background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .3s ease}
   .mobile-sticky.is-visible{transform:none}
+  .consent{left:12px;right:12px;bottom:calc(96px + env(safe-area-inset-bottom));max-width:none}
   .mobile-sticky .button{width:100%;min-height:52px}
   .mobile-sticky small{display:block;text-align:center;font-size:.74rem;color:var(--muted);margin-top:5px}
   .modal{width:100vw;max-width:none;max-height:94vh;border-radius:12px 12px 0 0;margin:auto 0 0 0}

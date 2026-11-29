@@ -48,9 +48,10 @@
     "pricesEyebrow": "Prijzen",
     "pricesTitle": "Alle prijzen op een rij.",
     "treatment": "Behandeling",
-    "passesAria": "Cadeaubon",
+    "passesAria": "Strippenkaart en cadeaubon",
     "passesEyebrow": "Cadeaubon",
-    "passesTitle": "Iemand verrassen met een massage.",
+    "passesTitle": "Vaker komen of iemand verrassen.",
+    "passNot": "Niet geldig voor aromatherapie en hotstone massage.",
     "passKicker": "Strippenkaart",
     "pass5": "5× 60 minuten",
     "pass10": "10× 60 minuten",
@@ -98,7 +99,7 @@
     "hoursEyebrow": "Openingstijden",
     "hoursNote": "Kom op afspraak. Online boeken kan altijd, ook buiten openingstijden.",
     "loadMap": "Kaart laden",
-    "mapNote": "Google Maps wordt pas geladen na jouw keuze.",
+    "mapNote": "Google Maps laadt alleen als je daar toestemming voor geeft.",
     "mapTitle": "Google Maps locatie Montra Thai Massage",
     "legalTitles": {
       "terms": "Algemene voorwaarden",
@@ -318,7 +319,7 @@
         "description": "Prijzen massage in Zoetermeer per behandeling en duur, bijvoorbeeld Thaise massage 60 minuten €65. Inclusief btw, online boeken via Treatwell. Cadeaubon op aanvraag.",
         "eyebrow": "Prijzen",
         "h1": "Alle prijzen op een rij.",
-        "lead": "Alle tarieven zijn inclusief btw. Iemand verrassen? Er zijn ook cadeaubonnen."
+        "lead": "Alle tarieven zijn inclusief btw. Met z'n tweeën? Een duo massage is mogelijk in overleg via WhatsApp. Iemand verrassen? Er zijn ook cadeaubonnen."
       },
       "about": {
         "slug": "over-ratree",
@@ -445,7 +446,7 @@
         ],
         [
           "Wat kost een Thaise massage bij Montra?",
-          "Een Thaise massage kost {prices}. De andere massages kosten van €{min} tot €{max}, afhankelijk van soort en duur. Alle prijzen zijn inclusief btw. Bij de Thaise massage en de ontspanningsmassage geeft Treatwell in daluren tot 5% korting."
+          "Een Thaise massage kost {prices}. De andere massages kosten van €{min} tot €{max}, afhankelijk van soort en duur. Alle prijzen zijn inclusief btw."
         ],
         [
           "Kan ik ook een massage krijgen als ik zwanger ben of iets aan mijn gezondheid heb?",
@@ -464,6 +465,18 @@
           "Ja, op aanvraag. Stuur een WhatsApp-bericht en Montra vertelt je de mogelijkheden."
         ],
         [
+          "Is er een strippenkaart?",
+          "Ja. Een strippenkaart van 5× 60 minuten kost €300, van 10× 60 minuten €585. Hij geldt niet voor aromatherapie en hotstone massage. Je vraagt hem aan via WhatsApp."
+        ],
+        [
+          "Kunnen we met z'n tweeën tegelijk een massage krijgen?",
+          "Ja, een duo massage is mogelijk in overleg. Stuur een WhatsApp-bericht met de dag en de massage die jullie willen, dan spreekt Ratree het met je af."
+        ],
+        [
+          "Biedt Montra erotische massages aan?",
+          "Nee. Montra Thai Massage is een professionele massagesalon en biedt geen erotische en/of seksuele diensten aan."
+        ],
+        [
           "Wie geeft de massage?",
           "Ratree, de eigenaar van Montra. Ze is officieel gecertificeerd in Thaise massagetechnieken en volgt regelmatig bijscholing."
         ]
@@ -475,7 +488,16 @@
     "vat": "Btw-id",
     "followOn": "Montra op {name} (opent in een nieuw tabblad)",
     "followAria": "Volg Montra",
-    "agendaLoading": "Agenda van Treatwell wordt geladen"
+    "agendaLoading": "Agenda van Treatwell wordt geladen",
+    "consent": {
+      "title": "Google Maps op deze site",
+      "text": "Op de contactpagina staat een kaart van Google Maps. Google kan daarbij cookies plaatsen. Mag de kaart meteen laden?",
+      "accept": "Ja, kaart laden",
+      "decline": "Nee, liever niet",
+      "more": "Meer in de privacyverklaring",
+      "settings": "Cookie-instellingen",
+      "aria": "Toestemming voor cookies"
+    }
   },
   "en": {
     "htmlLang": "en",
@@ -526,9 +548,10 @@
     "pricesEyebrow": "Prices",
     "pricesTitle": "All prices in one list.",
     "treatment": "Treatment",
-    "passesAria": "Gift voucher",
+    "passesAria": "Session pass and gift voucher",
     "passesEyebrow": "Gift voucher",
-    "passesTitle": "Surprise someone with a massage.",
+    "passesTitle": "Come more often, or surprise someone.",
+    "passNot": "Not valid for aromatherapy and hot stone massage.",
     "passKicker": "Session pass",
     "pass5": "5× 60 minutes",
     "pass10": "10× 60 minutes",
@@ -576,7 +599,7 @@
     "hoursEyebrow": "Opening hours",
     "hoursNote": "Appointments only. You can book online any time, also outside opening hours.",
     "loadMap": "Load map",
-    "mapNote": "Google Maps only loads once you choose to.",
+    "mapNote": "Google Maps only loads with your permission.",
     "mapTitle": "Google Maps location of Montra Thai Massage",
     "legalTitles": {
       "terms": "Terms and conditions",
@@ -796,7 +819,7 @@
         "description": "Massage prices in Zoetermeer per treatment and duration, for example a 60-minute Thai massage €65. VAT included, book online through Treatwell. Gift vouchers on request.",
         "eyebrow": "Prices",
         "h1": "All prices in one list.",
-        "lead": "All rates include VAT. Want to surprise someone? Gift vouchers are available too."
+        "lead": "All rates include VAT. Coming as two? A duo massage is possible by arrangement via WhatsApp. Want to surprise someone? Gift vouchers are available too."
       },
       "about": {
         "slug": "about",
@@ -923,7 +946,7 @@
         ],
         [
           "How much does a Thai massage at Montra cost?",
-          "A Thai massage costs {prices}. The other massages range from €{min} to €{max}, depending on type and duration. All prices include VAT. For the Thai massage and the relaxation massage, Treatwell gives up to 5% off at quiet times."
+          "A Thai massage costs {prices}. The other massages range from €{min} to €{max}, depending on type and duration. All prices include VAT."
         ],
         [
           "Can I get a massage if I am pregnant or have a health condition?",
@@ -942,6 +965,18 @@
           "Yes, on request. Send a WhatsApp message and Montra will tell you the options."
         ],
         [
+          "Is there a session pass?",
+          "Yes. A pass for 5× 60 minutes costs €300, for 10× 60 minutes €585. It is not valid for aromatherapy and hot stone massage. You request it via WhatsApp."
+        ],
+        [
+          "Can the two of us get a massage at the same time?",
+          "Yes, a duo massage is possible by arrangement. Send a WhatsApp message with the day and the massage you would like, and Ratree will arrange it with you."
+        ],
+        [
+          "Does Montra offer erotic massages?",
+          "No. Montra Thai Massage is a professional massage salon and does not offer erotic and/or sexual services."
+        ],
+        [
           "Who gives the massage?",
           "Ratree, the owner of Montra. She is officially certified in Thai massage techniques and regularly takes further training."
         ]
@@ -953,6 +988,15 @@
     "vat": "VAT ID",
     "followOn": "Montra on {name} (opens in a new tab)",
     "followAria": "Follow Montra",
-    "agendaLoading": "Loading the Treatwell calendar"
+    "agendaLoading": "Loading the Treatwell calendar",
+    "consent": {
+      "title": "Google Maps on this site",
+      "text": "The contact page shows a Google Maps map. Google may place cookies when it loads. Can the map load straight away?",
+      "accept": "Yes, load the map",
+      "decline": "No thanks",
+      "more": "More in the privacy statement",
+      "settings": "Cookie settings",
+      "aria": "Cookie consent"
+    }
   }
 }

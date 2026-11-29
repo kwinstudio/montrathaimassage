@@ -281,8 +281,9 @@
       {
         "heading": "Cookies",
         "text": [
-          "The website itself places no tracking or advertising cookies. If you choose a language, a functional cookie (montra_lang) remembers that choice for one year. No consent is needed for this.",
-          "The booking calendar comes from Treatwell. It loads on the contact page and when you click ‘Book’. Treatwell may use its own cookies; see Treatwell's cookie policy. Google Maps only loads after you click ‘Load map’."
+          "The website itself places no tracking or advertising cookies. Two functional cookies remember your choices: montra_lang (your language) and montra_consent (whether Google Maps may load). Both are kept for one year. No consent is needed for functional cookies.",
+          "Google Maps only loads with your permission, given through the notice on the site or the ‘Load map’ button. Google may then place its own cookies; see Google's privacy policy. You can change your choice at any time via ‘Cookie settings’ at the bottom of every page.",
+          "The booking calendar comes from Treatwell. It loads on the contact page and when you click ‘Book’. Treatwell may use its own cookies; see Treatwell's cookie policy."
         ]
       },
       {
