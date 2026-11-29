@@ -281,7 +281,7 @@ function render(lang, key){
     const H = teaser ? 'h2' : 'h1';
     const A = site.trust.about;
     return `
-    <section class="trust-section section-pad tone-1" id="over"${teaser ? ' data-route-step="1"' : ''}>
+    <section class="trust-section${teaser ? '' : ' trust-page'} section-pad tone-1" id="over"${teaser ? ' data-route-step="1"' : ''}>
       <div class="trust-media">${pic(site.trust.image, {alt: site.trust.imageAlt, sizes: '(min-width: 900px) 480px, 92vw', lazy: teaser})}</div>
       <div class="trust-copy">
         ${teaser ? stepChapter('about') : pageChapter()}
