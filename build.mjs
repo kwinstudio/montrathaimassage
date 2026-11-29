@@ -218,7 +218,7 @@ function render(lang, key){
   const treatmentsSection = ({preview} = {}) => `
     <section class="section section-pad ${preview ? 'tone-3' : ''}" id="behandelingen"${preview ? ' data-route-step="3"' : ''}>
       ${preview ? `<div class="section-heading">${stepChapter('treatments')}<h2>${esc(t.treatmentsTitle)}</h2></div>` : ''}
-      <div class="treatment-grid${preview ? ' treatment-grid-swipe' : ''}">${(preview ? treatments.slice(0, 6) : treatments).map(treatmentCard).join('')}</div>
+      <div class="treatment-grid${preview ? ' treatment-grid-swipe' : ''}">${treatments.map(treatmentCard).join('')}</div>
       ${preview ? `<div class="swipe-dots" aria-hidden="true"></div>` : ''}
       ${preview ? `<div class="section-more"><a class="button button-ghost" href="${P('treatments')}">${esc(t.allTreatments)} ${ARROW}</a></div>` : ''}
     </section>`;
