@@ -618,7 +618,7 @@ ${hours}
 ## Behandelingen en prijzen (inclusief btw)
 ${tl}
 
-Cadeaubon op aanvraag. Annuleren binnen 24 uur voor de afspraak kan kosten met zich meebrengen.
+Cadeaubon op aanvraag. Annuleren of verplaatsen is gratis tot 24 uur voor de afspraak; binnen 24 uur wordt 50% van het behandelbedrag gerekend, bij niet verschijnen zonder bericht 100%. Te laat komen kan de behandeling inkorten tegen het volledige tarief.
 
 ## Pagina's (Nederlands)
 ${pages}

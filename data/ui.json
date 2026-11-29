@@ -122,7 +122,7 @@
     "fineprint": "Je aanvraag is pas definitief nadat Montra Thai Massage via WhatsApp heeft bevestigd.",
     "bestFor": "Past vooral bij",
     "legalEyebrow": "Informatie",
-    "cancellationHtml": "<section><h3>Afspraak maken</h3><p>Je boekt online via Treatwell. Daar zie je welke tijden vrij zijn en ontvang je de bevestiging van je afspraak. Een vraag? Stuur gerust een WhatsApp.</p></section><section><h3>Annuleren</h3><p>Bij annulering minder dan 24 uur voor de afspraak behoudt Montra Thai Massage zich het recht voor om kosten in rekening te brengen.</p><p>Bij te late aankomst kan de behandeling worden ingekort zonder prijsreductie.</p></section>",
+    "cancellationHtml": "<section><h3>Afspraak maken</h3><p>Je boekt online via Treatwell. Daar zie je welke tijden vrij zijn en ontvang je de bevestiging van je afspraak. Een vraag? Stuur gerust een WhatsApp.</p></section><section><h3>Annuleringsbeleid</h3><p>Bij Montra Thai Massage krijgt iedere klant de tijd die nodig is. Geef wijzigingen of annuleringen daarom op tijd door.</p><ul><li>Afspraken kun je kosteloos annuleren of verplaatsen tot 24 uur voor de behandeling.</li><li>Annuleer je binnen 24 uur voor de afspraak, dan wordt 50% van het behandelbedrag in rekening gebracht.</li><li>Kom je niet en heb je niets laten weten (no-show), dan wordt 100% van het behandelbedrag in rekening gebracht.</li><li>Kom je te laat, dan kan de behandeltijd worden ingekort, zodat volgende afspraken niet uitlopen. Het volledige tarief blijft van toepassing.</li><li>Bij overmacht of uitzonderlijke omstandigheden kan in overleg van dit beleid worden afgeweken.</li></ul><p>Dank je wel voor je begrip.</p></section>",
     "businessHeading": "Bedrijfsgegevens",
     "phone": "Telefoon",
     "email": "E-mail",
@@ -453,7 +453,7 @@
         ],
         [
           "Hoe boek ik, en kan ik mijn afspraak verzetten?",
-          "Je boekt online via Treatwell en ziet meteen welke tijden vrij zijn. Verzetten of annuleren doe je via de link in je bevestiging. Annuleer je binnen 24 uur voor de afspraak, dan kan Montra kosten rekenen."
+          "Je boekt online via Treatwell en ziet meteen welke tijden vrij zijn. Verzetten of annuleren doe je via de link in je bevestiging. Tot 24 uur voor de afspraak is dat gratis. Annuleer je binnen 24 uur, dan betaal je 50% van het behandelbedrag; kom je niet zonder iets te laten weten, dan 100%."
         ],
         [
           "Waar moet ik op letten voor en na de massage?",
@@ -600,7 +600,7 @@
     "fineprint": "Your request is only final once Montra Thai Massage has confirmed it via WhatsApp.",
     "bestFor": "Best suited for",
     "legalEyebrow": "Information",
-    "cancellationHtml": "<section><h3>Booking</h3><p>You book online through Treatwell. It shows which times are free and sends you the confirmation of your appointment. Questions? Just send a WhatsApp.</p></section><section><h3>Cancellations</h3><p>If you cancel less than 24 hours before your appointment, Montra Thai Massage reserves the right to charge a fee.</p><p>If you arrive late, the treatment may be shortened without a reduction in price.</p></section>",
+    "cancellationHtml": "<section><h3>Booking</h3><p>You book online through Treatwell. It shows which times are free and sends you the confirmation of your appointment. Questions? Just send a WhatsApp.</p></section><section><h3>Cancellation policy</h3><p>At Montra Thai Massage every client gets the time they need. Please let us know about changes or cancellations in good time.</p><ul><li>You can cancel or reschedule free of charge up to 24 hours before your treatment.</li><li>If you cancel within 24 hours of the appointment, 50% of the treatment price is charged.</li><li>If you do not show up without letting us know (no-show), 100% of the treatment price is charged.</li><li>If you arrive late, the treatment may be shortened so that the next appointments do not run late. The full price still applies.</li><li>In case of force majeure or exceptional circumstances, we can agree to deviate from this policy.</li></ul><p>Thank you for your understanding.</p></section>",
     "businessHeading": "Company details",
     "phone": "Phone",
     "email": "Email",
@@ -931,7 +931,7 @@
         ],
         [
           "How do I book, and can I change my appointment?",
-          "You book online through Treatwell and see straight away which times are free. To change or cancel, use the link in your confirmation. If you cancel within 24 hours of the appointment, Montra may charge a fee."
+          "You book online through Treatwell and see straight away which times are free. To change or cancel, use the link in your confirmation. Up to 24 hours before the appointment this is free. If you cancel within 24 hours, you pay 50% of the treatment price; if you do not show up without letting us know, 100%."
         ],
         [
           "Anything to keep in mind before and after the massage?",
