@@ -312,7 +312,7 @@ function render(lang, key){
     logo: absoluteUrl('/assets/images/logo-montra.png'),
     priceRange: allPrices.length ? `€${Math.min(...allPrices)}–€${Math.max(...allPrices)}` : undefined,
     currenciesAccepted: 'EUR',
-    address: {'@type': 'PostalAddress', streetAddress, postalCode: (postalCity.match(/\d{4}\s?[A-Z]{2}/) || ['2729 HB'])[0], addressLocality: 'Zoetermeer', addressRegion: 'Zuid-Holland', addressCountry: 'NL'},
+    address: {'@type': 'PostalAddress', streetAddress, postalCode: (postalCity.match(/\d{4}\s?[A-Z]{2}/) || ['2723 RN'])[0], addressLocality: 'Zoetermeer', addressRegion: 'Zuid-Holland', addressCountry: 'NL'},
     areaServed: {'@type': 'City', name: 'Zoetermeer'},
     hasMap: site.reviews.googleMapsUrl,
     sameAs: [site.reviews.googleMapsUrl],
