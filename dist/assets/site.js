@@ -156,9 +156,18 @@
   document.addEventListener('animationend', e => { if (e.animationName === 'target-flash') e.target.classList.remove('is-target'); });
 
   const stickyCta = qs('.mobile-sticky');
+  // Slim tonen: de vaste afspraakknop verdwijnt zodra er al een andere afspraakknop of de footer in beeld is.
+  const inView = new Set();
+  if (stickyCta && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => e.isIntersecting ? inView.add(e.target) : inView.delete(e.target));
+      updateStickyCta();
+    });
+    qsa('.button-book, .site-footer').forEach(el => { if (!stickyCta.contains(el)) io.observe(el); });
+  }
   const updateStickyCta = () => {
     if (!stickyCta) return;
-    stickyCta.classList.toggle('is-visible', window.scrollY > Math.max(420, window.innerHeight * .65));
+    stickyCta.classList.toggle('is-visible', window.scrollY > Math.max(420, window.innerHeight * .65) && inView.size === 0);
   };
   window.addEventListener('scroll', updateStickyCta, {passive:true});
   window.addEventListener('resize', updateStickyCta);

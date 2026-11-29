@@ -497,7 +497,7 @@ a.button{text-decoration:none}
   .book-section{grid-template-columns:1fr;gap:20px}.book-head{position:static}.book-fallback{grid-column:auto;margin:0}.book-frame,.book-frame iframe{min-height:560px}
   .contact-card,.hours-card{min-height:0}
   .map-card{grid-column:auto}
-  .site-footer{padding-top:44px;padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+  .site-footer{padding-top:44px;padding-bottom:calc(36px + env(safe-area-inset-bottom))}
   .footer-grid{grid-template-columns:1fr 1fr;gap:32px 20px}
   .footer-brand{grid-column:1/-1}
   .footer-map.map-placeholder,.footer-map.map-placeholder iframe{height:170px}
