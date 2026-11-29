@@ -1,8 +1,8 @@
 [
   {
     "id": "traditional-thai",
-    "name": "Traditional Thai Massage",
-    "shortName": "Thai Massage",
+    "name": "Thaise massage",
+    "shortName": "Thaise massage",
     "typeLabel": "Traditioneel · zonder olie",
     "teaser": "Drukpunten en stretches, zonder olie.",
     "description": "De klassieke Thaise massage, zonder olie. Ratree werkt met drukpunten en stretches over je hele lichaam, dus je wordt ook bewogen. Actiever dan een oliemassage.",
@@ -18,7 +18,7 @@
     "durations": [
       {
         "minutes": 30,
-        "price": 35
+        "price": 40
       },
       {
         "minutes": 60,
@@ -35,17 +35,52 @@
     ]
   },
   {
-    "id": "thai-oil",
-    "name": "Thai Oil Massage",
-    "shortName": "Thai Olie Massage",
-    "typeLabel": "Ontspanning · warme olie",
-    "teaser": "Warme olie en lange, rustige halen.",
-    "description": "Een massage met warme olie en lange, rustige bewegingen. Niet bedoeld om knopen weg te werken, wel om je hoofd leeg te krijgen.",
-    "bestFor": "Voor wie vooral wil ontspannen en een zachte massage met olie fijn vindt.",
+    "id": "aromatherapy",
+    "name": "Aromatherapie-massage",
+    "shortName": "Aromatherapie",
+    "typeLabel": "Ontspanning · etherische olie",
+    "teaser": "Warme olie met etherische oliën, rustige halen.",
+    "description": "Een rustige massage met olie waar etherische oliën doorheen zitten. Lange, zachte halen over je hele lichaam. Bedoeld om spanning en drukte los te laten, niet om knopen weg te werken.",
+    "bestFor": "Voor wie vooral wil ontspannen en de geur van etherische olie fijn vindt.",
     "intensity": "Zacht tot gemiddeld",
-    "oilLabel": "Met warme olie",
+    "oilLabel": "Met etherische olie",
     "image": "/assets/images/thai-oil.jpg",
-    "imageAlt": "Thaise oliemassage bij Montra Thai Massage Zoetermeer",
+    "imageAlt": "Aromatherapie-massage met olie bij Montra Thai Massage Zoetermeer",
+    "active": true,
+    "category": "relax",
+    "oil": true,
+    "pressure": "soft",
+    "durations": [
+      {
+        "minutes": 30,
+        "price": 45
+      },
+      {
+        "minutes": 60,
+        "price": 70
+      },
+      {
+        "minutes": 90,
+        "price": 100
+      },
+      {
+        "minutes": 120,
+        "price": 130
+      }
+    ]
+  },
+  {
+    "id": "relaxation",
+    "name": "Ontspanningsmassage",
+    "shortName": "Ontspanningsmassage",
+    "typeLabel": "Ontspanning · rustig",
+    "teaser": "Even helemaal niks, met rustige druk.",
+    "description": "Een rustige massage over je hele lichaam, met zachte tot gemiddelde druk. Geen stretches en geen harde drukpunten: je ligt stil en je spieren mogen loslaten.",
+    "bestFor": "Voor een zware week, slecht slapen of gewoon een uur rust.",
+    "intensity": "Zacht tot gemiddeld",
+    "oilLabel": "Met olie",
+    "image": "/assets/images/migraine.jpg",
+    "imageAlt": "Rustige ontspanningsmassage bij Montra Thai Massage Zoetermeer",
     "active": true,
     "category": "relax",
     "oil": true,
@@ -61,7 +96,7 @@
       },
       {
         "minutes": 90,
-        "price": 95
+        "price": 90
       },
       {
         "minutes": 120,
@@ -71,8 +106,8 @@
   },
   {
     "id": "thai-sport",
-    "name": "Thai Sport Massage",
-    "shortName": "Thai Sport Massage",
+    "name": "Sportmassage",
+    "shortName": "Sportmassage",
     "typeLabel": "Sport · doelgericht",
     "teaser": "Stevig, voor spieren die veel moeten.",
     "description": "Een stevige massage voor spieren die het zwaar hebben door sport, training of fysiek werk. Intensiever dan een ontspanningsmassage.",
@@ -88,7 +123,7 @@
     "durations": [
       {
         "minutes": 30,
-        "price": 35
+        "price": 40
       },
       {
         "minutes": 60,
@@ -106,8 +141,8 @@
   },
   {
     "id": "deep-tissue",
-    "name": "Deep Tissue Massage",
-    "shortName": "Deep Tissue Massage",
+    "name": "Deep tissue massage",
+    "shortName": "Deep tissue",
     "typeLabel": "Diep · intensief",
     "teaser": "Langzame, diepe druk op spanning die al lang zit.",
     "description": "Langzame, stevige druk op de diepere spierlagen, voor spanning die al lang vastzit. De druk is duidelijk voelbaar. Ratree bouwt hem op en houdt rekening met wat jij prettig vindt.",
@@ -123,7 +158,7 @@
     "durations": [
       {
         "minutes": 30,
-        "price": 35
+        "price": 40
       },
       {
         "minutes": 60,
@@ -141,8 +176,8 @@
   },
   {
     "id": "neck-back-shoulders",
-    "name": "Nek, rug en schouders",
-    "shortName": "Nek, rug & schouders",
+    "name": "Rug-, schouder- en nekmassage",
+    "shortName": "Rug, schouders & nek",
     "typeLabel": "Gericht · bovenlichaam",
     "teaser": "Alleen nek, rug en schouders.",
     "description": "Een massage van alleen je bovenlichaam: nek, rug en schouders. Handig als je geen volledige lichaamsmassage wilt maar wel last hebt van die plekken.",
@@ -158,7 +193,7 @@
     "durations": [
       {
         "minutes": 30,
-        "price": 35
+        "price": 40
       },
       {
         "minutes": 60,
@@ -167,25 +202,25 @@
     ]
   },
   {
-    "id": "migraine",
-    "name": "Migraine Massage",
-    "shortName": "Migraine Massage",
-    "typeLabel": "Zacht · hoofd & nek",
-    "teaser": "Rustige aandacht voor hoofd, nek en schouders.",
-    "description": "Een rustige massage van hoofd, nek en schouders met zachte druk op drukpunten. Bedoeld om te ontspannen bij spanning of als je overprikkeld bent. Het is geen medische behandeling van migraine.",
-    "bestFor": "Voor wie een rustige behandeling wil met de focus op hoofd, nek en schouders.",
-    "intensity": "Zacht",
-    "oilLabel": "Zonder olie",
-    "image": "/assets/images/migraine.jpg",
-    "imageAlt": "Rustige massage rond hoofd, nek en schouders",
+    "id": "rheumatism",
+    "name": "Reuma massage",
+    "shortName": "Reuma massage",
+    "typeLabel": "Zacht · aangepast",
+    "teaser": "Rustige druk, aangepast aan stijve gewrichten.",
+    "description": "Een rustige massage voor mensen met reuma. Ratree past de druk en de houding aan op hoe je je die dag voelt en slaat plekken over die pijn doen. Het is geen medische behandeling.",
+    "bestFor": "Voor wie reuma heeft en ontspanning zoekt zonder stevige druk. Twijfel je, overleg dan ook met je arts.",
+    "intensity": "Zacht en aangepast",
+    "oilLabel": "In overleg",
+    "image": "/assets/images/gallery-02.jpg",
+    "imageAlt": "Massagemat in de salon van Montra Thai Massage",
     "active": true,
-    "category": "head",
+    "category": "special",
     "oil": false,
     "pressure": "soft",
     "durations": [
       {
         "minutes": 30,
-        "price": 35
+        "price": 40
       },
       {
         "minutes": 60,
@@ -194,13 +229,40 @@
     ]
   },
   {
+    "id": "pregnancy",
+    "name": "Zwangerschapsmassage",
+    "shortName": "Zwangerschapsmassage",
+    "typeLabel": "Zacht · voor zwangeren",
+    "teaser": "Voor zware benen, een lage rug en even rust.",
+    "description": "Een zachte massage voor zwangere vrouwen. Je ligt op je zij of half rechtop, nooit op je buik. Ratree let vooral op rug, benen en schouders, waar de zwangerschap het meest drukt.",
+    "bestFor": "Voor zwangeren die rust willen en last hebben van rug of benen. Vertel bij het boeken hoe ver je bent.",
+    "intensity": "Zacht",
+    "oilLabel": "Met olie",
+    "image": "/assets/images/gallery-04.jpg",
+    "imageAlt": "Lotusbloem en stenen in de salon van Montra Thai Massage",
+    "active": true,
+    "category": "special",
+    "oil": true,
+    "pressure": "soft",
+    "durations": [
+      {
+        "minutes": 60,
+        "price": 65
+      },
+      {
+        "minutes": 90,
+        "price": 95
+      }
+    ]
+  },
+  {
     "id": "oncology",
-    "name": "Oncologie Massage",
-    "shortName": "Oncologie Massage",
+    "name": "Oncologie massage",
+    "shortName": "Oncologie massage",
     "typeLabel": "Zacht · zorgvuldig afgestemd",
     "teaser": "Een zachte behandeling die altijd eerst wordt afgestemd.",
-    "description": "Een zachte massage voor mensen die behandeld worden of zijn voor kanker. Neem eerst contact op met Montra Thai Massage. Dan bespreek je samen of en hoe een massage in jouw situatie kan.",
-    "bestFor": "Alleen na persoonlijke afstemming met de salon. De keuzehulp vervangt geen medisch advies.",
+    "description": "Een zachte massage voor mensen die behandeld worden of zijn voor kanker. Je kunt online boeken, maar stuur Ratree liefst eerst een berichtje. Dan bespreek je samen of en hoe een massage in jouw situatie kan.",
+    "bestFor": "Na overleg met de salon. De keuzehulp vervangt geen medisch advies.",
     "intensity": "Zacht en aangepast",
     "oilLabel": "In overleg",
     "image": "/assets/images/oncology.jpg",
@@ -209,6 +271,19 @@
     "category": "special",
     "oil": false,
     "pressure": "soft",
-    "durations": []
+    "durations": [
+      {
+        "minutes": 30,
+        "price": 40
+      },
+      {
+        "minutes": 60,
+        "price": 65
+      },
+      {
+        "minutes": 90,
+        "price": 95
+      }
+    ]
   }
 ]

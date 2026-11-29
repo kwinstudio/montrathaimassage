@@ -14,16 +14,16 @@
     "trust": {
       "title": "Ratree adjusts the massage to you.",
       "text": "Before you start, you say where it hurts and how firm you like it. Ratree works from that. Too hard or too soft? Just say so, even halfway through.",
-      "secondaryText": "If you mostly want to unwind, the warm oil massage is a good pick. If your muscles are tight from sport or long hours at a desk, go for something firmer, like Deep Tissue or the sports massage.",
-      "closingText": "Still not sure? Try the massage finder (five questions) or ask Ratree when you request your appointment.",
+      "secondaryText": "If you mostly want to unwind, the aromatherapy or relaxation massage with oil is a good pick. If your muscles are tight from sport or long hours at a desk, go for something firmer, like Deep tissue or the sports massage.",
+      "closingText": "Still not sure? Try the massage finder (five questions) or send Ratree a WhatsApp.",
       "imageAlt": "Ratree, massage therapist at Montra Thai Massage Zoetermeer"
     },
     "booking": {
-      "title": "Request your appointment via WhatsApp.",
-      "text": "Pick a treatment, duration, date and time. The site turns it into a WhatsApp message; you press send.",
-      "note": "This is an appointment request. Montra Thai Massage will confirm via WhatsApp whether your chosen time is available.",
-      "whatsappIntro": "Hello Montra Thai Massage, I would like to request an appointment.",
-      "whatsappOutro": "Is this time still available? I look forward to hearing whether you can confirm the appointment."
+      "title": "Book your appointment online.",
+      "text": "The calendar shows which times are still free. Pick your treatment, day and time, and your appointment is set.",
+      "note": "You book through Treatwell and see straight away which times are free. Want to ask something first? Send Ratree a WhatsApp.",
+      "widgetTitle": "Choose your treatment and time",
+      "widgetFallback": "Calendar not loading? Open it on Treatwell"
     },
     "galleryAlts": [
       "Atmosphere at Montra Thai Massage",
@@ -35,7 +35,7 @@
     ],
     "seo": {
       "title": "Thai Massage Zoetermeer | Montra Thai Massage",
-      "description": "Thai massage in Zoetermeer with Ratree: traditional, oil, sports or deep tissue. 30 min €35, 60 min €65. Book via WhatsApp."
+      "description": "Thai massage in Zoetermeer with Ratree: Thai, aromatherapy, sports, deep tissue and more. From €35 for 30 minutes. Book online through Treatwell."
     }
   },
   "treatments": {
@@ -46,17 +46,31 @@
       "bestFor": "For anyone who wants the traditional Thai massage and enjoys being stretched.",
       "intensity": "Medium to firm",
       "oilLabel": "Without oil",
-      "imageAlt": "Traditional Thai massage at Montra Thai Massage Zoetermeer"
+      "imageAlt": "Traditional Thai massage at Montra Thai Massage Zoetermeer",
+      "name": "Thai massage",
+      "shortName": "Thai massage"
     },
-    "thai-oil": {
-      "shortName": "Thai Oil Massage",
-      "typeLabel": "Relaxation · warm oil",
-      "teaser": "Warm oil and long, slow strokes.",
-      "description": "A massage with warm oil and long, slow strokes. It is not about working out knots; it is about switching off.",
-      "bestFor": "For anyone who mainly wants to relax and likes a gentle massage with oil.",
+    "aromatherapy": {
+      "name": "Aromatherapy massage",
+      "shortName": "Aromatherapy",
+      "typeLabel": "Relaxation · essential oil",
+      "teaser": "Warm oil with essential oils, slow strokes.",
+      "description": "A calm massage with oil blended with essential oils. Long, gentle strokes over your whole body. Meant to help you let go of tension and noise, not to work out knots.",
+      "bestFor": "For anyone who mainly wants to relax and likes the scent of essential oils.",
       "intensity": "Gentle to medium",
-      "oilLabel": "With warm oil",
-      "imageAlt": "Thai oil massage at Montra Thai Massage Zoetermeer"
+      "oilLabel": "With essential oil",
+      "imageAlt": "Aromatherapy massage with oil at Montra Thai Massage Zoetermeer"
+    },
+    "relaxation": {
+      "name": "Relaxation massage",
+      "shortName": "Relaxation massage",
+      "typeLabel": "Relaxation · calm",
+      "teaser": "An hour of nothing, with calm pressure.",
+      "description": "A calm full-body massage with gentle to medium pressure. No stretches and no hard pressure points: you lie still and your muscles get to let go.",
+      "bestFor": "For a heavy week, poor sleep or just an hour of quiet.",
+      "intensity": "Gentle to medium",
+      "oilLabel": "With oil",
+      "imageAlt": "Calm relaxation massage at Montra Thai Massage Zoetermeer"
     },
     "thai-sport": {
       "typeLabel": "Sport · targeted",
@@ -65,7 +79,9 @@
       "bestFor": "For athletes and people with physical jobs who want something firm.",
       "intensity": "Firm",
       "oilLabel": "Depends on the treatment",
-      "imageAlt": "Thai sports massage in Zoetermeer"
+      "imageAlt": "Thai sports massage in Zoetermeer",
+      "name": "Sports massage",
+      "shortName": "Sports massage"
     },
     "deep-tissue": {
       "typeLabel": "Deep · intensive",
@@ -74,11 +90,13 @@
       "bestFor": "For people who like firm pressure and have tension that will not go away on its own.",
       "intensity": "Firm to intensive",
       "oilLabel": "With oil",
-      "imageAlt": "Deep tissue massage at Montra Thai Massage Zoetermeer"
+      "imageAlt": "Deep tissue massage at Montra Thai Massage Zoetermeer",
+      "name": "Deep tissue massage",
+      "shortName": "Deep tissue"
     },
     "neck-back-shoulders": {
-      "name": "Neck, back and shoulders",
-      "shortName": "Neck, back & shoulders",
+      "name": "Back, shoulder and neck massage",
+      "shortName": "Back, shoulders & neck",
       "typeLabel": "Targeted · upper body",
       "teaser": "Just neck, back and shoulders.",
       "description": "A massage of just your upper body: neck, back and shoulders. Useful when you do not want a full-body massage but those spots are bothering you.",
@@ -87,22 +105,35 @@
       "oilLabel": "On request",
       "imageAlt": "Neck, back and shoulder massage in Zoetermeer"
     },
-    "migraine": {
-      "typeLabel": "Gentle · head & neck",
-      "teaser": "Calm attention for the head, neck and shoulders.",
-      "description": "A calm massage of the head, neck and shoulders with gentle pressure on pressure points. Meant to help you relax when you are tense or overstimulated. It is not a medical treatment for migraine.",
-      "bestFor": "Anyone who wants a calm treatment focused on the head, neck and shoulders.",
+    "rheumatism": {
+      "name": "Rheumatism massage",
+      "shortName": "Rheumatism massage",
+      "typeLabel": "Gentle · adapted",
+      "teaser": "Calm pressure, adapted to stiff joints.",
+      "description": "A calm massage for people with rheumatism. Ratree adjusts the pressure and position to how you feel that day and skips spots that hurt. It is not a medical treatment.",
+      "bestFor": "For people with rheumatism who want to relax without firm pressure. If in doubt, also check with your doctor.",
+      "intensity": "Gentle and adapted",
+      "oilLabel": "On request",
+      "imageAlt": "Massage mat in the Montra Thai Massage salon"
+    },
+    "pregnancy": {
+      "name": "Pregnancy massage",
+      "shortName": "Pregnancy massage",
+      "typeLabel": "Gentle · for pregnant women",
+      "teaser": "For heavy legs, a sore lower back and some rest.",
+      "description": "A gentle massage for pregnant women. You lie on your side or half upright, never on your stomach. Ratree focuses on the back, legs and shoulders, where pregnancy weighs most.",
+      "bestFor": "For pregnant women who want rest and have back or leg complaints. Mention how far along you are when you book.",
       "intensity": "Gentle",
-      "oilLabel": "Without oil",
-      "imageAlt": "Calm massage around the head, neck and shoulders"
+      "oilLabel": "With oil",
+      "imageAlt": "Lotus flower and stones in the Montra Thai Massage salon"
     },
     "oncology": {
-      "name": "Oncology Massage",
-      "shortName": "Oncology Massage",
+      "name": "Oncology massage",
+      "shortName": "Oncology massage",
       "typeLabel": "Gentle · carefully tailored",
       "teaser": "A gentle treatment that is always discussed with you first.",
-      "description": "A gentle massage for people who are being or have been treated for cancer. Get in touch with Montra Thai Massage first, so you can talk through whether and how a massage works in your situation.",
-      "bestFor": "Only after a personal conversation with the salon. The massage finder does not replace medical advice.",
+      "description": "A gentle massage for people who are being or have been treated for cancer. You can book online, but it is best to send Ratree a message first, so you can talk through whether and how a massage works in your situation.",
+      "bestFor": "After a conversation with the salon. The massage finder does not replace medical advice.",
       "intensity": "Gentle and adapted",
       "oilLabel": "On request",
       "imageAlt": "Gentle oncology massage at Montra Thai Massage"
@@ -140,7 +171,7 @@
       {
         "heading": "3. Appointments and cancellations",
         "text": [
-          "Appointments can be requested by phone, email, WhatsApp or via the website.",
+          "Appointments can be booked online through Treatwell, or made by phone, email or WhatsApp.",
           "If you cancel less than 24 hours before the appointment, Montra Thai Massage reserves the right to charge a fee.",
           "If you arrive late, the treatment may be shortened without a reduction in price.",
           "Montra Thai Massage reserves the right to cancel or change an appointment if necessary."
@@ -192,7 +223,7 @@
       {
         "heading": "What data is processed?",
         "text": [
-          "This website has no account area and does not store the booking form. When you contact us via WhatsApp, phone or email, the details you share in that contact are processed."
+          "This website has no account area of its own. When you book through Treatwell, Treatwell processes the details you enter there. When you contact us via WhatsApp, phone or email, the details you share in that contact are processed."
         ]
       },
       {
@@ -216,7 +247,7 @@
       {
         "heading": "Privacy questions",
         "text": [
-          "For questions about personal data, please contact info@montrathaimassage.nl."
+          "Online booking runs through Treatwell; their terms and privacy policy apply to it. The booking calendar is loaded from Treatwell. WhatsApp and email are subject to the terms and privacy rules of the respective provider. Google Maps is only loaded on this website after you deliberately click ‘Load map’."
         ]
       }
     ]
