@@ -361,6 +361,7 @@ function render(lang, key){
   const openingRows = site.openingHours.map(h => `<div class="hours-row"><span>${esc(t.days[h.dayIndex] || h.day)}</span><strong>${h.open ? `${esc(h.from)}–${esc(h.to)}` : esc(t.closed)}</strong></div>`).join('');
   const SOCIAL_ICONS = {
     instagram: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg>',
+    google: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 21.5s-6.5-6.1-6.5-11.2a6.5 6.5 0 0 1 13 0c0 5.1-6.5 11.2-6.5 11.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10.2" r="2.4" fill="currentColor"/></svg>',
     facebook: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M13.6 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21h3.1z" fill="currentColor"/></svg>'
   };
   // Alleen voor de contactkaart: eenvoudige tekens voor de andere kanalen (Kwin 29 nov: alleen logo's).
@@ -449,7 +450,7 @@ function render(lang, key){
     address: {'@type': 'PostalAddress', streetAddress, postalCode: (postalCity.match(/\d{4}\s?[A-Z]{2}/) || ['2723 RN'])[0], addressLocality: 'Zoetermeer', addressRegion: 'Zuid-Holland', addressCountry: 'NL'},
     areaServed: {'@type': 'City', name: 'Zoetermeer'},
     hasMap: site.reviews.googleMapsUrl,
-    sameAs: [site.reviews.googleMapsUrl, site.treatwell.bookingUrl, ...followLinks.map(s => s.url)],
+    sameAs: [...new Set([site.reviews.googleMapsUrl, site.treatwell.bookingUrl, ...followLinks.map(s => s.url)])],
     knowsAbout: ['Thaise massage', 'Thai massage', ...treatments.map(tr => tr.name)],
     employee: {'@type': 'Person', name: 'Ratree', jobTitle: lang === 'nl' ? 'Masseuse' : 'Massage therapist', worksFor: {'@id': bizId}, knowsAbout: 'Thaise massage', hasCredential: {'@type': 'EducationalOccupationalCredential', credentialCategory: 'certificate', name: lang === 'nl' ? 'Certificaat Thaise massage' : 'Certificate in Thai massage'}, ...(site.trust.about ? {description: site.trust.about.intro} : {})},
     identifier: {'@type': 'PropertyValue', propertyID: 'KvK', value: site.kvk},
