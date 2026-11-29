@@ -343,34 +343,26 @@
       "home": "Begin",
       "steps": {
         "about": {
-          "label": "Ontmoeten",
-          "thai": "รู้จัก"
+          "label": "Ontmoeten"
         },
         "choice": {
-          "label": "Kiezen",
-          "thai": "เลือก"
+          "label": "Kiezen"
         },
         "treatments": {
-          "label": "Behandelen",
-          "thai": "นวด"
+          "label": "Behandelen"
         },
         "prices": {
-          "label": "Afrekenen",
-          "thai": "ราคา"
+          "label": "Afrekenen"
         },
         "reviews": {
-          "label": "Nagenieten",
-          "thai": "พักผ่อน"
+          "label": "Nagenieten"
         },
         "contact": {
-          "label": "Afspraak",
-          "thai": "นัดหมาย"
+          "label": "Afspraak"
         }
       },
       "arrive": {
         "label": "Aankomen",
-        "thai": "ยินดีต้อนรับ",
-        "caption": "Een Thaise begroeting bij het raam van de salon in Zoetermeer.",
         "booking": "Afspraak via WhatsApp"
       },
       "meet": {
@@ -387,7 +379,6 @@
       },
       "mat": {
         "label": "Op de mat",
-        "thai": "บนเสื่อ",
         "title": "Op de mat bij Ratree.",
         "photoAlt": "Ratree aan het werk tijdens een massage bij Montra"
       },
@@ -396,14 +387,19 @@
       },
       "book": {
         "label": "Afspraak",
-        "thai": "นัดหมาย",
         "or": "Of bel",
         "hours": "Openingstijden"
       },
       "end": {
         "title": "Je bent aan het eind van de route.",
         "text": "Kies een moment en stuur je aanvraag via WhatsApp. Montra bevestigt zelf of het past."
-      }
+      },
+      "friction": "Geen account nodig. Je stuurt een WhatsApp-bericht, Montra bevestigt.",
+      "openToday": "Vandaag open tot {t}",
+      "openLater": "Vandaag open vanaf {t}",
+      "closedToday": "Vandaag gesloten, {day} weer open",
+      "proof": "{r} uit {n} Google-reviews",
+      "save": "€ {n} voordeliger dan los"
     }
   },
   "en": {
@@ -750,34 +746,26 @@
       "home": "Start",
       "steps": {
         "about": {
-          "label": "Meet",
-          "thai": "รู้จัก"
+          "label": "Meet"
         },
         "choice": {
-          "label": "Choose",
-          "thai": "เลือก"
+          "label": "Choose"
         },
         "treatments": {
-          "label": "Treatment",
-          "thai": "นวด"
+          "label": "Treatment"
         },
         "prices": {
-          "label": "Prices",
-          "thai": "ราคา"
+          "label": "Prices"
         },
         "reviews": {
-          "label": "Afterwards",
-          "thai": "พักผ่อน"
+          "label": "Afterwards"
         },
         "contact": {
-          "label": "Appointment",
-          "thai": "นัดหมาย"
+          "label": "Appointment"
         }
       },
       "arrive": {
         "label": "Arrival",
-        "thai": "ยินดีต้อนรับ",
-        "caption": "A Thai greeting by the window of the salon in Zoetermeer.",
         "booking": "Book via WhatsApp"
       },
       "meet": {
@@ -794,7 +782,6 @@
       },
       "mat": {
         "label": "On the mat",
-        "thai": "บนเสื่อ",
         "title": "On the mat with Ratree.",
         "photoAlt": "Ratree at work during a massage at Montra"
       },
@@ -803,14 +790,19 @@
       },
       "book": {
         "label": "Appointment",
-        "thai": "นัดหมาย",
         "or": "Or call",
         "hours": "Opening hours"
       },
       "end": {
         "title": "You've reached the end of the route.",
         "text": "Pick a moment and send your request via WhatsApp. Montra will confirm whether it works."
-      }
+      },
+      "friction": "No account needed. Send a WhatsApp message and Montra confirms.",
+      "openToday": "Open today until {t}",
+      "openLater": "Open today from {t}",
+      "closedToday": "Closed today, open again {day}",
+      "proof": "{r} from {n} Google reviews",
+      "save": "€ {n} less than booking separately"
     }
   }
 }

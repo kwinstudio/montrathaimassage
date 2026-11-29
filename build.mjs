@@ -58,9 +58,9 @@ function render(lang, key){
   const S = t.story;
   const stepIndex = ROUTE.indexOf(key); // -1 op home
   const num = (i) => String(i).padStart(2, '0');
-  const chapter = (n, label, thai) => `<div class="chapter"><span class="chapter-n">${esc(n)}</span><span class="chapter-label">${esc(label)}</span><span class="chapter-thai" lang="th">${esc(thai)}</span></div>`;
-  const stepChapter = (k) => { const i = ROUTE.indexOf(k) + 1; return chapter(num(i), S.steps[k].label, S.steps[k].thai); };
-  const pageChapter = () => `<div class="chapter"><span class="chapter-n">${esc(S.step)} ${num(stepIndex + 1)} ${esc(S.of)} ${num(ROUTE.length)}</span><span class="chapter-label">${esc(S.steps[key].label)}</span><span class="chapter-thai" lang="th">${esc(S.steps[key].thai)}</span></div>`;
+  const chapter = (n, label) => `<div class="chapter"><span class="chapter-n">${esc(n)}</span><span class="chapter-label">${esc(label)}</span></div>`;
+  const stepChapter = (k) => chapter(num(ROUTE.indexOf(k) + 1), S.steps[k].label);
+  const pageChapter = () => chapter(`${S.step} ${num(stepIndex + 1)} ${S.of} ${num(ROUTE.length)}`, S.steps[key].label);
   const ribbon = () => `<div class="ribbon" aria-hidden="true"></div>`;
 
   /* ---------- bouwstenen ---------- */
@@ -86,27 +86,32 @@ function render(lang, key){
     </section>`;
 
   const [heroStreet] = site.address.split(',');
+  const proof = fill(S.proof, {r: site.reviews.rating.toFixed(1).replace('.', lang === 'nl' ? ',' : '.'), n: site.reviews.count});
   const homeHero = () => `
-    <section class="hero section-pad tone-0" data-route-step="0">
-      <div class="hero-copy">
-        ${chapter('00', S.arrive.label, S.arrive.thai)}
-        <h1>${esc(site.hero.title)}</h1>
-        <p class="lead">${esc(site.hero.copy)}</p>
-        <div class="hero-actions">
-          <button class="button button-primary js-book">${esc(site.hero.primaryCta)}</button>
-          <a class="text-link" href="${P('choice')}">${esc(site.hero.secondaryCta)} <span aria-hidden="true">→</span></a>
+    <section class="hero" data-route-step="0">
+      <picture>
+        ${site.hero.image.endsWith('hero-ratree.jpg') ? '<source media="(min-width: 900px)" srcset="/assets/images/hero-ratree-wide.jpg">' : ''}
+        <img class="hero-bg" src="${esc(site.hero.image)}" alt="${esc(site.hero.imageAlt)}" fetchpriority="high">
+      </picture>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-inner section-pad">
+        <div class="hero-copy">
+          ${chapter('00', S.arrive.label)}
+          <h1>${esc(site.hero.title)}</h1>
+          <p class="lead">${esc(site.hero.copy)}</p>
+          <div class="hero-actions">
+            <button class="button button-book button-lg js-book">${esc(site.hero.primaryCta)} <span aria-hidden="true">→</span></button>
+            <a class="text-link" href="${P('choice')}">${esc(site.hero.secondaryCta)}</a>
+          </div>
+          <p class="microcopy">${esc(S.friction)}</p>
         </div>
-        <dl class="hero-facts" aria-label="${esc(t.heroTrustAria)}">
-          <div><dt>Google</dt><dd>${site.reviews.rating.toFixed(1)} ★ · ${esc(fill(t.reviewsCount, {n: site.reviews.count}))}</dd></div>
-          <div><dt>${esc(t.fromUpper)}</dt><dd><a href="${P('prices')}">€ ${Number.isFinite(minPrice) ? minPrice : 35}</a></dd></div>
-          <div><dt>Zoetermeer</dt><dd>${esc(heroStreet)}</dd></div>
-          <div><dt>WhatsApp</dt><dd>${esc(S.arrive.booking)}</dd></div>
-        </dl>
+        <ul class="hero-facts" aria-label="${esc(t.heroTrustAria)}">
+          <li><a href="${esc(site.reviews.googleMapsUrl)}" target="_blank" rel="noopener"><span class="stars" aria-hidden="true">★★★★★</span> ${esc(proof)}</a></li>
+          <li><a href="${P('prices')}">${esc(t.fromUpper)} € ${Number.isFinite(minPrice) ? minPrice : 35}</a></li>
+          <li>${esc(heroStreet)}, Zoetermeer</li>
+          <li data-open-today></li>
+        </ul>
       </div>
-      <figure class="hero-photo">
-        <img src="${esc(site.hero.image)}" alt="${esc(site.hero.imageAlt)}" fetchpriority="high">
-        <figcaption>${esc(S.arrive.caption)}</figcaption>
-      </figure>
     </section>`;
 
   const treatmentsSection = ({preview} = {}) => `
@@ -135,9 +140,9 @@ function render(lang, key){
   // Home, op de mat: Ratree aan het werk, op de echte Thaise stof van de salon
   const matSection = () => `
     <section class="mat section-pad" data-route-step="3">
-      <figure class="mat-photo"><img src="/assets/images/hero.jpg" alt="${esc(S.mat.photoAlt)}" loading="lazy" decoding="async"></figure>
+      <figure class="mat-photo"><img src="/assets/images/gallery-02.jpg" alt="${esc(site.gallery[1]?.alt || S.mat.photoAlt)}" loading="lazy" decoding="async"></figure>
       <div class="mat-copy">
-        ${chapter('03', S.mat.label, S.mat.thai)}
+        ${chapter('03', S.mat.label)}
         <h2>${esc(S.mat.title)}</h2>
         <p>${esc(site.trust.secondaryText || '')}</p>
         <ol class="mat-points">${t.trustPoints.map(([title, text]) => `<li><strong>${esc(title)}</strong><span>${esc(text)}</span></li>`).join('')}</ol>
@@ -161,7 +166,9 @@ function render(lang, key){
     const by = Object.fromEntries(tr.durations.map(d => [d.minutes, d.price]));
     return `<tr><th scope="row">${esc(tr.shortName || tr.name)}</th>${[30,60,90,120].map(m => `<td>${by[m] ? euro(by[m]) : '—'}</td>`).join('')}</tr>`;
   }).join('');
-  const packageCards = packages.map(p => `<article class="package-card"><div><span class="eyebrow">${esc(t.package)}</span><h3>${esc(p.name)}</h3>${p.lines.map(x=>`<p>${esc(x)}</p>`).join('')}</div><div class="package-price"><strong>${euro(p.price)}</strong><span>${p.duration} ${esc(t.minutes)}</span></div><button class="button button-light js-package-book" data-package="${esc(p.id)}">${esc(t.requestAppointment)}</button></article>`).join('');
+  const priceFor = (m) => Math.min(...treatments.flatMap(tr => (tr.durations || []).filter(d => d.minutes === m).map(d => d.price)));
+  const saving = (minutes, times, price) => { const n = priceFor(minutes) * times - price; return Number.isFinite(n) && n > 0 ? `<em class="saving">${esc(fill(S.save, {n}))}</em>` : ''; };
+  const packageCards = packages.map(p => `<article class="package-card"><div><span class="eyebrow">${esc(t.package)}</span><h3>${esc(p.name)}</h3>${p.lines.map(x=>`<p>${esc(x)}</p>`).join('')}</div><div class="package-price"><strong>${euro(p.price)}</strong><span>${p.duration} ${esc(t.minutes)}</span>${saving(p.duration, 1, p.price)}</div><button class="button button-book js-package-book" data-package="${esc(p.id)}">${esc(t.requestAppointment)}</button></article>`).join('');
 
   const pricesSection = () => `
     <section class="section section-pad section-tight-top" id="prijzen">
@@ -174,10 +181,10 @@ function render(lang, key){
         </div>
         <div class="passes-cards">
           <a class="pass-card" href="${wa(t.waPass5)}" target="_blank" rel="noopener">
-            <span class="pass-kicker">${esc(t.passKicker)}</span><strong>${esc(t.pass5)}</strong><b>€ 300</b><small>${esc(t.passValid)}</small><span class="pass-link">${esc(t.passLink)}</span>
+            <span class="pass-kicker">${esc(t.passKicker)}</span><strong>${esc(t.pass5)}</strong><b>€ 300</b><small>${esc(t.passValid)}</small>${saving(60, 5, 300)}<span class="pass-link">${esc(t.passLink)}</span>
           </a>
           <a class="pass-card pass-card-featured" href="${wa(t.waPass10)}" target="_blank" rel="noopener">
-            <span class="pass-kicker">${esc(t.passKicker)}</span><strong>${esc(t.pass10)}</strong><b>€ 585</b><small>${esc(t.passValid)}</small><span class="pass-link">${esc(t.passLink)}</span>
+            <span class="pass-kicker">${esc(t.passKicker)}</span><strong>${esc(t.pass10)}</strong><b>€ 585</b><small>${esc(t.passValid)}</small>${saving(60, 10, 585)}<span class="pass-link">${esc(t.passLink)}</span>
           </a>
           <a class="pass-card pass-card-gift" href="${wa(t.waGift)}" target="_blank" rel="noopener">
             <span class="pass-kicker">${esc(t.giftKicker)}</span><strong>${esc(t.giftTitle)}</strong><b>${esc(t.giftPrice)}</b><small>${esc(t.giftNote)}</small><span class="pass-link">${esc(t.passLink)}</span>
@@ -217,8 +224,9 @@ function render(lang, key){
   const shortHours = site.openingHours.filter(h => h.open).map(h => `<li><span>${esc(t.days[h.dayIndex] || h.day)}</span><span>${esc(h.from)}–${esc(h.to)}</span></li>`).join('');
   const bookingBand = () => `
     <section class="booking-band section-pad tone-6"${key === 'home' ? ' data-route-step="6"' : ''}>
-      <div class="booking-copy">${key === 'home' ? stepChapter('contact') : chapter(num(ROUTE.length), S.book.label, S.book.thai)}<h2>${esc(site.booking.title)}</h2><p>${esc(site.booking.note)}</p>
-        <div class="booking-actions"><button class="button button-gold js-book">${esc(t.book)}</button><a class="text-link" href="tel:+${site.phoneInternational}">${esc(S.book.or)} ${esc(site.phoneDisplay)}</a></div>
+      <div class="booking-copy">${key === 'home' ? stepChapter('contact') : chapter(num(ROUTE.length), S.book.label)}<h2>${esc(site.booking.title)}</h2><p>${esc(site.booking.note)}</p>
+        <div class="booking-actions"><button class="button button-book button-lg js-book">${esc(t.book)} <span aria-hidden="true">→</span></button><a class="text-link" href="tel:+${site.phoneInternational}">${esc(S.book.or)} ${esc(site.phoneDisplay)}</a></div>
+        <p class="microcopy"><span class="stars" aria-hidden="true">★★★★★</span> ${esc(proof)} · <span data-open-today></span></p>
       </div>
       <div class="booking-hours"><span class="eyebrow">${esc(S.book.hours)}</span><ul>${shortHours}</ul></div>
     </section>`;
@@ -231,7 +239,7 @@ function render(lang, key){
     return `
     <section class="next-step section-pad tone-${stepIndex + 2}">
       <a href="${P(nk)}">
-        <span class="next-kicker">${esc(S.next)} · ${num(stepIndex + 2)} ${esc(S.steps[nk].label)} <span lang="th">${esc(S.steps[nk].thai)}</span></span>
+        <span class="next-kicker">${esc(S.next)} · ${num(stepIndex + 2)} ${esc(S.steps[nk].label)}</span>
         <strong>${esc(np.nav)} <span aria-hidden="true">→</span></strong>
         <span class="next-lead">${esc(np.lead || np.description)}</span>
       </a>
@@ -243,7 +251,7 @@ function render(lang, key){
   const socialLinks = (site.socials || []).filter(s => s.url).map(s => `<a class="social-link social-${esc(s.kind || 'link')}" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)} <span aria-hidden="true">↗</span></a>`).join('');
   const contactSection = () => `
     <section class="contact-section section-pad section-tight-top" id="contact">
-      <div class="contact-card"><span class="eyebrow">${esc(t.contactEyebrow)}</span><h2>Montra Thai Massage</h2><a href="tel:+${site.phoneInternational}">${esc(site.phoneDisplay)}</a><a href="mailto:${esc(site.email)}">${esc(site.email)}</a><p>${esc(site.address)}</p><div class="contact-actions"><a class="button button-primary" href="https://wa.me/${site.phoneInternational}" target="_blank" rel="noopener">WhatsApp</a><a class="button button-ghost" href="${esc(site.reviews.googleMapsUrl)}" target="_blank" rel="noopener">${esc(t.directions)}</a></div><div class="social-links" aria-label="${esc(t.socialAria)}">${socialLinks}</div><small>${esc(t.kvk)} ${esc(site.kvk)}</small></div>
+      <div class="contact-card"><span class="eyebrow">${esc(t.contactEyebrow)}</span><h2>Montra Thai Massage</h2><a href="tel:+${site.phoneInternational}">${esc(site.phoneDisplay)}</a><a href="mailto:${esc(site.email)}">${esc(site.email)}</a><p>${esc(site.address)}</p><div class="contact-actions"><a class="button button-book" href="https://wa.me/${site.phoneInternational}" target="_blank" rel="noopener">WhatsApp</a><a class="button button-ghost" href="${esc(site.reviews.googleMapsUrl)}" target="_blank" rel="noopener">${esc(t.directions)}</a></div><div class="social-links" aria-label="${esc(t.socialAria)}">${socialLinks}</div><small>${esc(t.kvk)} ${esc(site.kvk)}</small></div>
       <div class="hours-card"><span class="eyebrow">${esc(t.hoursEyebrow)}</span>${openingRows}<p class="hours-note">${esc(t.hoursNote)}</p></div>
       <div class="map-card"><div class="map-placeholder" data-map><div><span class="map-icon" aria-hidden="true">⌖</span><h3>${esc(streetAddress)}</h3><p>${esc(postalCity)}</p><button class="button button-primary" data-load-map>${esc(t.loadMap)}</button><small>${esc(t.mapNote)}</small></div></div></div>
     </section>`;
@@ -283,11 +291,11 @@ function render(lang, key){
 
   // Oude one-page links (/#prijzen) doorsturen naar de nieuwe pagina's.
   const legacyAnchors = {keuzehulp: P('choice'), prijzen: P('prices'), over: P('about'), contact: P('contact')};
-  const runtimeData = JSON.stringify({lang, page: key, site, treatments, packages, t: t.js, legacyAnchors}).replace(/</g,'\\u003c');
+  const runtimeData = JSON.stringify({lang, page: key, site, treatments, packages, t: {...t.js, days: t.days}, story: S, legacyAnchors}).replace(/</g,'\\u003c');
   const langSwitch = `<div class="lang-switch" role="group" aria-label="${esc(t.langAria)}">${Object.keys(LANGS).map(code => `<a href="${pagePath(code, key)}" hreflang="${code}" lang="${code}" data-lang="${code}"${code===lang?' aria-current="true"':''}>${code.toUpperCase()}</a>`).join('')}</div>`;
 
   return `<!doctype html>
-<html lang="${t.htmlLang}">
+<html lang="${t.htmlLang}" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -305,10 +313,10 @@ function render(lang, key){
   <meta property="og:description" content="${esc(seo.description)}">
   <meta property="og:url" content="${esc(urlFor(lang, key))}">
   <meta property="og:image" content="${esc(absoluteUrl(site.hero.image))}">
-  <meta name="theme-color" content="#e9eee5">
+  <meta name="theme-color" content="#0f3b34">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@85..100,400..700&display=swap">
   <link rel="stylesheet" href="/assets/site.css">
   <script type="application/ld+json">${JSON.stringify(schema)}</script>
 </head>
@@ -321,13 +329,13 @@ function render(lang, key){
         <ol>${ROUTE.map(routeLink).join('')}</ol>
       </nav>
       ${langSwitch}
-      <button class="button button-primary header-cta js-book">${esc(t.book)}</button>
+      <button class="button button-book header-cta js-book">${esc(t.book)}</button>
       <button class="menu-toggle" aria-label="${esc(t.menuOpen)}" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
     </div>
     <div class="mobile-menu" id="mobile-menu" hidden>
       <a href="${P('home')}"${key === 'home' ? ' aria-current="page"' : ''}><span class="route-n">00</span>${esc(S.home)}</a>
-      ${ROUTE.map((k, i) => `<a href="${P(k)}"${k === key ? ' aria-current="page"' : ''}><span class="route-n">${num(i + 1)}</span>${esc(t.pages[k].nav)} <small lang="th">${esc(S.steps[k].thai)}</small></a>`).join('')}
-      <button class="button button-primary js-book">${esc(t.book)}</button>
+      ${ROUTE.map((k, i) => `<a href="${P(k)}"${k === key ? ' aria-current="page"' : ''}><span class="route-n">${num(i + 1)}</span>${esc(t.pages[k].nav)}</a>`).join('')}
+      <button class="button button-book js-book">${esc(t.book)}</button>
     </div>
   </header>
 
@@ -337,17 +345,17 @@ function render(lang, key){
   <div class="ribbon ribbon-footer" aria-hidden="true"></div>
   <footer class="site-footer section-pad"><div class="footer-brand"><span class="brand-mark" aria-hidden="true"></span><div><strong>Montra Thai Massage</strong><p>${esc(site.address)}</p></div></div><nav class="footer-nav" aria-label="${esc(t.footerNavAria)}">${PAGE_KEYS.map(k => navLink(k)).join('')}</nav><div class="footer-links">${Object.entries(t.legalTitles).map(([k, v]) => `<button data-legal="${k}">${esc(v)}</button>`).join('')}</div><div class="footer-bottom"><span>© 2026 Montra Thai Massage</span><span>${esc(site.noEroticText)}</span></div></footer>
 
-  <div class="mobile-sticky"><button class="button button-primary js-book">${esc(t.book)}</button></div>
+  <div class="mobile-sticky"><button class="button button-book js-book">${esc(t.book)} <span aria-hidden="true">→</span></button><small><span class="stars" aria-hidden="true">★★★★★</span> ${esc(proof)}</small></div>
 
   <dialog class="modal booking-modal" id="booking-modal" aria-labelledby="booking-title">
-    <div class="modal-shell"><button class="modal-close" data-close aria-label="${esc(t.close)}">×</button><div class="modal-head"><span class="eyebrow">${esc(t.bookingModalEyebrow)}</span><h2 id="booking-title">${esc(t.bookingModalTitle)}</h2><p>${esc(site.booking.note)}</p></div><form id="booking-form" novalidate><div class="form-grid"><label><span>${esc(t.fieldTreatment)}</span><select id="booking-treatment" required></select></label><label><span>${esc(t.fieldDuration)}</span><select id="booking-duration" required></select></label><label><span>${esc(t.fieldDate)}</span><input id="booking-date" type="date" lang="${t.htmlLang}" required></label><label><span>${esc(t.fieldTime)}</span><select id="booking-time" required></select></label><label class="full"><span>${esc(t.fieldName)}</span><input id="booking-name" type="text" autocomplete="name" required placeholder="${esc(t.namePlaceholder)}"></label><label class="full"><span>${esc(t.fieldNote)} <em>${esc(t.optional)}</em></span><textarea id="booking-note" rows="3" placeholder="${esc(t.notePlaceholder)}"></textarea></label></div><div class="form-status" id="booking-status" aria-live="polite"></div><button class="button button-primary button-block" type="submit">${esc(t.submit)}</button><small class="form-fineprint">${esc(t.fineprint)}</small></form></div>
+    <div class="modal-shell"><button class="modal-close" data-close aria-label="${esc(t.close)}">×</button><div class="modal-head"><span class="eyebrow">${esc(t.bookingModalEyebrow)}</span><h2 id="booking-title">${esc(t.bookingModalTitle)}</h2><p>${esc(site.booking.note)}</p><p class="modal-proof"><span class="stars" aria-hidden="true">★★★★★</span> ${esc(proof)}</p></div><form id="booking-form" novalidate><div class="form-grid"><label><span>${esc(t.fieldTreatment)}</span><select id="booking-treatment" required></select></label><label><span>${esc(t.fieldDuration)}</span><select id="booking-duration" required></select></label><label><span>${esc(t.fieldDate)}</span><input id="booking-date" type="date" lang="${t.htmlLang}" required></label><label><span>${esc(t.fieldTime)}</span><select id="booking-time" required></select></label><label class="full"><span>${esc(t.fieldName)}</span><input id="booking-name" type="text" autocomplete="name" required placeholder="${esc(t.namePlaceholder)}"></label><label class="full"><span>${esc(t.fieldNote)} <em>${esc(t.optional)}</em></span><textarea id="booking-note" rows="3" placeholder="${esc(t.notePlaceholder)}"></textarea></label></div><div class="form-status" id="booking-status" aria-live="polite"></div><button class="button button-book button-block button-lg" type="submit">${esc(t.submit)}</button><small class="form-fineprint">${esc(t.fineprint)}</small></form></div>
   </dialog>
 
   <dialog class="modal treatment-modal" id="treatment-modal" aria-labelledby="treatment-detail-title">
     <div class="modal-shell treatment-detail-shell"><button class="modal-close" data-close aria-label="${esc(t.close)}">×</button>
       <div class="treatment-detail-grid">
         <div class="treatment-detail-image"><img id="treatment-detail-image" src="" alt=""></div>
-        <div class="treatment-detail-copy"><span class="eyebrow" id="treatment-detail-type"></span><h2 id="treatment-detail-title"></h2><p class="detail-lead" id="treatment-detail-description"></p><div class="detail-facts" id="treatment-detail-facts"></div><div class="detail-best"><strong>${esc(t.bestFor)}</strong><p id="treatment-detail-best"></p></div><div id="treatment-detail-prices" class="detail-prices"></div><button class="button button-primary" id="treatment-detail-book">${esc(t.requestAppointment)}</button></div>
+        <div class="treatment-detail-copy"><span class="eyebrow" id="treatment-detail-type"></span><h2 id="treatment-detail-title"></h2><p class="detail-lead" id="treatment-detail-description"></p><div class="detail-facts" id="treatment-detail-facts"></div><div class="detail-best"><strong>${esc(t.bestFor)}</strong><p id="treatment-detail-best"></p></div><div id="treatment-detail-prices" class="detail-prices"></div><button class="button button-book" id="treatment-detail-book">${esc(t.requestAppointment)}</button></div>
       </div>
     </div>
   </dialog>
@@ -359,6 +367,7 @@ function render(lang, key){
   <template id="cancellation-template">${t.cancellationHtml}</template>
   <template id="business-template"><section><h3>${esc(t.businessHeading)}</h3><p><strong>Montra Thai Massage</strong><br>${esc(site.address)}<br>${esc(t.phone)}: ${esc(site.phoneDisplay)}<br>${esc(t.email)}: ${esc(site.email)}<br>${esc(t.kvk)}: ${esc(site.kvk)}</p></section><section><h3>${esc(t.serviceHeading)}</h3><p>${esc(t.serviceText)}</p></section></template>
   <script id="site-data" type="application/json">${runtimeData}</script>
+  <script>document.documentElement.classList.replace('no-js','js')</script>
   <script src="/assets/site.js" defer></script>
 </body>
 </html>`;

@@ -43,6 +43,45 @@
     onScroll();
   }
 
+  // Echte, actuele informatie: is de salon vandaag open?
+  const S = data.story || {};
+  const openEls = qsa('[data-open-today]');
+  if (openEls.length && S.openToday) {
+    const now = new Date();
+    const hours = site.openingHours;
+    const today = hours.find(h => Number(h.dayIndex) === now.getDay());
+    const mins = now.getHours() * 60 + now.getMinutes();
+    const toMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+    let text;
+    if (today?.open && mins < toMin(today.to)) {
+      text = mins < toMin(today.from) ? S.openLater.replace('{t}', today.from) : S.openToday.replace('{t}', today.to);
+    } else {
+      for (let i = 1; i <= 7; i++) {
+        const d = hours.find(h => Number(h.dayIndex) === (now.getDay() + i) % 7);
+        if (d?.open) { text = S.closedToday.replace('{day}', (T.days?.[d.dayIndex] || d.day).toLowerCase()); break; }
+      }
+    }
+    if (text) openEls.forEach(el => { el.textContent = text; el.classList.add('is-set'); });
+  }
+
+  // Rustige motion: elementen komen zacht binnen als ze in beeld scrollen.
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const revealEls = qsa('main .chapter, main h1, main h2, .lead, .page-lead, .treatment-card, .time-blocks li, .mat-points li, .package-card, .pass-card, .next-step a, .rest-strip img, .trust-media, .mat-photo, .choose-link, .review-score, .booking-hours, .gallery-item, .contact-card, .hours-card, .map-card, .price-table-wrap');
+  if (!reduce && 'IntersectionObserver' in window) {
+    const groups = new Map();
+    revealEls.forEach(el => {
+      const parent = el.parentElement;
+      const i = groups.get(parent) || 0;
+      groups.set(parent, i + 1);
+      el.style.setProperty('--d', `${Math.min(i, 6) * 70}ms`);
+      el.classList.add('reveal');
+    });
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+    }), {rootMargin: '0px 0px -8% 0px', threshold: .08});
+    revealEls.forEach(el => io.observe(el));
+  }
+
   const stickyCta = qs('.mobile-sticky');
   const updateStickyCta = () => {
     if (!stickyCta) return;
@@ -267,7 +306,7 @@
     progress.style.width='100%';
     const t=chooseResult();
     const special=t.id==='oncology';
-    helperContent.innerHTML=`<div class="choice-result"><span class="eyebrow">${special?T.resultSpecial:T.resultMatch}</span><h3>${t.name}</h3><div class="result-type">${t.typeLabel || ''}</div><div class="result-card"><p>${t.description}</p><div class="result-facts"><span>${t.intensity || ''}</span><span>${t.oilLabel || ''}</span></div></div><p><small>${special?T.resultSpecialNote:T.resultNote}</small></p><div class="choice-result-actions"><button class="button button-primary" id="choice-book">${special?T.contactUs:T.requestAppointment}</button><button class="button button-ghost" id="choice-detail">${T.viewTreatment}</button><button class="text-link" id="choice-restart">${T.restart}</button></div></div>`;
+    helperContent.innerHTML=`<div class="choice-result"><span class="eyebrow">${special?T.resultSpecial:T.resultMatch}</span><h3>${t.name}</h3><div class="result-type">${t.typeLabel || ''}</div><div class="result-card"><p>${t.description}</p><div class="result-facts"><span>${t.intensity || ''}</span><span>${t.oilLabel || ''}</span></div></div><p><small>${special?T.resultSpecialNote:T.resultNote}</small></p><div class="choice-result-actions"><button class="button button-book" id="choice-book">${special?T.contactUs:T.requestAppointment}</button><button class="button button-ghost" id="choice-detail">${T.viewTreatment}</button><button class="text-link" id="choice-restart">${T.restart}</button></div></div>`;
     qs('#choice-book').addEventListener('click',()=>openBooking(t.id));
     qs('#choice-detail').addEventListener('click',()=>openTreatmentDetail(t.id));
     qs('#choice-restart').addEventListener('click',resetChoice);
