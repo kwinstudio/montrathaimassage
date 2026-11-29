@@ -36,6 +36,8 @@ const LANGS = {
 };
 
 const PAGE_KEYS = ['home', 'treatments', 'choice', 'prices', 'about', 'reviews', 'contact'];
+// De volgorde van een bezoek: ontmoeten → kiezen → behandelen → afrekenen → nagenieten → afspraak.
+const ROUTE = ['about', 'choice', 'treatments', 'prices', 'reviews', 'contact'];
 const pagePath = (lang, key) => {
   const slug = LANGS[lang].t.pages[key].slug;
   const p = `${LANGS[lang].prefix}${slug ? `/${slug}` : ''}`;
@@ -51,6 +53,15 @@ function render(lang, key){
   const page = t.pages[key];
   const wa = (text) => `https://wa.me/${site.phoneInternational}?text=${encodeURIComponent(text)}`;
   const seo = key === 'home' ? {title: site.seo.title, description: site.seo.description} : {title: page.title, description: page.description};
+
+  /* ---------- verhaallijn: één bezoek, van ochtend tot avond ---------- */
+  const S = t.story;
+  const stepIndex = ROUTE.indexOf(key); // -1 op home
+  const num = (i) => String(i).padStart(2, '0');
+  const chapter = (n, label, thai) => `<div class="chapter"><span class="chapter-n">${esc(n)}</span><span class="chapter-label">${esc(label)}</span><span class="chapter-thai" lang="th">${esc(thai)}</span></div>`;
+  const stepChapter = (k) => { const i = ROUTE.indexOf(k) + 1; return chapter(num(i), S.steps[k].label, S.steps[k].thai); };
+  const pageChapter = () => `<div class="chapter"><span class="chapter-n">${esc(S.step)} ${num(stepIndex + 1)} ${esc(S.of)} ${num(ROUTE.length)}</span><span class="chapter-label">${esc(S.steps[key].label)}</span><span class="chapter-thai" lang="th">${esc(S.steps[key].thai)}</span></div>`;
+  const ribbon = () => `<div class="ribbon" aria-hidden="true"></div>`;
 
   /* ---------- bouwstenen ---------- */
   const treatmentCard = tr => `
@@ -68,55 +79,81 @@ function render(lang, key){
   </article>`;
 
   const pageHero = (pg) => `
-    <section class="page-hero section-pad">
-      <span class="eyebrow">${esc(pg.eyebrow)}</span>
+    <section class="page-hero section-pad tone-${stepIndex + 1}">
+      ${pageChapter()}
       <h1>${esc(pg.h1)}</h1>
       ${pg.lead ? `<p class="page-lead">${esc(pg.lead)}</p>` : ''}
     </section>`;
 
+  const [heroStreet] = site.address.split(',');
   const homeHero = () => `
-    <section class="hero hero-immersive">
-      <img class="hero-bg" src="${esc(site.hero.image)}" alt="${esc(site.hero.imageAlt)}" fetchpriority="high">
-      <div class="hero-shade" aria-hidden="true"></div>
-      <div class="hero-content section-pad">
-        <div class="hero-copy">
-          <span class="eyebrow">${esc(site.hero.eyebrow)}</span>
-          <h1>${esc(site.hero.title)}</h1>
-          <p class="lead">${esc(site.hero.copy)}</p>
-          <div class="hero-actions">
-            <button class="button button-primary js-book">${esc(site.hero.primaryCta)}</button>
-            <a class="hero-secondary" href="${P('choice')}">${esc(site.hero.secondaryCta)} <span aria-hidden="true">→</span></a>
-          </div>
-          <div class="hero-trust" aria-label="${esc(t.heroTrustAria)}">
-            <span><strong>${site.reviews.rating.toFixed(1)} ★</strong> Google</span>
-            <span><a class="hero-trust-link" href="${P('prices')}">${esc(t.fromUpper)} <strong>€${Number.isFinite(minPrice) ? minPrice : 35}</strong></a></span>
-            <span>Zoetermeer</span>
-          </div>
+    <section class="hero section-pad tone-0" data-route-step="0">
+      <div class="hero-copy">
+        ${chapter('00', S.arrive.label, S.arrive.thai)}
+        <h1>${esc(site.hero.title)}</h1>
+        <p class="lead">${esc(site.hero.copy)}</p>
+        <div class="hero-actions">
+          <button class="button button-primary js-book">${esc(site.hero.primaryCta)}</button>
+          <a class="text-link" href="${P('choice')}">${esc(site.hero.secondaryCta)} <span aria-hidden="true">→</span></a>
         </div>
-        <a class="hero-scroll" href="#behandelingen">${esc(t.scrollTreatments)} <span aria-hidden="true">↓</span></a>
+        <dl class="hero-facts" aria-label="${esc(t.heroTrustAria)}">
+          <div><dt>Google</dt><dd>${site.reviews.rating.toFixed(1)} ★ · ${esc(fill(t.reviewsCount, {n: site.reviews.count}))}</dd></div>
+          <div><dt>${esc(t.fromUpper)}</dt><dd><a href="${P('prices')}">€ ${Number.isFinite(minPrice) ? minPrice : 35}</a></dd></div>
+          <div><dt>Zoetermeer</dt><dd>${esc(heroStreet)}</dd></div>
+          <div><dt>WhatsApp</dt><dd>${esc(S.arrive.booking)}</dd></div>
+        </dl>
       </div>
+      <figure class="hero-photo">
+        <img src="${esc(site.hero.image)}" alt="${esc(site.hero.imageAlt)}" fetchpriority="high">
+        <figcaption>${esc(S.arrive.caption)}</figcaption>
+      </figure>
     </section>`;
 
   const treatmentsSection = ({preview} = {}) => `
-    <section class="section section-pad" id="behandelingen">
-      ${preview ? `<div class="section-heading"><span class="eyebrow">${esc(t.treatmentsEyebrow)}</span><h2>${esc(t.treatmentsTitle)}</h2></div>` : ''}
-      <div class="treatment-grid">${(preview ? treatments.slice(0, 4) : treatments).map(treatmentCard).join('')}</div>
+    <section class="section section-pad ${preview ? 'tone-3' : ''}" id="behandelingen"${preview ? ' data-route-step="3"' : ''}>
+      ${preview ? `<div class="section-heading">${stepChapter('treatments')}<h2>${esc(t.treatmentsTitle)}</h2></div>` : ''}
+      <div class="treatment-grid">${(preview ? treatments.slice(0, 6) : treatments).map(treatmentCard).join('')}</div>
       ${preview ? `<div class="section-more"><a class="button button-ghost" href="${P('treatments')}">${esc(t.allTreatments)} <span aria-hidden="true">→</span></a></div>` : ''}
     </section>`;
 
   const choiceSection = () => `
-    <section class="choice-section section-pad" id="keuzehulp">
-      <div class="choice-copy"><span class="eyebrow">${esc(page.eyebrow)}</span><h1>${esc(page.h1)}</h1><p class="page-lead">${esc(page.lead)}</p></div>
+    <section class="choice-section section-pad tone-${stepIndex + 1}" id="keuzehulp">
+      <div class="choice-copy">${pageChapter()}<h1>${esc(page.h1)}</h1><p class="page-lead">${esc(page.lead)}</p></div>
       <div class="choice-card" data-choice-helper>
         <div class="choice-progress"><span>${esc(t.question)} <b data-step>1</b> ${esc(t.of)} 5</span><div><i data-progress></i></div></div>
         <div data-choice-content></div>
       </div>
     </section>`;
 
-  const choiceTeaser = () => `
-    <section class="cta-split section-pad">
-      <div><span class="eyebrow">${esc(t.choiceTeaserEyebrow)}</span><h2>${esc(t.choiceTeaserTitle)}</h2><p>${esc(t.choiceTeaserText)}</p></div>
-      <a class="button button-primary" href="${P('choice')}">${esc(t.choiceTeaserCta)} <span aria-hidden="true">→</span></a>
+  // Home, stap 02: kiezen
+  const chooseSection = () => `
+    <section class="choose section-pad tone-2" data-route-step="2">
+      <div class="choose-copy">${stepChapter('choice')}<h2>${esc(t.choiceTeaserTitle)}</h2><p>${esc(t.choiceTeaserText)}</p></div>
+      <a class="choose-link" href="${P('choice')}"><span>${esc(S.choose.finder)}</span><strong>${esc(t.choiceTeaserCta)} <span aria-hidden="true">→</span></strong></a>
+    </section>`;
+
+  // Home, op de mat: Ratree aan het werk, op de echte Thaise stof van de salon
+  const matSection = () => `
+    <section class="mat section-pad" data-route-step="3">
+      <figure class="mat-photo"><img src="/assets/images/hero.jpg" alt="${esc(S.mat.photoAlt)}" loading="lazy" decoding="async"></figure>
+      <div class="mat-copy">
+        ${chapter('03', S.mat.label, S.mat.thai)}
+        <h2>${esc(S.mat.title)}</h2>
+        <p>${esc(site.trust.secondaryText || '')}</p>
+        <ol class="mat-points">${t.trustPoints.map(([title, text]) => `<li><strong>${esc(title)}</strong><span>${esc(text)}</span></li>`).join('')}</ol>
+      </div>
+    </section>`;
+
+  // Home, stap 04: prijs per tijdsblok, rechtstreeks uit de behandelingen
+  const blockPrices = [30, 60, 90, 120].map(m => {
+    const ps = treatments.flatMap(tr => (tr.durations || []).filter(d => d.minutes === m).map(d => d.price));
+    return ps.length ? {m, p: Math.min(...ps)} : null;
+  }).filter(Boolean);
+  const pricesPreview = () => `
+    <section class="section section-pad tone-4" data-route-step="4">
+      <div class="section-heading">${stepChapter('prices')}<h2>${esc(S.prices.title)}</h2><p>${esc(S.prices.text)}</p></div>
+      <ol class="time-blocks">${blockPrices.map(b => `<li style="--m:${b.m}"><span>${b.m} ${esc(S.prices.min)}</span><strong>${euro(b.p)}</strong></li>`).join('')}</ol>
+      <div class="section-more"><a class="button button-ghost" href="${P('prices')}">${esc(S.prices.all)} <span aria-hidden="true">→</span></a></div>
     </section>`;
 
   const priceRows = treatments.map(tr => {
@@ -152,18 +189,16 @@ function render(lang, key){
   const aboutSection = ({teaser} = {}) => {
     const H = teaser ? 'h2' : 'h1';
     return `
-    <section class="trust-section section-pad" id="over">
-      <div class="trust-copy">
-        <span class="eyebrow">${esc(t.aboutEyebrow)}</span>
-        <${H}>${esc(site.trust.title)}</${H}>
-        <div class="trust-story">
-          <p class="trust-intro">${esc(site.trust.text)}</p>
-          ${teaser ? `<a class="button button-ghost trust-more" href="${P('about')}">${esc(t.moreAbout)} <span aria-hidden="true">→</span></a>` : `<p>${esc(site.trust.secondaryText || '')}</p><p>${esc(site.trust.closingText || '')}</p>`}
-        </div>
-      </div>
+    <section class="trust-section section-pad tone-1" id="over"${teaser ? ' data-route-step="1"' : ''}>
       <div class="trust-media"><img src="${esc(site.trust.image)}" alt="${esc(site.trust.imageAlt)}" loading="lazy" decoding="async"></div>
-      ${teaser ? '' : `<div class="trust-extra"><div class="trust-points">${t.trustPoints.map(([title, text], i) => `<div><span class="trust-number">0${i+1}</span><strong>${esc(title)}</strong><span>${esc(text)}</span></div>`).join('')}</div></div>`}
-    </section>`;
+      <div class="trust-copy">
+        ${teaser ? stepChapter('about') : pageChapter()}
+        <${H}>${esc(site.trust.title)}</${H}>
+        <p class="trust-intro">${esc(site.trust.text)}</p>
+        ${teaser ? `<a class="text-link" href="${P('about')}">${esc(S.meet.more)} <span aria-hidden="true">→</span></a>` : `<p>${esc(site.trust.secondaryText || '')}</p><p>${esc(site.trust.closingText || '')}</p>`}
+      </div>
+    </section>
+    ${teaser ? '' : `<section class="section section-pad points-section"><ol class="mat-points">${t.trustPoints.map(([title, text]) => `<li><strong>${esc(title)}</strong><span>${esc(text)}</span></li>`).join('')}</ol></section>`}`;
   };
 
   const gallerySection = () => `<section class="gallery-section section-pad"><div class="section-heading"><span class="eyebrow">${esc(t.galleryEyebrow)}</span><h2>${esc(t.galleryTitle)}</h2></div><div class="gallery-grid">${site.gallery.map((g,i) => `<figure class="gallery-item gallery-${i+1}"><img src="${esc(g.src)}" alt="${esc(g.alt)}" loading="lazy" decoding="async"></figure>`).join('')}</div></section>`;
@@ -171,13 +206,37 @@ function render(lang, key){
   const reviewsSection = ({main} = {}) => {
     const H = main ? 'h1' : 'h2';
     return `
-    <section class="reviews-section section-pad" id="reviews">
-      <div class="review-score"><span class="eyebrow">Google reviews</span><div class="score-line"><strong>${site.reviews.rating.toFixed(1)}</strong><span class="stars" aria-hidden="true">★★★★★</span></div><p>${esc(fill(t.reviewsCount, {n: site.reviews.count}))}</p></div>
-      <div class="review-copy"><${H}>${esc(t.reviewsTitle)}</${H}><div class="review-actions"><a class="button button-primary" href="${esc(site.reviews.googleMapsUrl)}" target="_blank" rel="noopener">${esc(t.reviewsView)}</a><a class="text-link" href="${esc(site.reviews.writeReviewUrl)}" target="_blank" rel="noopener">${esc(t.reviewsWrite)}</a></div></div>
+    <section class="reviews-section section-pad tone-5" id="reviews"${main ? '' : ' data-route-step="5"'}>
+      <div class="review-copy">${main ? pageChapter() : stepChapter('reviews')}<${H}>${esc(main ? t.reviewsTitle : S.rest.title)}</${H}><div class="review-actions"><a class="button button-light" href="${esc(site.reviews.googleMapsUrl)}" target="_blank" rel="noopener">${esc(t.reviewsView)}</a><a class="text-link" href="${esc(site.reviews.writeReviewUrl)}" target="_blank" rel="noopener">${esc(t.reviewsWrite)}</a></div></div>
+      <div class="review-score"><div class="score-line"><strong>${site.reviews.rating.toFixed(1)}</strong><span class="stars" aria-hidden="true">★★★★★</span></div><p>${esc(fill(t.reviewsCount, {n: site.reviews.count}))}</p></div>
     </section>`;
   };
 
-  const bookingBand = () => `<section class="booking-band section-pad"><div><span class="eyebrow eyebrow-light">${esc(t.bookingEyebrow)}</span><h2>${esc(site.booking.title)}</h2></div><button class="button button-light js-book">${esc(t.book)}</button></section>`;
+  const restGallery = () => `<div class="rest-strip section-pad tone-5" aria-hidden="true">${[0, 2, 5].map(i => site.gallery[i]).filter(Boolean).map(g => `<img src="${esc(g.src)}" alt="" loading="lazy" decoding="async">`).join('')}</div>`;
+
+  const shortHours = site.openingHours.filter(h => h.open).map(h => `<li><span>${esc(t.days[h.dayIndex] || h.day)}</span><span>${esc(h.from)}–${esc(h.to)}</span></li>`).join('');
+  const bookingBand = () => `
+    <section class="booking-band section-pad tone-6"${key === 'home' ? ' data-route-step="6"' : ''}>
+      <div class="booking-copy">${key === 'home' ? stepChapter('contact') : chapter(num(ROUTE.length), S.book.label, S.book.thai)}<h2>${esc(site.booking.title)}</h2><p>${esc(site.booking.note)}</p>
+        <div class="booking-actions"><button class="button button-gold js-book">${esc(t.book)}</button><a class="text-link" href="tel:+${site.phoneInternational}">${esc(S.book.or)} ${esc(site.phoneDisplay)}</a></div>
+      </div>
+      <div class="booking-hours"><span class="eyebrow">${esc(S.book.hours)}</span><ul>${shortHours}</ul></div>
+    </section>`;
+
+  // Onderaan elke pagina: de volgende stap van het bezoek
+  const nextStep = () => {
+    const nk = ROUTE[stepIndex + 1];
+    if (!nk || nk === 'contact') return ''; // de afspraakband hieronder is zelf de laatste stap
+    const np = t.pages[nk];
+    return `
+    <section class="next-step section-pad tone-${stepIndex + 2}">
+      <a href="${P(nk)}">
+        <span class="next-kicker">${esc(S.next)} · ${num(stepIndex + 2)} ${esc(S.steps[nk].label)} <span lang="th">${esc(S.steps[nk].thai)}</span></span>
+        <strong>${esc(np.nav)} <span aria-hidden="true">→</span></strong>
+        <span class="next-lead">${esc(np.lead || np.description)}</span>
+      </a>
+    </section>`;
+  };
 
   const [streetAddress, postalCity='Zoetermeer'] = site.address.split(',').map(x => x.trim());
   const openingRows = site.openingHours.map(h => `<div class="hours-row"><span>${esc(t.days[h.dayIndex] || h.day)}</span><strong>${h.open ? `${esc(h.from)}–${esc(h.to)}` : esc(t.closed)}</strong></div>`).join('');
@@ -191,15 +250,17 @@ function render(lang, key){
 
   /* ---------- pagina-inhoud ---------- */
   const body = {
-    home: () => homeHero() + treatmentsSection({preview: true}) + choiceTeaser() + aboutSection({teaser: true}) + reviewsSection() + bookingBand(),
-    treatments: () => pageHero(page) + treatmentsSection() + choiceTeaser() + bookingBand(),
-    choice: () => choiceSection() + bookingBand(),
-    prices: () => pageHero(page) + pricesSection() + choiceTeaser() + bookingBand(),
-    about: () => aboutSection() + gallerySection() + choiceTeaser() + bookingBand(),
-    reviews: () => reviewsSection({main: true}) + gallerySection() + bookingBand(),
+    home: () => homeHero() + aboutSection({teaser: true}) + chooseSection() + treatmentsSection({preview: true}) + ribbon() + matSection() + ribbon() + pricesPreview() + reviewsSection() + restGallery() + bookingBand(),
+    treatments: () => pageHero(page) + treatmentsSection() + nextStep() + bookingBand(),
+    choice: () => choiceSection() + nextStep() + bookingBand(),
+    prices: () => pageHero(page) + pricesSection() + nextStep() + bookingBand(),
+    about: () => aboutSection() + gallerySection() + nextStep() + bookingBand(),
+    reviews: () => reviewsSection({main: true}) + gallerySection() + nextStep() + bookingBand(),
     contact: () => pageHero(page) + contactSection()
   }[key]();
 
+  const routeProgress = key === 'home' ? 0 : (stepIndex + 1) / ROUTE.length;
+  const routeLink = (k, i) => `<li class="${i < stepIndex ? 'is-past' : ''}${k === key ? ' is-current' : ''}" data-route="${i + 1}"><a href="${P(k)}"${k === key ? ' aria-current="page"' : ''}><span class="route-n">${num(i + 1)}</span><span class="route-label">${esc(t.pages[k].nav)}</span></a></li>`;
   const navLink = (k, label) => `<a href="${P(k)}"${k === key ? ' aria-current="page"' : ''}>${esc(label ?? t.pages[k].nav)}</a>`;
   const legalHtml = (list) => list.map(s => `<section><h3>${esc(s.heading)}</h3>${s.text.map(p=>`<p>${esc(p)}</p>`).join('')}</section>`).join('');
 
@@ -244,24 +305,28 @@ function render(lang, key){
   <meta property="og:description" content="${esc(seo.description)}">
   <meta property="og:url" content="${esc(urlFor(lang, key))}">
   <meta property="og:image" content="${esc(absoluteUrl(site.hero.image))}">
-  <meta name="theme-color" content="#5f315f">
+  <meta name="theme-color" content="#e9eee5">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;600&display=swap">
   <link rel="stylesheet" href="/assets/site.css">
   <script type="application/ld+json">${JSON.stringify(schema)}</script>
 </head>
-<body class="page-${key}">
+<body class="page-${key}" data-step="${stepIndex + 1}">
   <a class="skip-link" href="#main">${esc(t.skip)}</a>
-  <header class="site-header" id="top">
+  <header class="site-header" id="top" style="--route:${routeProgress}">
     <div class="header-inner">
-      <a class="brand" href="${P('home')}" aria-label="${esc(t.brandAria)}"><span class="brand-mark" aria-hidden="true">M</span><span><strong>Montra</strong><small>Thai Massage</small></span></a>
-      <nav class="desktop-nav" aria-label="${esc(t.navAria)}">
-        ${['treatments','choice','prices','about','reviews','contact'].map(k => navLink(k)).join('')}
+      <a class="brand" href="${P('home')}" aria-label="${esc(t.brandAria)}"><span class="brand-mark" aria-hidden="true"></span><span><strong>Montra</strong><small>Thai Massage</small></span></a>
+      <nav class="route" aria-label="${esc(S.routeAria)}">
+        <ol>${ROUTE.map(routeLink).join('')}</ol>
       </nav>
       ${langSwitch}
       <button class="button button-primary header-cta js-book">${esc(t.book)}</button>
       <button class="menu-toggle" aria-label="${esc(t.menuOpen)}" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
     </div>
     <div class="mobile-menu" id="mobile-menu" hidden>
-      ${PAGE_KEYS.map(k => navLink(k)).join('')}
+      <a href="${P('home')}"${key === 'home' ? ' aria-current="page"' : ''}><span class="route-n">00</span>${esc(S.home)}</a>
+      ${ROUTE.map((k, i) => `<a href="${P(k)}"${k === key ? ' aria-current="page"' : ''}><span class="route-n">${num(i + 1)}</span>${esc(t.pages[k].nav)} <small lang="th">${esc(S.steps[k].thai)}</small></a>`).join('')}
       <button class="button button-primary js-book">${esc(t.book)}</button>
     </div>
   </header>
@@ -269,7 +334,8 @@ function render(lang, key){
   <main id="main">${body}
   </main>
 
-  <footer class="site-footer section-pad"><div class="footer-brand"><span class="brand-mark" aria-hidden="true">M</span><div><strong>Montra Thai Massage</strong><p>${esc(site.address)}</p></div></div><nav class="footer-nav" aria-label="${esc(t.footerNavAria)}">${PAGE_KEYS.map(k => navLink(k)).join('')}</nav><div class="footer-links">${Object.entries(t.legalTitles).map(([k, v]) => `<button data-legal="${k}">${esc(v)}</button>`).join('')}</div><div class="footer-bottom"><span>© 2026 Montra Thai Massage</span><span>${esc(site.noEroticText)}</span></div></footer>
+  <div class="ribbon ribbon-footer" aria-hidden="true"></div>
+  <footer class="site-footer section-pad"><div class="footer-brand"><span class="brand-mark" aria-hidden="true"></span><div><strong>Montra Thai Massage</strong><p>${esc(site.address)}</p></div></div><nav class="footer-nav" aria-label="${esc(t.footerNavAria)}">${PAGE_KEYS.map(k => navLink(k)).join('')}</nav><div class="footer-links">${Object.entries(t.legalTitles).map(([k, v]) => `<button data-legal="${k}">${esc(v)}</button>`).join('')}</div><div class="footer-bottom"><span>© 2026 Montra Thai Massage</span><span>${esc(site.noEroticText)}</span></div></footer>
 
   <div class="mobile-sticky"><button class="button button-primary js-book">${esc(t.book)}</button></div>
 

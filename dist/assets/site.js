@@ -19,6 +19,30 @@
     return;
   }
 
+  // De route in de header loopt mee met het bezoek: op home vult hij zich tijdens het scrollen.
+  const header = qs('.site-header');
+  const routeItems = qsa('.route li');
+  const steps = qsa('[data-route-step]');
+  if (header && steps.length) {
+    const total = routeItems.length || 6;
+    const setStep = (n) => {
+      header.style.setProperty('--route', String(n / total));
+      routeItems.forEach(li => {
+        const i = Number(li.dataset.route);
+        li.classList.toggle('is-past', i < n);
+        li.classList.toggle('is-current', i === n);
+      });
+    };
+    const onScroll = () => {
+      const mid = window.innerHeight * .45;
+      let current = 0;
+      steps.forEach(s => { if (s.getBoundingClientRect().top < mid) current = Number(s.dataset.routeStep); });
+      setStep(current);
+    };
+    window.addEventListener('scroll', onScroll, {passive:true});
+    onScroll();
+  }
+
   const stickyCta = qs('.mobile-sticky');
   const updateStickyCta = () => {
     if (!stickyCta) return;

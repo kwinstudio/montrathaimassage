@@ -55,3 +55,15 @@ Open daarna `http://localhost:4173`.
 | Contact | `/contact` | `/en/contact` |
 
 Paginatitels, SEO-teksten en URL's staan in `data/ui.json` onder `pages`. Verander je een URL, pas dan ook de redirects in `vercel.json` aan. De sitemap wordt automatisch gemaakt. Oude links zoals `/#prijzen` sturen vanzelf door naar de nieuwe pagina.
+
+## Verhaallijn van het ontwerp
+
+De hele site volgt één bezoek aan de salon, van ochtend tot avond:
+
+`00 Aankomen → 01 Ontmoeten (Over Ratree) → 02 Kiezen (Massagekeuze) → 03 Behandelen → 04 Afrekenen (Prijzen) → 05 Nagenieten (Reviews) → 06 Afspraak (Contact)`
+
+- De navigatie is de route. Het magenta lijntje eronder laat zien hoe ver je in het bezoek bent; op de homepage loopt het mee tijdens het scrollen.
+- Elke stap heeft een eigen licht: van licht salie (ochtend) via geel en abrikoos (middag) naar pruim (schemer) en nacht. Pagina's gebruiken het licht van hun stap (`tone-0` t/m `tone-6` in `site.css`).
+- Onderaan elke pagina staat de volgende stap, zodat je van pagina naar pagina door het bezoek loopt.
+- Kleuren en de stofstrook (`assets/images/fabric.jpg`) komen uit de echte Thaise stof op de massagemat.
+- Stapnamen en Thaise woorden staan in `data/ui.json` onder `story`. Laat Ratree de Thaise woorden even nalezen.

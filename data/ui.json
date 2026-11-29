@@ -334,6 +334,76 @@
         "h1": "Kom langs in Zoetermeer.",
         "lead": "Vraag je afspraak aan via WhatsApp of bel even. De salon bevestigt altijd of het gekozen moment beschikbaar is."
       }
+    },
+    "story": {
+      "routeAria": "Je bezoek aan Montra, stap voor stap",
+      "step": "Stap",
+      "of": "van",
+      "next": "Volgende stap",
+      "home": "Begin",
+      "steps": {
+        "about": {
+          "label": "Ontmoeten",
+          "thai": "รู้จัก"
+        },
+        "choice": {
+          "label": "Kiezen",
+          "thai": "เลือก"
+        },
+        "treatments": {
+          "label": "Behandelen",
+          "thai": "นวด"
+        },
+        "prices": {
+          "label": "Afrekenen",
+          "thai": "ราคา"
+        },
+        "reviews": {
+          "label": "Nagenieten",
+          "thai": "พักผ่อน"
+        },
+        "contact": {
+          "label": "Afspraak",
+          "thai": "นัดหมาย"
+        }
+      },
+      "arrive": {
+        "label": "Aankomen",
+        "thai": "ยินดีต้อนรับ",
+        "caption": "Een Thaise begroeting bij het raam van de salon in Zoetermeer.",
+        "booking": "Afspraak via WhatsApp"
+      },
+      "meet": {
+        "more": "Meer over Ratree"
+      },
+      "choose": {
+        "finder": "Twijfel je? Vijf vragen en je weet het."
+      },
+      "prices": {
+        "title": "Je betaalt per tijdsblok.",
+        "text": "Dezelfde prijs voor elke massage met vaste duur. Pakketten, strippenkaart en cadeaubon staan op de prijzenpagina.",
+        "min": "min",
+        "all": "Alle prijzen"
+      },
+      "mat": {
+        "label": "Op de mat",
+        "thai": "บนเสื่อ",
+        "title": "Op de mat bij Ratree.",
+        "photoAlt": "Ratree aan het werk tijdens een massage bij Montra"
+      },
+      "rest": {
+        "title": "Na afloop: zo ervaren anderen het."
+      },
+      "book": {
+        "label": "Afspraak",
+        "thai": "นัดหมาย",
+        "or": "Of bel",
+        "hours": "Openingstijden"
+      },
+      "end": {
+        "title": "Je bent aan het eind van de route.",
+        "text": "Kies een moment en stuur je aanvraag via WhatsApp. Montra bevestigt zelf of het past."
+      }
     }
   },
   "en": {
@@ -670,6 +740,76 @@
         "eyebrow": "Contact & location",
         "h1": "Visit us in Zoetermeer.",
         "lead": "Request your appointment via WhatsApp or give us a call. The salon always confirms whether your chosen time is available."
+      }
+    },
+    "story": {
+      "routeAria": "Your visit to Montra, step by step",
+      "step": "Step",
+      "of": "of",
+      "next": "Next step",
+      "home": "Start",
+      "steps": {
+        "about": {
+          "label": "Meet",
+          "thai": "รู้จัก"
+        },
+        "choice": {
+          "label": "Choose",
+          "thai": "เลือก"
+        },
+        "treatments": {
+          "label": "Treatment",
+          "thai": "นวด"
+        },
+        "prices": {
+          "label": "Prices",
+          "thai": "ราคา"
+        },
+        "reviews": {
+          "label": "Afterwards",
+          "thai": "พักผ่อน"
+        },
+        "contact": {
+          "label": "Appointment",
+          "thai": "นัดหมาย"
+        }
+      },
+      "arrive": {
+        "label": "Arrival",
+        "thai": "ยินดีต้อนรับ",
+        "caption": "A Thai greeting by the window of the salon in Zoetermeer.",
+        "booking": "Book via WhatsApp"
+      },
+      "meet": {
+        "more": "More about Ratree"
+      },
+      "choose": {
+        "finder": "Not sure? Five questions and you'll know."
+      },
+      "prices": {
+        "title": "You pay per time slot.",
+        "text": "The same price for every massage with a set duration. Packages, the multi-visit pass and gift vouchers are on the prices page.",
+        "min": "min",
+        "all": "All prices"
+      },
+      "mat": {
+        "label": "On the mat",
+        "thai": "บนเสื่อ",
+        "title": "On the mat with Ratree.",
+        "photoAlt": "Ratree at work during a massage at Montra"
+      },
+      "rest": {
+        "title": "Afterwards: how others experienced it."
+      },
+      "book": {
+        "label": "Appointment",
+        "thai": "นัดหมาย",
+        "or": "Or call",
+        "hours": "Opening hours"
+      },
+      "end": {
+        "title": "You've reached the end of the route.",
+        "text": "Pick a moment and send your request via WhatsApp. Montra will confirm whether it works."
       }
     }
   }
