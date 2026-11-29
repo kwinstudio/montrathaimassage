@@ -163,6 +163,8 @@ function render(lang, key){
   const ARROW = `<svg class="icon-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   const PIN = `<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6.1-6.5-11.2A6.5 6.5 0 0 1 18.5 9.8C18.5 14.9 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="9.8" r="2.3" fill="currentColor"/></svg>`;
   const ribbon = () => `<div class="ribbon" aria-hidden="true"></div>`;
+  // Strook Thaise stof; schuift bij scrollen iets langzamer mee (site.js)
+  const fabricStrip = () => `<div class="fabric-strip" aria-hidden="true"><div></div></div>`;
 
   /* ---------- bouwstenen ---------- */
   const treatmentCard = tr => `
@@ -390,7 +392,7 @@ function render(lang, key){
 
   /* ---------- pagina-inhoud ---------- */
   const body = {
-    home: () => homeHero() + aboutSection({teaser: true}) + chooseSection() + treatmentsSection({preview: true}) + ribbon() + matSection() + ribbon() + pricesPreview() + reviewsSection() + restGallery() + faqSection() + bookingBand(),
+    home: () => homeHero() + aboutSection({teaser: true}) + chooseSection() + treatmentsSection({preview: true}) + fabricStrip() + matSection() + ribbon() + pricesPreview() + reviewsSection() + restGallery() + faqSection() + bookingBand(),
     treatments: () => pageHero(page) + treatmentsSection() + nextStep() + bookingBand(),
     choice: () => choiceSection() + nextStep() + bookingBand(),
     prices: () => pageHero(page) + pricesSection() + nextStep() + bookingBand(),

@@ -65,9 +65,8 @@
   }
 
   // Rustige motion: elementen komen zacht binnen als ze in beeld scrollen.
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const revealEls = qsa('main section:not(.hero) h2, .treatment-card, .time-blocks li, .package-card, .pass-card, .trust-media, .mat-photo, .gallery-item, .rest-strip img');
-  if (!reduce && 'IntersectionObserver' in window) {
+  if ('IntersectionObserver' in window) {
     const groups = new Map();
     revealEls.forEach(el => {
       const parent = el.parentElement;
@@ -81,6 +80,26 @@
     }), {rootMargin: '0px 0px -8% 0px', threshold: .08});
     revealEls.forEach(el => io.observe(el));
   }
+
+  // Thaise stofstrook: het patroon schuift iets langzamer mee dan de pagina.
+  const fabricStrips = qsa('.fabric-strip>div');
+  if (fabricStrips.length) {
+    let ticking = false;
+    const moveFabric = () => {
+      const vh = window.innerHeight;
+      fabricStrips.forEach(el => {
+        const r = el.parentElement.getBoundingClientRect();
+        if (r.bottom < -100 || r.top > vh + 100) return;
+        const off = Math.max(-55, Math.min(55, ((r.top + r.height / 2) - vh / 2) * -0.15));
+        el.style.transform = `translate3d(0,${off.toFixed(1)}px,0)`;
+      });
+      ticking = false;
+    };
+    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(moveFabric); } }, {passive:true});
+    moveFabric();
+  }
+  // Zodat :active (de afspraakknop die omkeert) ook op iPhone werkt.
+  document.addEventListener('touchstart', () => {}, {passive:true});
 
   const stickyCta = qs('.mobile-sticky');
   const updateStickyCta = () => {
@@ -168,21 +187,39 @@
     qs('#treatment-detail-description').textContent = t.description;
     qs('#treatment-detail-best').textContent = t.bestFor || '';
     qs('#treatment-detail-facts').innerHTML = `<span><b>${T.intensity}</b>${t.intensity || T.tailored}</span><span><b>${T.oil}</b>${t.oilLabel || T.onRequest}</span>`;
-    qs('#treatment-detail-prices').innerHTML = t.durations?.length
-      ? t.durations.map(d => `<button type="button" class="detail-price js-detail-book" data-treatment="${t.id}" data-minutes="${d.minutes}"><b>${d.minutes} min</b>${euro(d.price)}</button>`).join('')
-      : `<span><b>${T.durationPrice}</b>${T.onRequest}</span>`;
-    qsa('.js-detail-book').forEach(btn => btn.addEventListener('click', () => { treatmentModal.close(); openBooking(btn.dataset.treatment, btn.dataset.minutes); }));
     const book = qs('#treatment-detail-book');
     book.dataset.treatment = t.id;
+    delete book.dataset.minutes;
+    const pricesEl = qs('#treatment-detail-prices');
+    const durs = t.durations || [];
+    if (durs.length) {
+      // Kies de duur: het blokje schuift mee en de prijs rolt naar het nieuwe bedrag.
+      let sel = Math.max(0, durs.findIndex(d => d.minutes === 60));
+      pricesEl.innerHTML = `<div class="dur-seg" role="radiogroup" aria-label="${T.durationPrice}" style="--n:${durs.length}"><span class="dur-ind" aria-hidden="true"></span>${durs.map((d, i) => `<button type="button" role="radio" aria-checked="${i === sel}" data-i="${i}">${d.minutes} min</button>`).join('')}</div><div class="dur-price"><span class="dur-amount" aria-live="polite"><span class="new">${euro(durs[sel].price)}</span></span><small>${durs[sel].minutes} min</small></div>`;
+      const ind = qs('.dur-ind', pricesEl), amount = qs('.dur-amount', pricesEl), mins = qs('.dur-price small', pricesEl);
+      const place = () => { ind.style.transform = `translateX(${sel * 100}%)`; book.dataset.minutes = durs[sel].minutes; };
+      place();
+      qsa('.dur-seg button', pricesEl).forEach(btn => btn.addEventListener('click', () => {
+        const i = Number(btn.dataset.i);
+        if (i === sel) return;
+        sel = i;
+        qsa('.dur-seg button', pricesEl).forEach(b => b.setAttribute('aria-checked', String(b === btn)));
+        place();
+        amount.innerHTML = `<span class="old">${qs('.new', amount).textContent}</span><span class="new">${euro(durs[sel].price)}</span>`;
+        mins.textContent = `${durs[sel].minutes} min`;
+      }));
+    } else {
+      pricesEl.innerHTML = `<span><b>${T.durationPrice}</b>${T.onRequest}</span>`;
+    }
     treatmentModal.showModal();
     document.body.classList.add('modal-open');
   }
 
   qsa('.js-treatment-detail').forEach(btn => btn.addEventListener('click', () => openTreatmentDetail(btn.dataset.treatment)));
   qs('#treatment-detail-book')?.addEventListener('click', (e) => {
-    const id = e.currentTarget.dataset.treatment;
+    const {treatment, minutes} = e.currentTarget.dataset;
     treatmentModal.close();
-    openBooking(id);
+    openBooking(treatment, minutes);
   });
 
   qs('[data-load-map]')?.addEventListener('click', () => {
@@ -206,15 +243,44 @@
     renderQuestion();
   }
 
+  // Als een rustig gesprek: beantwoorde vragen blijven klein staan (klik om terug te gaan),
+  // de volgende vraag komt zacht in beeld.
+  let animate=false;
+  function logHtml(){
+    return `<div class="choice-log">${questions.slice(0,step).map((q,i)=>{
+      const o=q.options.find(([v])=>v===answers[q.key]);
+      return o?`<button type="button" class="choice-done" data-back="${i}"><span>${q.title}</span><b>${o[1]}</b></button>`:'';
+    }).join('')}</div>`;
+  }
+  function bindLog(){
+    qsa('[data-back]',helperContent).forEach(b=>b.addEventListener('click',()=>{
+      step=Number(b.dataset.back);
+      questions.slice(step).forEach(q=>delete answers[q.key]);
+      animate=true; renderQuestion();
+    }));
+  }
+  function showNew(el){
+    if(!animate||!el) return;
+    el.classList.add('is-new');
+    const r=el.getBoundingClientRect();
+    if(r.bottom>window.innerHeight||r.top<0) el.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
   function renderQuestion(){
     const q=questions[step];
     stepEl.textContent=String(step+1);
     progress.style.width=`${((step+1)/questions.length)*100}%`;
-    helperContent.innerHTML=`<div class="choice-question"><h3>${q.title}</h3><div class="choice-options">${q.options.map(([v,l,s=''])=>`<button type="button" class="choice-option" data-value="${v}"><strong>${l}</strong>${s ? `<span>${s}</span>` : ''}</button>`).join('')}</div></div>`;
+    helperContent.innerHTML=`${logHtml()}<div class="choice-question"><h3>${q.title}</h3><div class="choice-options">${q.options.map(([v,l,s=''])=>`<button type="button" class="choice-option" data-value="${v}"><strong>${l}</strong>${s ? `<span>${s}</span>` : ''}</button>`).join('')}</div></div>`;
+    bindLog();
+    showNew(qs('.choice-question',helperContent));
+    let busy=false;
     qsa('.choice-option',helperContent).forEach(btn=>btn.addEventListener('click',()=>{
+      if(busy) return; busy=true;
+      btn.classList.add('is-picked');
       answers[q.key]=btn.dataset.value;
-      step++;
-      step<questions.length?renderQuestion():renderResult();
+      setTimeout(()=>{
+        step++; animate=true;
+        step<questions.length?renderQuestion():renderResult();
+      },320);
     }));
   }
 
@@ -267,10 +333,14 @@
     progress.style.width='100%';
     const t=chooseResult();
     const special=t.id==='oncology';
-    helperContent.innerHTML=`<div class="choice-result"><span class="eyebrow">${special?T.resultSpecial:T.resultMatch}</span><h3>${t.name}</h3><div class="result-type">${t.typeLabel || ''}</div><div class="result-card"><p>${t.description}</p><div class="result-facts"><span>${t.intensity || ''}</span><span>${t.oilLabel || ''}</span></div></div><p><small>${special?T.resultSpecialNote:T.resultNote}</small></p><div class="choice-result-actions"><button class="button button-book" id="choice-book">${special?T.contactUs:T.requestAppointment}</button><button class="button button-ghost" id="choice-detail">${T.viewTreatment}</button><button class="text-link" id="choice-restart">${T.restart}</button></div></div>`;
+    const set=(data.imageSets||{})[t.image]||{};
+    const photo=t.image?`<figure class="result-photo"><picture>${set.avif?`<source type="image/avif" srcset="${set.avif}" sizes="(min-width: 900px) 600px, 92vw">`:''}${set.webp?`<source type="image/webp" srcset="${set.webp}" sizes="(min-width: 900px) 600px, 92vw">`:''}<img src="${t.image}" alt="${t.imageAlt||t.name}"></picture></figure>`:'';
+    helperContent.innerHTML=`${logHtml()}<div class="choice-result">${photo}<span class="eyebrow">${special?T.resultSpecial:T.resultMatch}</span><h3>${t.name}</h3><div class="result-type">${t.typeLabel || ''}</div><div class="result-card"><p>${t.description}</p><div class="result-facts"><span>${t.intensity || ''}</span><span>${t.oilLabel || ''}</span></div></div><p><small>${special?T.resultSpecialNote:T.resultNote}</small></p><div class="choice-result-actions"><button class="button button-book" id="choice-book">${special?T.contactUs:T.requestAppointment}</button><button class="button button-ghost" id="choice-detail">${T.viewTreatment}</button><button class="text-link" id="choice-restart">${T.restart}</button></div></div>`;
     qs('#choice-book').addEventListener('click',()=>{ if(special) window.open(`https://wa.me/${site.phoneInternational}`,'_blank','noopener'); else openBooking(t.id); });
     qs('#choice-detail').addEventListener('click',()=>openTreatmentDetail(t.id));
-    qs('#choice-restart').addEventListener('click',resetChoice);
+    qs('#choice-restart').addEventListener('click',()=>{animate=true;resetChoice();});
+    bindLog();
+    showNew(qs('.choice-result',helperContent));
   }
 
   function startChoiceFromHero(value){
@@ -281,6 +351,7 @@
     }else{
       step=0;
     }
+    animate=false;
     renderQuestion();
     qs('#keuzehulp')?.scrollIntoView({behavior:'smooth',block:'start'});
   }
