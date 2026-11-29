@@ -42,11 +42,11 @@
     "treatmentsEyebrow": "Behandelingen",
     "treatmentsTitle": "Zeven behandelingen. Elk met een ander doel.",
     "choiceEyebrow": "Persoonlijke massagekeuze",
-    "choiceTitle": "In vijf vragen naar jouw beste match.",
+    "choiceTitle": "Vijf vragen, dan weet je welke massage past.",
     "question": "Vraag",
     "of": "van",
     "pricesEyebrow": "Prijzen",
-    "pricesTitle": "Alles in één oogopslag.",
+    "pricesTitle": "Alle prijzen op een rij.",
     "treatment": "Behandeling",
     "passesAria": "Cadeaubon",
     "passesEyebrow": "Cadeaubon",
@@ -66,20 +66,20 @@
     "aboutEyebrow": "Over Montra",
     "trustPoints": [
       [
-        "Authentieke technieken",
-        "Traditionele Thaise technieken vormen de basis, met aandacht voor jouw persoonlijke voorkeuren."
+        "Thaise technieken",
+        "Drukpunten, stretches en massage met of zonder olie."
       ],
       [
-        "Rustige setting",
-        "Een professionele behandeling in een rustige omgeving, met respect voor jouw grenzen en comfort."
+        "Rustige salon",
+        "Jij bepaalt wat prettig is. Ratree let op je grenzen."
       ],
       [
-        "Van ontspanning tot stevig",
-        "Van Thai Oil en Traditional Thai tot Deep Tissue, sportmassage en gerichte behandelingen."
+        "Zacht of stevig",
+        "Van een rustige oliemassage tot Deep Tissue en sportmassage."
       ]
     ],
     "galleryEyebrow": "Sfeer",
-    "galleryTitle": "Een rustige indruk van Montra.",
+    "galleryTitle": "Zo ziet de salon eruit.",
     "reviewsCount": "{n} Google reviews",
     "reviewsTitle": "Ervaringen check je rechtstreeks bij Google.",
     "reviewsView": "Bekijk reviews op Google",
@@ -283,47 +283,47 @@
       "home": {
         "slug": "",
         "nav": "Home",
-        "title": "Thaise Massage Zoetermeer | Montra Thai Massage",
-        "description": "Professionele Thaise massage in Zoetermeer bij Montra Thai Massage. Bekijk behandelingen, actuele prijzen en vraag eenvoudig een afspraak aan via WhatsApp."
+        "title": "Thaise massage Zoetermeer | Montra Thai Massage",
+        "description": "Thaise massage in Zoetermeer bij Ratree: traditioneel, met olie, sport of deep tissue. 30 min €35, 60 min €65. Afspraak via WhatsApp."
       },
       "treatments": {
         "slug": "behandelingen",
         "nav": "Behandelingen",
         "title": "Behandelingen | Montra Thai Massage Zoetermeer",
-        "description": "Traditional Thai, Thai Oil, sport-, deep tissue-, nek- en rug-, migraine- en oncologiemassage in Zoetermeer. Bekijk wat bij jou past.",
+        "description": "Thaise massage in Zoetermeer: Traditional Thai, Thai Oil, sport, deep tissue, nek/rug/schouders, migraine en oncologie. Vanaf €35 voor 30 minuten.",
         "eyebrow": "Behandelingen",
         "h1": "Zeven behandelingen. Elk met een ander doel.",
-        "lead": "Van rustig en ontspannend tot stevig en gericht. Bekijk per massage wat je kunt verwachten en vraag direct een afspraak aan."
+        "lead": "Van rustig tot stevig. Per massage lees je wat er gebeurt, voor wie hij bedoeld is en wat hij kost."
       },
       "choice": {
         "slug": "massagekeuze",
         "nav": "Massagekeuze",
         "title": "Welke massage past bij mij? | Montra Thai Massage",
-        "description": "Beantwoord vijf korte vragen en ontdek welke Thaise massage bij jou past. Daarna vraag je direct een afspraak aan bij Montra in Zoetermeer.",
+        "description": "Welke Thaise massage past bij jou? Beantwoord vijf korte vragen en vraag daarna een afspraak aan bij Montra in Zoetermeer.",
         "eyebrow": "Persoonlijke massagekeuze",
-        "h1": "In vijf vragen naar jouw beste match.",
-        "lead": "Kies wat bij je past en krijg direct een suggestie. Twijfel je daarna nog? Ratree denkt graag met je mee."
+        "h1": "Vijf vragen, dan weet je welke massage past.",
+        "lead": "Klik aan wat voor jou geldt en je krijgt meteen een suggestie. Twijfel je dan nog, vraag het Ratree."
       },
       "prices": {
         "slug": "prijzen",
         "nav": "Prijzen",
         "title": "Prijzen Thaise massage Zoetermeer | Montra Thai Massage",
-        "description": "Actuele prijzen van alle massages bij Montra Thai Massage in Zoetermeer, plus cadeaubonnen.",
+        "description": "Prijzen Thaise massage in Zoetermeer: 30 min €35, 60 min €65, 90 min €95, 120 min €120. Inclusief btw. Cadeaubon op aanvraag.",
         "eyebrow": "Prijzen",
-        "h1": "Alles in één oogopslag.",
+        "h1": "Alle prijzen op een rij.",
         "lead": "Alle tarieven zijn inclusief btw. Iemand verrassen? Er zijn ook cadeaubonnen."
       },
       "about": {
         "slug": "over-ratree",
         "nav": "Over Ratree",
         "title": "Over Ratree | Montra Thai Massage Zoetermeer",
-        "description": "Maak kennis met Ratree van Montra Thai Massage in Zoetermeer: persoonlijke, professionele Thaise massage in een rustige setting."
+        "description": "Ratree is de masseuse van Montra Thai Massage in Zoetermeer. Lees hoe ze werkt en wat je kunt verwachten."
       },
       "reviews": {
         "slug": "reviews",
         "nav": "Reviews",
         "title": "Reviews | Montra Thai Massage Zoetermeer",
-        "description": "Lees de Google-reviews van Montra Thai Massage in Zoetermeer of schrijf zelf een review."
+        "description": "Montra Thai Massage in Zoetermeer heeft een 5,0 uit 30 Google-reviews. Lees ze of schrijf er zelf een."
       },
       "contact": {
         "slug": "contact",
@@ -383,7 +383,7 @@
         "photoAlt": "Ratree aan het werk tijdens een massage bij Montra"
       },
       "rest": {
-        "title": "Na afloop: zo ervaren anderen het."
+        "title": "Wat anderen ervan vonden."
       },
       "book": {
         "label": "Afspraak",
@@ -391,7 +391,7 @@
         "hours": "Openingstijden"
       },
       "end": {
-        "title": "Je bent aan het eind van de route.",
+        "title": "Zin gekregen? Plan je massage.",
         "text": "Kies een moment en stuur je aanvraag via WhatsApp. Montra bevestigt zelf of het past."
       },
       "friction": "Geen account nodig. Je stuurt een WhatsApp-bericht, Montra bevestigt.",
@@ -400,6 +400,47 @@
       "closedToday": "Vandaag gesloten, {day} weer open",
       "proof": "{r} uit {n} Google-reviews",
       "save": "€ {n} voordeliger dan los"
+    },
+    "faq": {
+      "title": "Veelgestelde vragen",
+      "items": [
+        [
+          "Wat kost een Thaise massage bij Montra?",
+          "{prices}. Elke massage met een vaste duur kost hetzelfde. De prijs is inclusief btw. Een oncologiemassage stem je eerst af met de salon."
+        ],
+        [
+          "Hoe maak ik een afspraak?",
+          "Via WhatsApp of telefonisch op {phone}. Op deze site kies je behandeling, duur, datum en tijd; je stuurt dat als WhatsApp-bericht. Montra bevestigt daarna of het moment vrij is."
+        ],
+        [
+          "Waar zit Montra Thai Massage?",
+          "Aan de {address}."
+        ],
+        [
+          "Wanneer is de salon open?",
+          "{hours}. Kom niet zonder afspraak: vraag eerst een moment aan."
+        ],
+        [
+          "Welke massage kies ik bij vaste schouders of rugklachten?",
+          "Neem nek/rug/schouders als je alleen bovenin last hebt, of Deep Tissue als de spanning dieper en langer zit. Een massage is geen medische behandeling; heb je klachten, overleg dan ook met je huisarts."
+        ],
+        [
+          "Is een Thaise massage met of zonder olie?",
+          "Allebei kan. De Traditional Thai Massage is zonder olie, met drukpunten en stretches. De Thai Oil Massage is met warme olie en rustiger."
+        ],
+        [
+          "Kan ik mijn afspraak annuleren?",
+          "Ja. Annuleer liefst ruim van tevoren. Bij annuleren binnen 24 uur voor de afspraak kan Montra kosten rekenen."
+        ],
+        [
+          "Heeft Montra cadeaubonnen?",
+          "Ja, op aanvraag. Stuur een WhatsApp-bericht en Montra vertelt je de mogelijkheden."
+        ],
+        [
+          "Biedt Montra erotische massage aan?",
+          "Nee. Montra Thai Massage biedt geen erotische en/of seksuele diensten aan."
+        ]
+      ]
     }
   },
   "en": {
@@ -445,11 +486,11 @@
     "treatmentsEyebrow": "Treatments",
     "treatmentsTitle": "Seven treatments. Each with its own purpose.",
     "choiceEyebrow": "Personal massage finder",
-    "choiceTitle": "Five questions to your best match.",
+    "choiceTitle": "Five questions, and you know which massage fits.",
     "question": "Question",
     "of": "of",
     "pricesEyebrow": "Prices",
-    "pricesTitle": "Everything at a glance.",
+    "pricesTitle": "All prices in one list.",
     "treatment": "Treatment",
     "passesAria": "Gift voucher",
     "passesEyebrow": "Gift voucher",
@@ -469,20 +510,20 @@
     "aboutEyebrow": "About Montra",
     "trustPoints": [
       [
-        "Authentic techniques",
-        "Traditional Thai techniques are the foundation, with attention to your personal preferences."
+        "Thai techniques",
+        "Pressure points, stretches, and massage with or without oil."
       ],
       [
-        "A calm setting",
-        "A professional treatment in a quiet space, with respect for your boundaries and comfort."
+        "A quiet salon",
+        "You decide what feels right. Ratree respects your limits."
       ],
       [
-        "From relaxing to firm",
-        "From Thai Oil and Traditional Thai to Deep Tissue, sports massage and targeted treatments."
+        "Gentle or firm",
+        "From a slow oil massage to Deep Tissue and sports massage."
       ]
     ],
     "galleryEyebrow": "Atmosphere",
-    "galleryTitle": "A calm impression of Montra.",
+    "galleryTitle": "This is what the salon looks like.",
     "reviewsCount": "{n} Google reviews",
     "reviewsTitle": "Read real experiences directly on Google.",
     "reviewsView": "View reviews on Google",
@@ -687,16 +728,16 @@
         "slug": "",
         "nav": "Home",
         "title": "Thai Massage Zoetermeer | Montra Thai Massage",
-        "description": "Professional Thai massage in Zoetermeer at Montra Thai Massage. View treatments and current prices, and easily request an appointment via WhatsApp."
+        "description": "Thai massage in Zoetermeer with Ratree: traditional, oil, sports or deep tissue. 30 min €35, 60 min €65. Book via WhatsApp."
       },
       "treatments": {
         "slug": "treatments",
         "nav": "Treatments",
         "title": "Treatments | Montra Thai Massage Zoetermeer",
-        "description": "Traditional Thai, Thai Oil, sports, deep tissue, neck and back, migraine and oncology massage in Zoetermeer. Find the one that suits you.",
+        "description": "Thai massage in Zoetermeer: Traditional Thai, Thai Oil, sports, deep tissue, neck/back/shoulders, migraine and oncology. From €35 for 30 minutes.",
         "eyebrow": "Treatments",
         "h1": "Seven treatments. Each with its own purpose.",
-        "lead": "From calm and relaxing to firm and targeted. See what to expect from each massage and request an appointment straight away."
+        "lead": "From calm to firm. For each massage you can read what happens, who it is for and what it costs."
       },
       "choice": {
         "slug": "massage-finder",
@@ -704,29 +745,29 @@
         "title": "Which massage suits me? | Montra Thai Massage",
         "description": "Answer five short questions and find out which Thai massage suits you. Then request an appointment at Montra in Zoetermeer right away.",
         "eyebrow": "Personal massage finder",
-        "h1": "Five questions to your best match.",
-        "lead": "Choose what fits you and get a suggestion right away. Still unsure afterwards? Ratree is happy to help you decide."
+        "h1": "Five questions, and you know which massage fits.",
+        "lead": "Tick what applies to you and you get a suggestion right away. Still unsure? Ask Ratree."
       },
       "prices": {
         "slug": "prices",
         "nav": "Prices",
         "title": "Thai massage prices Zoetermeer | Montra Thai Massage",
-        "description": "Current prices for all massages at Montra Thai Massage in Zoetermeer, plus gift vouchers.",
+        "description": "Thai massage prices in Zoetermeer: 30 min €35, 60 min €65, 90 min €95, 120 min €120. VAT included. Gift vouchers on request.",
         "eyebrow": "Prices",
-        "h1": "Everything at a glance.",
+        "h1": "All prices in one list.",
         "lead": "All rates include VAT. Want to surprise someone? Gift vouchers are available too."
       },
       "about": {
         "slug": "about",
         "nav": "About Ratree",
         "title": "About Ratree | Montra Thai Massage Zoetermeer",
-        "description": "Meet Ratree of Montra Thai Massage in Zoetermeer: personal, professional Thai massage in a calm setting."
+        "description": "Ratree is the massage therapist at Montra Thai Massage in Zoetermeer. Read how she works and what to expect."
       },
       "reviews": {
         "slug": "reviews",
         "nav": "Reviews",
         "title": "Reviews | Montra Thai Massage Zoetermeer",
-        "description": "Read the Google reviews of Montra Thai Massage in Zoetermeer or write a review yourself."
+        "description": "Montra Thai Massage in Zoetermeer is rated 5.0 from 30 Google reviews. Read them or write your own."
       },
       "contact": {
         "slug": "contact",
@@ -786,7 +827,7 @@
         "photoAlt": "Ratree at work during a massage at Montra"
       },
       "rest": {
-        "title": "Afterwards: how others experienced it."
+        "title": "What other people thought."
       },
       "book": {
         "label": "Appointment",
@@ -794,7 +835,7 @@
         "hours": "Opening hours"
       },
       "end": {
-        "title": "You've reached the end of the route.",
+        "title": "Feel like it? Plan your massage.",
         "text": "Pick a moment and send your request via WhatsApp. Montra will confirm whether it works."
       },
       "friction": "No account needed. Send a WhatsApp message and Montra confirms.",
@@ -803,6 +844,47 @@
       "closedToday": "Closed today, open again {day}",
       "proof": "{r} from {n} Google reviews",
       "save": "€ {n} less than booking separately"
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "items": [
+        [
+          "How much does a Thai massage at Montra cost?",
+          "{prices}. Every massage with a fixed duration costs the same. Prices include VAT. An oncology massage is agreed with the salon first."
+        ],
+        [
+          "How do I book?",
+          "Through WhatsApp or by phone on {phone}. On this site you pick a treatment, duration, date and time, and send it as a WhatsApp message. Montra then confirms whether the time is free."
+        ],
+        [
+          "Where is Montra Thai Massage?",
+          "At {address}."
+        ],
+        [
+          "When is the salon open?",
+          "{hours}. Please do not walk in without an appointment; request a time first."
+        ],
+        [
+          "Which massage should I pick for stiff shoulders or back pain?",
+          "Choose neck/back/shoulders if it is only your upper body, or Deep Tissue if the tension sits deeper and has been there longer. A massage is not medical treatment; if you have complaints, also talk to your GP."
+        ],
+        [
+          "Is Thai massage done with or without oil?",
+          "Both are possible. The Traditional Thai Massage is without oil, with pressure points and stretches. The Thai Oil Massage uses warm oil and is calmer."
+        ],
+        [
+          "Can I cancel my appointment?",
+          "Yes. Please cancel well in advance. If you cancel within 24 hours of the appointment, Montra may charge a fee."
+        ],
+        [
+          "Does Montra sell gift vouchers?",
+          "Yes, on request. Send a WhatsApp message and Montra will tell you the options."
+        ],
+        [
+          "Does Montra offer erotic massage?",
+          "No. Montra Thai Massage does not offer erotic and/or sexual services."
+        ]
+      ]
     }
   }
 }

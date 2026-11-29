@@ -244,6 +244,26 @@ function render(lang, key){
   };
 
   const [streetAddress, postalCity='Zoetermeer'] = site.address.split(',').map(x => x.trim());
+
+  /* ---------- veelgestelde vragen: korte, feitelijke antwoorden (ook voor AI-zoekmachines) ---------- */
+  const listJoin = (arr) => arr.length < 2 ? arr.join('') : `${arr.slice(0, -1).join(', ')} ${lang === 'nl' ? 'en' : 'and'} ${arr.at(-1)}`;
+  const lc = (d) => lang === 'nl' ? d.toLowerCase() : d;
+  const weekOrder = [1, 2, 3, 4, 5, 6, 0].map(i => site.openingHours.find(h => h.dayIndex === i)).filter(Boolean);
+  const hourGroups = [];
+  for (const h of weekOrder) {
+    const k = h.open ? `${h.from}–${h.to}` : t.closed.toLowerCase();
+    const g = hourGroups.find(x => x.k === k);
+    g ? g.days.push(t.days[h.dayIndex]) : hourGroups.push({k, days: [t.days[h.dayIndex]]});
+  }
+  const hoursText = hourGroups.map((g, i) => { const d = listJoin(g.days.map(lc)); return `${i === 0 ? d[0].toUpperCase() + d.slice(1) : d} ${g.k}`; }).join('; ');
+  const priceRef = treatments.find(tr => tr.durations?.length >= 4) || treatments[0];
+  const pricesText = (priceRef?.durations || []).map(d => `${d.minutes} ${lang === 'nl' ? 'minuten' : 'minutes'} €${d.price}`).join(', ');
+  const faqItems = (t.faq?.items || []).map(([q, a]) => [q, fill(a, {prices: pricesText.charAt(0).toUpperCase() + pricesText.slice(1), hours: hoursText, address: site.address, phone: site.phoneDisplay})]);
+  const faqSection = () => faqItems.length ? `
+    <section class="faq-section section-pad" id="${lang === 'nl' ? 'vragen' : 'faq'}">
+      <div class="section-heading"><h2>${esc(t.faq.title)}</h2></div>
+      <div class="faq-list">${faqItems.map(([q, a]) => `<details class="faq-item"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
+    </section>` : '';
   const openingRows = site.openingHours.map(h => `<div class="hours-row"><span>${esc(t.days[h.dayIndex] || h.day)}</span><strong>${h.open ? `${esc(h.from)}–${esc(h.to)}` : esc(t.closed)}</strong></div>`).join('');
   const socialLinks = (site.socials || []).filter(s => s.url).map(s => `<a class="social-link social-${esc(s.kind || 'link')}" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)} <span aria-hidden="true">↗</span></a>`).join('');
   const contactSection = () => `
@@ -255,13 +275,13 @@ function render(lang, key){
 
   /* ---------- pagina-inhoud ---------- */
   const body = {
-    home: () => homeHero() + aboutSection({teaser: true}) + chooseSection() + treatmentsSection({preview: true}) + ribbon() + matSection() + ribbon() + pricesPreview() + reviewsSection() + restGallery() + bookingBand(),
+    home: () => homeHero() + aboutSection({teaser: true}) + chooseSection() + treatmentsSection({preview: true}) + ribbon() + matSection() + ribbon() + pricesPreview() + reviewsSection() + restGallery() + faqSection() + bookingBand(),
     treatments: () => pageHero(page) + treatmentsSection() + nextStep() + bookingBand(),
     choice: () => choiceSection() + nextStep() + bookingBand(),
     prices: () => pageHero(page) + pricesSection() + nextStep() + bookingBand(),
     about: () => aboutSection() + gallerySection() + nextStep() + bookingBand(),
     reviews: () => reviewsSection({main: true}) + gallerySection() + nextStep() + bookingBand(),
-    contact: () => pageHero(page) + contactSection()
+    contact: () => pageHero(page) + contactSection() + faqSection()
   }[key]();
 
   const routeProgress = key === 'home' ? 0 : (stepIndex + 1) / ROUTE.length;
@@ -269,22 +289,55 @@ function render(lang, key){
   const navLink = (k, label) => `<a href="${P(k)}"${k === key ? ' aria-current="page"' : ''}>${esc(label ?? t.pages[k].nav)}</a>`;
   const legalHtml = (list) => list.map(s => `<section><h3>${esc(s.heading)}</h3>${s.text.map(p=>`<p>${esc(p)}</p>`).join('')}</section>`).join('');
 
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
+  // Structured data als één @graph: bedrijf, website, pagina, kruimelpad, diensten en FAQ.
+  const base = canonicalBase.replace(/\/$/, '');
+  const bizId = `${base}/#business`;
+  const pageUrl = urlFor(lang, key);
+  const offers = treatments.map(tr => ({
+    '@type': 'Offer',
+    itemOffered: {'@type': 'Service', name: tr.name, description: tr.description, serviceType: tr.name, areaServed: 'Zoetermeer', provider: {'@id': bizId}},
+    ...(tr.durations?.length ? {priceSpecification: tr.durations.map(d => ({'@type': 'UnitPriceSpecification', price: d.price, priceCurrency: 'EUR', valueAddedTaxIncluded: true, referenceQuantity: {'@type': 'QuantitativeValue', value: d.minutes, unitCode: 'MIN'}}))} : {})
+  }));
+  const allPrices = treatments.flatMap(tr => (tr.durations || []).map(d => d.price));
+  const business = {
+    '@type': ['HealthAndBeautyBusiness', 'LocalBusiness'],
+    '@id': bizId,
     name: site.businessName,
+    description: site.seo.description,
+    slogan: site.tagline,
     url: urlFor(lang, 'home'),
     telephone: `+${site.phoneInternational}`,
     email: site.email,
-    image: absoluteUrl(site.hero.image),
-    address: {'@type': 'PostalAddress', streetAddress, postalCode: '2729 HB', addressLocality: 'Zoetermeer', addressCountry: 'NL'},
+    image: [absoluteUrl(site.hero.image), absoluteUrl(site.trust.image)],
+    logo: absoluteUrl('/assets/images/logo-montra.png'),
+    priceRange: allPrices.length ? `€${Math.min(...allPrices)}–€${Math.max(...allPrices)}` : undefined,
+    currenciesAccepted: 'EUR',
+    address: {'@type': 'PostalAddress', streetAddress, postalCode: (postalCity.match(/\d{4}\s?[A-Z]{2}/) || ['2729 HB'])[0], addressLocality: 'Zoetermeer', addressRegion: 'Zuid-Holland', addressCountry: 'NL'},
+    areaServed: {'@type': 'City', name: 'Zoetermeer'},
+    hasMap: site.reviews.googleMapsUrl,
+    sameAs: [site.reviews.googleMapsUrl],
+    knowsAbout: ['Thaise massage', 'Thai massage', ...treatments.map(tr => tr.name)],
+    employee: {'@type': 'Person', name: 'Ratree', jobTitle: lang === 'nl' ? 'Masseuse' : 'Massage therapist', worksFor: {'@id': bizId}},
+    identifier: {'@type': 'PropertyValue', propertyID: 'KvK', value: site.kvk},
     openingHoursSpecification: site.openingHours.filter(h=>h.open).map(h => ({
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: `https://schema.org/${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][h.dayIndex]}`,
       opens: h.from,
       closes: h.to
-    }))
+    })),
+    hasOfferCatalog: {'@type': 'OfferCatalog', name: t.pages.treatments.nav, itemListElement: offers}
   };
+  const graph = [
+    business,
+    {'@type': 'WebSite', '@id': `${base}/#website`, url: urlFor(lang, 'home'), name: site.businessName, inLanguage: t.htmlLang, publisher: {'@id': bizId}},
+    {'@type': 'WebPage', '@id': `${pageUrl}#webpage`, url: pageUrl, name: seo.title, description: seo.description, inLanguage: t.htmlLang, isPartOf: {'@id': `${base}/#website`}, about: {'@id': bizId}, primaryImageOfPage: absoluteUrl(site.hero.image)},
+    ...(key === 'home' ? [] : [{'@type': 'BreadcrumbList', itemListElement: [
+      {'@type': 'ListItem', position: 1, name: t.navHome || 'Home', item: urlFor(lang, 'home')},
+      {'@type': 'ListItem', position: 2, name: page.nav, item: pageUrl}
+    ]}]),
+    ...((key === 'home' || key === 'contact') && faqItems.length ? [{'@type': 'FAQPage', '@id': `${pageUrl}#faq`, mainEntity: faqItems.map(([q, a]) => ({'@type': 'Question', name: q, acceptedAnswer: {'@type': 'Answer', text: a}}))}] : [])
+  ];
+  const schema = {'@context': 'https://schema.org', '@graph': graph};
 
   // Oude one-page links (/#prijzen) doorsturen naar de nieuwe pagina's.
   const legacyAnchors = {keuzehulp: P('choice'), prijzen: P('prices'), over: P('about'), contact: P('contact')};
@@ -304,12 +357,17 @@ function render(lang, key){
   <link rel="alternate" hreflang="x-default" href="${esc(urlFor('nl', key))}">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="${esc(site.businessName)}">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:locale" content="${t.ogLocale}">
   <meta property="og:locale:alternate" content="${lang === 'nl' ? ui.en.ogLocale : ui.nl.ogLocale}">
   <meta property="og:title" content="${esc(seo.title)}">
   <meta property="og:description" content="${esc(seo.description)}">
   <meta property="og:url" content="${esc(urlFor(lang, key))}">
   <meta property="og:image" content="${esc(absoluteUrl(site.hero.image))}">
+  <meta property="og:image:alt" content="${esc(site.hero.imageAlt)}">
+  <meta name="geo.region" content="NL-ZH">
+  <meta name="geo.placename" content="Zoetermeer">
   <meta name="theme-color" content="#7a2468">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -399,6 +457,45 @@ ${Object.keys(LANGS).flatMap(lang => PAGE_KEYS.map(key => `  <url>
 </urlset>
 `;
 fs.writeFileSync(path.join(root,'dist','sitemap.xml'), sitemap);
+
+// llms.txt: korte, feitelijke samenvatting voor AI-zoekmachines (ChatGPT, Perplexity, Claude, Gemini).
+{
+  const s = baseSite;
+  const day = ['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'];
+  const hours = [1,2,3,4,5,6,0].map(i => s.openingHours.find(h => h.dayIndex === i)).filter(Boolean)
+    .map(h => `- ${day[h.dayIndex]}: ${h.open ? `${h.from}–${h.to}` : 'gesloten'}`).join('\n');
+  const tl = baseTreatments.map(tr => `- [${tr.name}](${urlFor('nl','treatments')}): ${tr.description}${tr.durations?.length ? ` Prijzen: ${tr.durations.map(d => `${d.minutes} min €${d.price}`).join(', ')}.` : ' Duur en prijs in overleg.'}`).join('\n');
+  const pages = PAGE_KEYS.map(k => `- [${ui.nl.pages[k].title}](${urlFor('nl', k)}): ${ui.nl.pages[k].description}`).join('\n');
+  const enPages = PAGE_KEYS.map(k => `- [${ui.en.pages[k].title}](${urlFor('en', k)})`).join('\n');
+  const llms = `# ${s.businessName}
+
+> ${s.seo.description}
+
+${s.businessName} is een massagesalon in Zoetermeer (Zuid-Holland). Masseuse: Ratree. Afspraken gaan via WhatsApp of telefoon; de salon bevestigt zelf of een tijdstip vrij is. ${s.noEroticText}
+
+## Contact
+- Adres: ${s.address}
+- Telefoon / WhatsApp: ${s.phoneDisplay} (https://wa.me/${s.phoneInternational})
+- E-mail: ${s.email}
+- KvK: ${s.kvk}
+- Google-reviews: ${s.reviews.rating.toFixed(1)} uit ${s.reviews.count} (${s.reviews.googleMapsUrl})
+
+## Openingstijden
+${hours}
+
+## Behandelingen en prijzen (inclusief btw)
+${tl}
+
+Cadeaubon op aanvraag. Annuleren binnen 24 uur voor de afspraak kan kosten met zich meebrengen.
+
+## Pagina's (Nederlands)
+${pages}
+
+## Pages (English)
+${enPages}
+`;
+  fs.writeFileSync(path.join(root,'dist','llms.txt'), llms);
+}
 
 fs.copyFileSync(path.join(root,'assets','site.css'), path.join(root,'dist','assets','site.css'));
 fs.copyFileSync(path.join(root,'assets','site.js'), path.join(root,'dist','assets','site.js'));

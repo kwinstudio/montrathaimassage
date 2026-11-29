@@ -1,6 +1,6 @@
 {
   "businessName": "Montra Thai Massage",
-  "tagline": "Professionele Thaise massage in Zoetermeer",
+  "tagline": "Thaise massage bij Ratree in Zoetermeer",
   "phoneDisplay": "06 23 24 99 25",
   "phoneInternational": "31623249925",
   "email": "info@montrathaimassage.nl",
@@ -9,20 +9,20 @@
   "noEroticText": "Montra Thai Massage biedt geen erotische en/of seksuele diensten aan.",
   "hero": {
     "eyebrow": "Thaise massage in Zoetermeer",
-    "title": "Thaise massage voor rust, herstel en balans",
-    "copy": "Persoonlijke behandelingen voor ontspanning, spierherstel en gerichte aandacht waar jouw lichaam die nodig heeft.",
+    "title": "Thaise massage in Zoetermeer, bij Ratree",
+    "copy": "Vaste schouders, een zware week of gewoon even niks hoeven. Met olie of zonder, zacht of stevig, van 30 tot 120 minuten.",
     "primaryCta": "Afspraak maken",
     "secondaryCta": "Vind mijn massage",
     "image": "/assets/images/hero-ratree.jpg",
     "imageAlt": "Ratree aan het werk tijdens een massage in de salon van Montra in Zoetermeer"
   },
   "trust": {
-    "title": "Persoonlijk, professioneel en met aandacht.",
-    "text": "Bij Montra staat persoonlijke aandacht centraal. Ratree stemt iedere behandeling af op jouw wensen en op wat prettig voelt voor jouw lichaam.",
+    "title": "Ratree past de massage aan jou aan.",
+    "text": "Je vertelt vooraf waar het zit en hoe stevig je het wilt. Daar stemt Ratree de massage op af. Te hard of te zacht? Zeg het gerust, ook halverwege.",
     "image": "/assets/images/ratree.jpg",
     "imageAlt": "Ratree, masseuse bij Montra Thai Massage Zoetermeer",
-    "secondaryText": "Je kunt kiezen uit verschillende Thaise massagetechnieken: van rustig en ontspannend tot steviger en meer gericht op specifieke spierspanning. De behandeling vindt plaats in een rustige, respectvolle setting.",
-    "closingText": "Twijfel je welke massage bij je past? Dan kun je vooraf de massagekeuze gebruiken of tijdens het contact samen afstemmen welke behandeling het meest passend is."
+    "secondaryText": "Wil je vooral ontspannen, dan is de oliemassage met warme olie een goede keuze. Zitten je spieren vast door sport of veel zitten, dan past iets stevigers, zoals Deep Tissue of de sportmassage.",
+    "closingText": "Weet je het nog niet? Doe de massagekeuze (vijf vragen) of vraag het Ratree als je je afspraak aanvraagt."
   },
   "reviews": {
     "rating": 5,
@@ -33,7 +33,7 @@
   },
   "booking": {
     "title": "Vraag je afspraak aan via WhatsApp.",
-    "text": "Kies behandeling, duur, datum en gewenst tijdstip. Je aanvraag wordt daarna als duidelijk WhatsApp-bericht klaargezet.",
+    "text": "Kies behandeling, duur, datum en tijd. De site zet er een WhatsApp-bericht van klaar, jij drukt op versturen.",
     "note": "Dit is een afspraakaanvraag. Montra Thai Massage bevestigt via WhatsApp of het gekozen moment beschikbaar is.",
     "whatsappIntro": "Hallo Montra Thai Massage, ik wil graag een afspraak aanvragen.",
     "whatsappOutro": "Is dit tijdstip nog beschikbaar? Ik hoor graag of jullie de afspraak kunnen bevestigen."
@@ -116,8 +116,8 @@
     }
   ],
   "seo": {
-    "title": "Thaise Massage Zoetermeer | Montra Thai Massage",
-    "description": "Professionele Thaise massage in Zoetermeer bij Montra Thai Massage. Bekijk behandelingen, actuele prijzen en vraag eenvoudig een afspraak aan via WhatsApp.",
+    "title": "Thaise massage Zoetermeer | Montra Thai Massage",
+    "description": "Thaise massage in Zoetermeer bij Ratree: traditioneel, met olie, sport of deep tissue. 30 min €35, 60 min €65. Afspraak via WhatsApp.",
     "canonical": "https://montrathaimassage.nl/",
     "localKeyword": "Thaise massage Zoetermeer"
   },
