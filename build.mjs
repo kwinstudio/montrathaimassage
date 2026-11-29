@@ -175,7 +175,7 @@ function render(lang, key){
       <span class="type-chip">${esc(tr.typeLabel || t.massage)}</span>
     </button>
     <div class="treatment-body">
-      <div class="treatment-topline"><h3>${esc(tr.name)}</h3><span>${tr.durations?.length ? `${t.fromLower} ${euro(Math.min(...tr.durations.map(d=>d.price)))}` : esc(t.onRequest)}</span></div>
+      <div class="treatment-topline"><h3>${esc(tr.name)}</h3><span>${tr.durations?.length ? `${tr.durations.map(d => d.minutes).join(' · ')} min` : esc(t.onRequest)}</span></div>
       <p>${esc(tr.teaser || tr.description)}</p>
       <div class="treatment-meta"><span>${esc(tr.intensity || t.tailored)}</span><span>${esc(tr.oilLabel || '')}</span></div>
       <div class="treatment-actions"><button class="button button-ghost js-treatment-detail" data-treatment="${esc(tr.id)}">${esc(t.viewTreatment)}</button><a class="text-link js-book" href="${esc(twTreatment(tr))}" target="_blank" rel="noopener" data-treatment="${esc(tr.id)}">${esc(t.bookShort)} <span aria-hidden="true">↗</span></a></div>
@@ -208,7 +208,6 @@ function render(lang, key){
         </div>
         <ul class="hero-facts" aria-label="${esc(t.heroTrustAria)}">
           <li><a href="${esc(site.reviews.googleMapsUrl)}" target="_blank" rel="noopener"><span class="stars" aria-hidden="true">★★★★★</span> ${esc(proof)}</a></li>
-          <li><a href="${P('prices')}">${esc(t.fromUpper)} € ${Number.isFinite(minPrice) ? minPrice : 35}</a></li>
           <li>${esc(heroStreet)}, Zoetermeer</li>
           <li data-open-today></li>
         </ul>
