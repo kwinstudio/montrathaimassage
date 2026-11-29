@@ -21,35 +21,28 @@ img{display:block;max-width:100%}
 button{font:inherit;color:inherit}
 h1,h2,h3{font-weight:600;font-stretch:88%;letter-spacing:-.025em;margin:0}
 h1{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1}
-h2{font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.05}
+h2{font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.05}
+h3{font-size:1.15rem}
 :focus-visible{outline:2px solid var(--plum);outline-offset:3px}
 .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
 
-/* Kop */
-.top{border-bottom:1px solid var(--line);padding:16px 0;position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);z-index:20}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top{border-bottom:1px solid var(--line);padding:14px 0;position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);z-index:30}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .top-brand{display:flex;align-items:center;gap:10px;font-weight:700}
 .top-brand img{width:34px;height:auto}
 .top-brand small{font-weight:500;color:var(--muted)}
-.top-pills{display:flex;gap:6px;flex-wrap:wrap}
-.pill{border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:.8rem;background:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
-.pill i{width:8px;height:8px;border-radius:50%;background:#cfc3cb;display:inline-block}
-.pill[aria-pressed="true"] i{background:var(--plum)}
-.pill[aria-pressed="true"]{border-color:rgba(122,36,104,.4)}
 
-.intro{padding:56px 0 30px}
-.intro p{max-width:640px;color:var(--muted);margin:14px 0 0}
-.rm-note{display:none;margin-top:18px;padding:14px 16px;border-left:3px solid var(--plum);background:var(--tint);max-width:640px;font-size:.95rem}
-.rm-note button{margin-top:8px;border:0;background:var(--plum);color:#fff;border-radius:8px;padding:7px 12px;cursor:pointer;font-weight:600}
-.has-rm .rm-note{display:block}
+.intro{padding:52px 0 26px}
+.intro p{max-width:660px;color:var(--muted);margin:14px 0 0}
+.intro .done{color:var(--ink);background:var(--tint);border-left:3px solid var(--plum);padding:12px 14px;font-size:.95rem}
 
-/* Elk idee */
-.idea{border-top:1px solid var(--line);padding:52px 0}
-.idea-head{display:grid;grid-template-columns:1fr auto;gap:18px 30px;align-items:start;margin-bottom:26px}
-.idea-head p{margin:10px 0 0;color:var(--muted);max-width:620px}
+.idea{border-top:1px solid var(--line);padding:48px 0}
+.idea-head{display:grid;grid-template-columns:1fr auto;gap:16px 30px;align-items:start;margin-bottom:24px}
+.idea-head p{margin:10px 0 0;color:var(--muted);max-width:640px}
 .idea-head .why{color:var(--ink);font-size:.95rem}
 .idea-head .why b{color:var(--plum)}
-.switch{display:flex;padding-right:4px;align-items:center;gap:10px;cursor:pointer;user-select:none;font-weight:600;font-size:.9rem;white-space:nowrap}
+.idea-head .src{font-size:.82rem;color:var(--muted)}
+.switch{display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none;font-weight:600;font-size:.9rem;white-space:nowrap;padding-right:4px}
 .switch input{position:absolute;opacity:0;pointer-events:none}
 .track{width:48px;height:28px;border-radius:999px;background:#d9ced6;position:relative;transition:background .2s}
 .track::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s var(--ease)}
@@ -57,252 +50,391 @@ h2{font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.05}
 .switch input:checked+.track::after{transform:translateX(20px)}
 .switch input:focus-visible+.track{outline:2px solid var(--plum);outline-offset:3px}
 .state{min-width:24px;color:var(--muted)}
-.replay{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 11px;font-size:.82rem;cursor:pointer;margin-top:12px}
 .stage{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;position:relative;background:#fff}
+.hint{font-size:.82rem;color:var(--muted);margin-top:10px}
 
-/* 1 Hero */
-.hero{position:relative;height:min(68vh,560px);background:var(--night);overflow:hidden;color:#fff;display:flex;align-items:flex-end}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 30%;transform-origin:65% 40%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(46,15,45,.86) 0%,rgba(46,15,45,.55) 45%,rgba(46,15,45,0) 75%)}
-.hero-copy{position:relative;z-index:1;padding:34px;max-width:520px}
-.hero-copy small{display:block;text-transform:uppercase;letter-spacing:.14em;font-size:.72rem;font-weight:700;color:var(--gold-soft);margin-bottom:10px}
-.hero-copy p{color:rgba(255,255,255,.8);margin:14px 0 20px}
-.on-hero .hero img{animation:breathe 10s ease-in-out infinite alternate}
-@keyframes breathe{from{transform:scale(1)}to{transform:scale(1.07)}}
-
-/* 2 Stofstrook */
-.scrollbox{height:460px;overflow-y:auto;overscroll-behavior:contain}
-.scrollbox .filler{padding:28px;color:var(--muted);font-size:.95rem}
-.scrollbox .filler h3{color:var(--ink);font-size:1.2rem;margin-bottom:8px}
-.fabric{height:150px;overflow:hidden;position:relative}
-.fabric div{position:absolute;left:0;right:0;top:-120px;bottom:-120px;background:url(/assets/images/fabric.jpg) center/220px auto repeat;will-change:transform}
-.scroll-hint{position:absolute;right:12px;bottom:10px;font-size:.75rem;background:rgba(255,255,255,.92);padding:4px 9px;border-radius:999px;color:var(--muted);pointer-events:none}
-
-/* 3 Afspraakknop */
-.btn-stage{padding:56px 24px;display:flex;gap:28px;align-items:center;justify-content:center;flex-wrap:wrap;background:var(--tint)}
-.book{border:0;border-radius:var(--r);padding:16px 24px;font-weight:700;font-size:1.05rem;cursor:pointer;display:inline-flex;gap:8px;align-items:center;
-  background:var(--gold);color:var(--night);box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 8px 22px -10px rgba(150,100,20,.65)}
-.book span{display:inline-block}
+.book{border:0;border-radius:var(--r);padding:14px 22px;font-weight:700;cursor:pointer;display:inline-flex;gap:8px;align-items:center;background:var(--gold);color:var(--night);box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 8px 22px -10px rgba(150,100,20,.65);transition:background .2s}
 .book:hover{background:var(--gold-hi)}
-.on-btn .book{transition:background-color .35s var(--ease),color .35s var(--ease),box-shadow .35s var(--ease),transform .18s var(--ease)}
-.on-btn .book span{transition:transform .25s var(--ease)}
-.on-btn .book:hover span{transform:translateX(4px)}
-.on-btn .book:active,.on-btn .book.is-pressed{background:var(--night);color:var(--gold-soft);transform:scale(.97);box-shadow:0 0 0 1px var(--gold) inset,0 4px 12px -8px rgba(46,15,45,.5);transition-duration:.12s}
-.btn-stage small{color:var(--muted);font-size:.85rem;flex-basis:100%;text-align:center}
+.ghost{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 13px;cursor:pointer;font-weight:600;font-size:.88rem}
 
-/* 4 Prijs */
-.price-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
-.price-stage img{width:100%;height:100%;object-fit:cover;min-height:280px}
-.price-card{padding:30px}
-.price-card small{text-transform:uppercase;letter-spacing:.14em;font-size:.72rem;font-weight:700;color:var(--plum)}
-.price-card h3{font-size:1.6rem;margin:6px 0 4px}
-.price-card p{color:var(--muted);margin:0 0 22px;font-size:.95rem}
-.seg{position:relative;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--r);padding:4px;background:#fff}
-.seg button{position:relative;z-index:1;border:0;background:none;padding:10px 0;border-radius:7px;cursor:pointer;font-weight:600;color:var(--muted)}
-.seg button[aria-pressed="true"]{color:#fff}
-.seg-ind{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/4);border-radius:7px;background:var(--plum)}
-.on-price .seg-ind{transition:transform .4s var(--ease)}
-.on-price .seg button{transition:color .3s}
-.price-line{display:flex;align-items:baseline;gap:12px;margin:22px 0}
-.amount{font-size:2.8rem;font-weight:600;font-stretch:88%;letter-spacing:-.03em;line-height:1;position:relative;display:inline-flex;overflow:hidden;height:1.05em}
-.amount .old,.amount .new{display:inline-block}
-.amount .old{position:absolute;left:0;top:0}
-.on-price .amount .new{animation:rollIn .45s var(--ease) both}
-.on-price .amount .old{animation:rollOut .45s var(--ease) both}
-@keyframes rollIn{from{transform:translateY(60%);opacity:0}to{transform:none;opacity:1}}
-@keyframes rollOut{to{transform:translateY(-60%);opacity:0}}
-.price-line span{color:var(--muted)}
+/* Boekvenster */
+.pad{padding:40px 24px;display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap;background:var(--tint);min-height:320px}
+.sheet{position:absolute;inset:18px;background:#fff;border-radius:12px;box-shadow:0 20px 60px -20px rgba(46,15,45,.45),0 0 0 1px var(--line);padding:22px;display:none;flex-direction:column;gap:12px;z-index:2}
+.sheet.open{display:flex}
+.sheet-head{display:flex;justify-content:space-between;align-items:center}
+.sheet-head b{font-size:1.05rem}
+.x{width:34px;height:34px;border-radius:50%;border:0;background:var(--tint);cursor:pointer;font-size:1.1rem}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px}
+.slots span{border:1px solid var(--line);border-radius:8px;padding:9px 0;text-align:center;font-weight:600;font-size:.9rem}
+.slots-day{font-size:.78rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.1em}
+.skel{display:none;flex-direction:column;gap:12px}
+.skel.on{display:flex}
+.skel-mark{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.9rem}
+.skel-mark img{width:38px;height:auto}
+.bar{height:12px;border-radius:6px;background:#f1eaf0;position:relative;overflow:hidden;width:30%}
+.skel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px}
+.skel-grid i{height:40px;border-radius:8px;background:#f1eaf0;position:relative;overflow:hidden}
+.bar::after,.skel-grid i::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent);animation:shimmer 1.4s infinite}
+.skel-mark img{animation:lotus 2.4s ease-in-out infinite}
+@keyframes shimmer{to{transform:translateX(100%)}}
+@keyframes lotus{50%{transform:scale(1.08);opacity:.7}}
+.blank{flex:1}
 
-/* 5 Massagekeuze */
-.chat{padding:30px;max-width:720px;min-height:420px}
-.q{margin-bottom:22px}
-.q-text{font-weight:600;font-size:1.2rem;letter-spacing:-.01em;margin-bottom:12px}
-.q-text em{font-style:normal;color:var(--muted);font-weight:400;font-size:.95rem;display:block}
-.opts{display:flex;gap:8px;flex-wrap:wrap}
-.opt{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:600}
-.opt:hover{border-color:var(--plum)}
-.opt[aria-pressed="true"]{background:var(--plum);border-color:var(--plum);color:#fff}
-.q.answered .opt:not([aria-pressed="true"]){opacity:.4}
-.q.hidden,.result.hidden{display:none}
-.on-chat .q.enter{animation:rise .55s var(--ease) both}
-.on-chat .opt{transition:background .2s,color .2s,opacity .3s,border-color .2s}
-@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.result{display:grid;grid-template-columns:200px 1fr;gap:22px;border-top:1px solid var(--line);padding-top:24px;margin-top:8px;align-items:center}
-.result img{width:200px;height:160px;object-fit:cover;border-radius:var(--r)}
-.result small{text-transform:uppercase;letter-spacing:.14em;font-size:.72rem;font-weight:700;color:var(--plum)}
-.result h3{font-size:1.5rem;margin:4px 0 6px}
-.result p{margin:0 0 14px;color:var(--muted);font-size:.95rem}
-.on-chat .result.enter img{animation:bloomImg .9s var(--ease) both}
-.on-chat .result.enter .result-copy{animation:rise .6s .25s var(--ease) both}
-@keyframes bloomImg{from{clip-path:inset(42% 42% 42% 42% round 80px);transform:scale(1.08)}to{clip-path:inset(0 0 0 0 round 10px);transform:none}}
-.restart{border:0;background:none;color:var(--plum);font-weight:600;cursor:pointer;padding:0;margin-left:14px;text-decoration:underline;text-underline-offset:3px}
+/* Telefoon-frame */
+.phone{width:360px;max-width:100%;margin:0 auto;height:520px;border:10px solid #1d1219;border-radius:34px;overflow:hidden;position:relative;background:#fff}
+.phone-scroll{height:100%;overflow-y:auto;overscroll-behavior:contain}
+.mini-head{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);transition:transform .35s var(--ease)}
+.mini-head img{width:30px}
+.mini-head .book{padding:8px 12px;font-size:.8rem}
+.mini-head.hide{transform:translateY(-100%)}
+.mini-body{padding:16px;color:var(--muted);font-size:.92rem}
+.mini-body h3{color:var(--ink);margin:16px 0 6px}
+.mini-body img{border-radius:8px;margin:12px 0;width:100%;height:150px;object-fit:cover}
 
-/* Keuze onderaan */
-.pick{border-top:1px solid var(--line);padding:52px 0 80px}
-.pick ul{list-style:none;padding:0;margin:20px 0;display:grid;gap:8px;max-width:520px}
-.pick li{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0}
-.pick li b{font-weight:600}
+/* Foto die meegaat */
+.pt{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;min-height:360px;align-content:start}
+.pt-card{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:pointer;background:#fff;text-align:left;padding:0}
+.pt-card img{width:100%;height:170px;object-fit:cover}
+.pt-card span{display:block;padding:10px 12px;font-weight:600}
+.pt-detail{display:none;grid-template-columns:1fr 1fr;gap:22px;padding:18px;min-height:360px}
+.pt-detail.open{display:grid}
+.pt-detail img{width:100%;height:320px;object-fit:cover;border-radius:var(--r);position:relative;z-index:2}
+.pt-detail p{color:var(--muted)}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.72rem;font-weight:700;color:var(--plum)}
+
+/* Filter */
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:18px 18px 0}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:600;font-size:.88rem}
+.chip[aria-pressed="true"]{background:var(--plum);border-color:var(--plum);color:#fff}
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:18px;min-height:470px;align-content:start}
+.fcard{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff}
+.fcard img{width:100%;height:90px;object-fit:cover}
+.fcard div{padding:8px 10px;font-weight:600;font-size:.88rem}
+.fcard small{display:block;font-weight:500;color:var(--muted);font-size:.75rem}
+.fcard.gone{display:none}
+
+/* FAQ */
+.faq{padding:4px 22px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:last-child{border-bottom:0}
+.faq summary{list-style:none;cursor:pointer;padding:16px 34px 16px 0;font-weight:600;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:6px;top:50%;width:9px;height:9px;border-right:2px solid var(--plum);border-bottom:2px solid var(--plum);transform:translateY(-70%) rotate(45deg)}
+.on-faq .faq summary::after{transition:transform .3s var(--ease)}
+.faq details[open]:not(.closing) summary::after{transform:translateY(-30%) rotate(-135deg)}
+.faq .ans{overflow:hidden}
+.faq .ans p{margin:0;padding:0 0 16px;color:var(--muted)}
+
+/* Foto's infaden */
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:18px}
+.photos .ph{aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:#f1eaf0}
+.photos img{width:100%;height:100%;object-fit:cover;opacity:0}
+.photos img.in{opacity:1}
+.on-blurup .photos img{filter:blur(16px);transform:scale(1.06);transition:opacity .6s ease,filter 1s ease,transform 1s var(--ease)}
+.on-blurup .photos img.in{filter:none;transform:none}
+.photos-bar{padding:0 18px 18px}
+
+/* Terug naar boven */
+.totop{position:absolute;right:14px;bottom:14px;z-index:4;width:44px;height:44px;border-radius:50%;border:0;background:var(--plum);color:#fff;cursor:pointer;box-shadow:0 8px 20px -8px rgba(46,15,45,.6);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s var(--ease);font-size:1.1rem}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+
+/* Oplichten */
+.jump-nav{position:sticky;top:0;z-index:2;display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px;background:#fff;border-bottom:1px solid var(--line)}
+.jump-nav a{font-size:.82rem;font-weight:600;color:var(--plum);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+.jsec{padding:16px;margin:8px;border-radius:8px}
+.jsec h3{margin-bottom:6px}
+.jsec p{color:var(--muted);margin:0;font-size:.92rem}
+.flash{animation:flash 2s ease-out}
+@keyframes flash{0%,30%{background:#f3e3ef;box-shadow:inset 3px 0 0 var(--plum)}100%{background:transparent;box-shadow:inset 3px 0 0 transparent}}
+
+/* Veegstrook */
+.swipe{display:flex;flex-direction:column;gap:12px;padding:14px}
+.on-swipe .swipe{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-padding-left:14px}
+.on-swipe .swipe::-webkit-scrollbar{display:none}
+.scard{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff;flex:0 0 auto}
+.on-swipe .scard{width:80%;scroll-snap-align:start}
+.scard img{width:100%;height:150px;object-fit:cover}
+.scard div{padding:10px 12px;font-weight:600;color:var(--ink)}
+.scard small{display:block;color:var(--muted);font-weight:500;font-size:.82rem}
+.dots{display:none;justify-content:center;gap:6px;padding:0 0 8px}
+.on-swipe .dots{display:flex}
+.dots i{width:7px;height:7px;border-radius:4px;background:#d9ced6;transition:background .2s,width .25s var(--ease)}
+.dots i.on{background:var(--plum);width:18px}
+
+.pick{border-top:1px solid var(--line);padding:48px 0 80px}
+.pick ul{list-style:none;padding:0;margin:20px 0;display:grid;gap:6px;max-width:560px}
+.pick li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:8px 0}
 .pick li .yes{color:var(--plum);font-weight:700}
 .pick li .no{color:var(--muted)}
 .copy{border:0;background:var(--plum);color:#fff;border-radius:var(--r);padding:12px 18px;font-weight:700;cursor:pointer}
-.copied{margin-left:10px;color:var(--plum);font-weight:600;opacity:0;transition:opacity .2s}
+.copied{display:block;margin-top:10px;color:var(--plum);font-weight:600;opacity:0;transition:opacity .2s}
 .copied.show{opacity:1}
 
 @media (max-width:760px){
   .idea-head{grid-template-columns:1fr}
-  .price-stage{grid-template-columns:1fr}
-  .price-stage img{min-height:200px;max-height:220px}
-  .result{grid-template-columns:1fr}
-  .result img{width:100%;height:200px}
-  .hero-copy{padding:22px}
-  .chat,.price-card{padding:22px}
-  .top-pills{display:none}
+  .pt{grid-template-columns:1fr 1fr}.pt-card:nth-child(3){display:none}.pt-card img{height:120px}
+  .pt-detail.open{grid-template-columns:1fr}.pt-detail img{height:190px}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .photos{grid-template-columns:1fr 1fr}.photos .ph:nth-child(3){display:none}
+  .phone{border-width:6px;border-radius:24px}
 }
 </style>
 </head>
-<body class="on-hero on-fabric on-btn on-price on-chat">
+<body>
 
 <header class="top">
   <div class="wrap">
     <div class="top-brand"><img src="/assets/images/logo-montra.png" alt="" width="200" height="216">Montra <small>· motion-demo, niet openbaar</small></div>
-    <div class="top-pills" aria-label="Snel aan of uit">
-      <button class="pill" data-jump="hero" aria-pressed="true"><i></i>Hero</button>
-      <button class="pill" data-jump="fabric" aria-pressed="true"><i></i>Stof</button>
-      <button class="pill" data-jump="btn" aria-pressed="true"><i></i>Knop</button>
-      <button class="pill" data-jump="price" aria-pressed="true"><i></i>Prijs</button>
-      <button class="pill" data-jump="chat" aria-pressed="true"><i></i>Keuze</button>
-    </div>
   </div>
 </header>
 
 <main class="wrap">
   <section class="intro">
-    <h1>Welke beweging wil je op de site?</h1>
-    <p>Vijf kleine ideeën, elk met een eigen schakelaar. Zet ze aan en uit en kijk wat je mooi vindt. Uit is hoe de site nu werkt. Onderaan zie je je keuze en kun je die kopiëren.</p>
-    <div class="rm-note" id="rm-note">Je computer staat op ‘minder beweging’. Op de echte site blijft het dan stil, zo hoort het. Om de demo toch te bekijken:
-      <br><button type="button" id="rm-override">Toch laten zien</button></div>
+    <h1>Tien nieuwe ideeën om uit te kiezen</h1>
+    <p>Allemaal dingen die de site nu nog niet doet en die op veel sites goed blijken te werken. Bij elk idee staat waar het vandaan komt. Zet ze aan en uit en kijk wat je mooi vindt. Uit is hoe de site nu werkt. Onderaan kopieer je je keuze.</p>
+    <p class="done">Je eerste vijf (ademende foto, stofstrook, omkerende knop, prijs die meerolt, massagekeuze als gesprek) zitten al in de echte site, klaar om te bekijken.</p>
   </section>
 
-  <!-- Hero -->
-  <section class="idea" id="idea-hero">
+  <section class="idea">
     <div class="idea-head">
       <div>
-        <h2>Ademende hero-foto</h2>
-        <p>De grote foto bovenaan zoomt heel langzaam in en weer uit, één keer per tien seconden. Je ziet het pas als je erop let.</p>
-        <p class="why"><b>Waarom:</b> de pagina voelt rustig en levend, als ademhalen tijdens een massage. Het kost niks aan snelheid.</p>
+        <h2>Boekvenster dat uit de knop groeit</h2>
+        <p>Klik op Afspraak maken. Het venster met de agenda groeit uit de knop zelf, en krimpt er bij sluiten weer in terug.</p>
+        <p class="why"><b>Waarom:</b> je ziet waar het venster vandaan komt en waar het naartoe gaat. Dat voelt rustiger dan een venster dat ineens verschijnt.</p>
+        <p class="src">Bron: Material Design (Google), ‘container transform’.</p>
       </div>
-      <label class="switch"><input type="checkbox" data-key="hero" checked><span class="track"></span><span class="state">Aan</span></label>
+      <label class="switch"><input type="checkbox" data-key="grow" checked><span class="track"></span><span class="state">Aan</span></label>
     </div>
-    <div class="stage hero">
-      <img src="/assets/images/hero-ratree-wide.jpg" alt="Ratree aan het werk in de salon" width="1600" height="900">
-      <div class="hero-copy">
-        <small>Thaise massage in Zoetermeer</small>
-        <h2>Thaise massage in Zoetermeer, bij Ratree</h2>
-        <p>Met olie of zonder, zacht of stevig, van 30 tot 120 minuten.</p>
-        <button class="book" type="button">Afspraak maken <span>→</span></button>
+    <div class="stage pad">
+      <button class="book" type="button" id="grow-btn">Afspraak maken →</button>
+      <div class="sheet" id="grow-sheet" role="dialog" aria-label="Agenda">
+        <div class="sheet-head"><b>Kies een tijd</b><button class="x" type="button" id="grow-close" aria-label="Sluiten">×</button></div>
+        <div class="slots-day">Dinsdag</div>
+        <div class="slots"><span>10:00</span><span>11:30</span><span>13:00</span><span>14:30</span><span>16:00</span></div>
+        <div class="slots-day">Woensdag</div>
+        <div class="slots"><span>10:00</span><span>12:00</span><span>15:00</span></div>
       </div>
     </div>
+    <p class="hint">De tijden zijn voorbeeldtijden.</p>
   </section>
 
-  <!-- Stof -->
-  <section class="idea" id="idea-fabric">
+  <section class="idea">
     <div class="idea-head">
       <div>
-        <h2>Thaise stof die meeschuift</h2>
-        <p>Een smalle strook van de Thaise stof tussen twee stukken tekst. Als je scrolt, schuift het patroon iets langzamer mee dan de pagina. Scroll in het vak hieronder.</p>
-        <p class="why"><b>Waarom:</b> het geeft diepte, alsof je langs een echte doek loopt. Het is een herkenbaar stukje Thailand zonder versiering.</p>
+        <h2>Rustige laadplaats voor de agenda</h2>
+        <p>De Treatwell-agenda heeft een paar seconden nodig. In plaats van een wit vlak zie je meteen de vorm van de agenda, met een zacht ademend lotusje.</p>
+        <p class="why"><b>Waarom:</b> wachten voelt korter als je ziet dat er iets aankomt. Bij een leeg wit vlak denken mensen sneller dat het kapot is en klikken ze weg.</p>
+        <p class="src">Bron: Nielsen Norman Group, ‘Skeleton Screens 101’.</p>
       </div>
-      <label class="switch"><input type="checkbox" data-key="fabric" checked><span class="track"></span><span class="state">Aan</span></label>
+      <label class="switch"><input type="checkbox" data-key="skeleton" checked><span class="track"></span><span class="state">Aan</span></label>
     </div>
-    <div class="stage">
-      <div class="scrollbox" id="scrollbox">
-        <div class="filler"><h3>Ratree past de massage aan jou aan.</h3>Je vertelt vooraf waar het zit en hoe stevig je het wilt. Daar stemt Ratree de massage op af. Te hard of te zacht? Zeg het gerust, ook halverwege.<br><br>Wil je vooral ontspannen, dan zijn de aromatherapie- of de ontspanningsmassage met olie een goede keuze. Zitten je spieren vast door sport of veel zitten, dan past iets stevigers, zoals Deep tissue of de sportmassage.<br><br>↓ scroll verder</div>
-        <div class="fabric" id="fabric"><div></div></div>
-        <div class="filler"><h3>Negen behandelingen. Elk met een ander doel.</h3>Met olie of zonder, zacht of stevig, van 30 tot 120 minuten. Je boekt online via Treatwell. Daar zie je welke tijden vrij zijn en ontvang je de bevestiging van je afspraak.<br><br>Weet je het nog niet? Doe de massagekeuze of stuur Ratree een WhatsApp.<br><br>&nbsp;</div>
-        <div class="fabric"><div></div></div>
-        <div class="filler">Einde van het voorbeeld.<br><br><br><br><br></div>
-      </div>
-      <span class="scroll-hint">scroll hier</span>
-    </div>
-  </section>
-
-  <!-- Knop -->
-  <section class="idea" id="idea-btn">
-    <div class="idea-head">
-      <div>
-        <h2>Afspraakknop die zacht omkeert</h2>
-        <p>Als je op de gouden knop drukt, wordt hij kort donkerpruim met gouden letters en zakt hij een heel klein beetje in. Houd de knop ingedrukt om het goed te zien.</p>
-        <p class="why"><b>Waarom:</b> je voelt dat je drukt, vooral op de telefoon. Het is de belangrijkste knop van de site, dus die mag een eigen gevoel hebben.</p>
-      </div>
-      <label class="switch"><input type="checkbox" data-key="btn" checked><span class="track"></span><span class="state">Aan</span></label>
-    </div>
-    <div class="stage btn-stage">
-      <button class="book" type="button">Afspraak maken <span>→</span></button>
-      <button class="book" type="button" id="demo-press">Laat zien <span>→</span></button>
-      <small>De rechterknop drukt zichzelf in, zodat je het effect ziet zonder te klikken.</small>
-    </div>
-  </section>
-
-  <!-- Prijs -->
-  <section class="idea" id="idea-price">
-    <div class="idea-head">
-      <div>
-        <h2>Prijs die vloeiend meeschakelt</h2>
-        <p>Kies 30, 60, 90 of 120 minuten. Het paarse blokje schuift naar je keuze en de prijs rolt naar het nieuwe bedrag.</p>
-        <p class="why"><b>Waarom:</b> je ziet meteen dat de prijs bij de tijd hoort. Een sprong zonder beweging mis je makkelijk.</p>
-      </div>
-      <label class="switch"><input type="checkbox" data-key="price" checked><span class="track"></span><span class="state">Aan</span></label>
-    </div>
-    <div class="stage price-stage">
-      <img src="/assets/images/traditional-thai.jpg" alt="Traditionele Thaise massage" width="900" height="700">
-      <div class="price-card">
-        <small>Traditioneel · zonder olie</small>
-        <h3>Thaise massage</h3>
-        <p>Drukpunten en stretches over je hele lichaam, zonder olie.</p>
-        <div class="seg" id="seg" role="group" aria-label="Duur">
-          <span class="seg-ind" id="seg-ind"></span>
-          <button type="button" data-min="30" data-price="40" aria-pressed="false">30 min</button>
-          <button type="button" data-min="60" data-price="65" aria-pressed="true">60 min</button>
-          <button type="button" data-min="90" data-price="95" aria-pressed="false">90 min</button>
-          <button type="button" data-min="120" data-price="120" aria-pressed="false">120 min</button>
+    <div class="stage pad">
+      <button class="book" type="button" id="sk-btn">Afspraak maken →</button>
+      <div class="sheet" id="sk-sheet" role="dialog" aria-label="Agenda">
+        <div class="sheet-head"><b>Agenda</b><button class="x" type="button" id="sk-close" aria-label="Sluiten">×</button></div>
+        <div class="skel" id="sk-skel">
+          <div class="skel-mark"><img src="/assets/images/logo-montra.png" alt="">Agenda van Treatwell wordt geladen</div>
+          <div class="bar"></div><div class="skel-grid"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="bar"></div><div class="skel-grid"><i></i><i></i><i></i></div>
         </div>
-        <div class="price-line"><span class="amount" id="amount" aria-live="polite"><span class="new">€65</span></span><span id="per">voor 60 minuten</span></div>
-        <button class="book" type="button">Afspraak maken <span>→</span></button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Massagekeuze -->
-  <section class="idea" id="idea-chat">
-    <div class="idea-head">
-      <div>
-        <h2>Massagekeuze als rustig gesprek</h2>
-        <p>Eén vraag tegelijk. Na je antwoord komt de volgende vraag rustig in beeld. Aan het eind opent de foto van jouw massage zich, als een bloem.</p>
-        <p class="why"><b>Waarom:</b> het voelt als een gesprekje met Ratree in plaats van een formulier. Minder tekst tegelijk, dus minder keuzestress.</p>
-      </div>
-      <label class="switch"><input type="checkbox" data-key="chat" checked><span class="track"></span><span class="state">Aan</span></label>
-    </div>
-    <div class="stage">
-      <div class="chat" id="chat">
-        <div class="q" data-q="goal"><div class="q-text">Wat wil je vooral?</div><div class="opts">
-          <button class="opt" type="button" data-v="relax">Ontspannen</button>
-          <button class="opt" type="button" data-v="muscles">Spieren los</button>
-          <button class="opt" type="button" data-v="focus">Nek, rug of schouders</button></div></div>
-        <div class="q hidden" data-q="oil"><div class="q-text">Met olie of zonder?<em>Zonder olie is de klassieke Thaise manier, met stretches.</em></div><div class="opts">
-          <button class="opt" type="button" data-v="oil">Met olie</button>
-          <button class="opt" type="button" data-v="dry">Zonder olie</button>
-          <button class="opt" type="button" data-v="any">Maakt niet uit</button></div></div>
-        <div class="q hidden" data-q="pressure"><div class="q-text">Hoe stevig mag het?</div><div class="opts">
-          <button class="opt" type="button" data-v="soft">Zacht</button>
-          <button class="opt" type="button" data-v="medium">Gemiddeld</button>
-          <button class="opt" type="button" data-v="firm">Stevig</button></div></div>
-        <div class="result hidden" id="result">
-          <img id="r-img" src="" alt="">
-          <div class="result-copy"><small id="r-type"></small><h3 id="r-name"></h3><p id="r-text"></p>
-            <button class="book" type="button">Afspraak maken <span>→</span></button><button class="restart" type="button" id="restart">Opnieuw</button></div>
+        <div class="blank" id="sk-blank"></div>
+        <div id="sk-real" hidden>
+          <div class="slots-day">Dinsdag</div>
+          <div class="slots"><span>10:00</span><span>11:30</span><span>13:00</span><span>14:30</span><span>16:00</span></div>
+          <div class="slots-day" style="margin-top:12px">Woensdag</div>
+          <div class="slots"><span>10:00</span><span>12:00</span><span>15:00</span></div>
         </div>
       </div>
     </div>
+  </section>
+
+  <section class="idea">
+    <div class="idea-head">
+      <div>
+        <h2>Bovenbalk die wegschuift en terugkomt</h2>
+        <p>Op de telefoon schuift de balk bovenin weg als je naar beneden leest, en komt terug zodra je een stukje omhoog scrolt. Scroll in de telefoon hieronder.</p>
+        <p class="why"><b>Waarom:</b> op een klein scherm krijg je meer ruimte voor foto's en tekst, en de afspraakknop is er meteen weer als je hem zoekt.</p>
+        <p class="src">Bron: Nielsen Norman Group, ‘Sticky Headers: 5 Ways to Make Them Better’ (gedeeltelijk vaste kop).</p>
+      </div>
+      <label class="switch"><input type="checkbox" data-key="header" checked><span class="track"></span><span class="state">Aan</span></label>
+    </div>
+    <div class="phone"><div class="phone-scroll" id="hd-scroll">
+      <div class="mini-head" id="hd-head"><img src="/assets/images/logo-montra.png" alt=""><button class="book" type="button">Afspraak maken</button></div>
+      <div class="mini-body">
+        <img src="/assets/images/hero-ratree.jpg" alt="">
+        <h3>Thaise massage in Zoetermeer, bij Ratree</h3>Vaste schouders, een zware week of gewoon even niks hoeven. Met olie of zonder, zacht of stevig, van 30 tot 120 minuten.
+        <h3>Ratree past de massage aan jou aan.</h3>Je vertelt vooraf waar het zit en hoe stevig je het wilt. Daar stemt Ratree de massage op af. Te hard of te zacht? Zeg het gerust, ook halverwege.
+        <img src="/assets/images/gallery-02.jpg" alt="">
+        <h3>Negen behandelingen</h3>Elk met een ander doel. Wil je vooral ontspannen, dan zijn de aromatherapie- of de ontspanningsmassage met olie een goede keuze.
+        <img src="/assets/images/traditional-thai.jpg" alt="">
+        <h3>Afspraak maken</h3>Je boekt online via Treatwell. Daar zie je welke tijden vrij zijn en ontvang je de bevestiging van je afspraak.<br><br><br>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="idea">
+    <div class="idea-head">
+      <div>
+        <h2>Foto die meegaat naar de behandeling</h2>
+        <p>Klik op een behandeling. De foto vliegt van de kaart naar de grote plek in de uitleg en de tekst komt er rustig bij. Terug gaat andersom.</p>
+        <p class="why"><b>Waarom:</b> je raakt niet kwijt waar je was. Het voelt als één geheel in plaats van losse schermen, zoals in een goede app.</p>
+        <p class="src">Bron: Material Design ‘shared element transition’ en Apple Human Interface Guidelines (motion).</p>
+      </div>
+      <label class="switch"><input type="checkbox" data-key="morph" checked><span class="track"></span><span class="state">Aan</span></label>
+    </div>
+    <div class="stage">
+      <div class="pt" id="pt-list">
+        <button class="pt-card" type="button" data-i="0"><img src="/assets/images/traditional-thai.jpg" alt=""><span>Thaise massage</span></button>
+        <button class="pt-card" type="button" data-i="1"><img src="/assets/images/thai-oil.jpg" alt=""><span>Aromatherapie-massage</span></button>
+        <button class="pt-card" type="button" data-i="2"><img src="/assets/images/deep-tissue.jpg" alt=""><span>Deep tissue massage</span></button>
+      </div>
+      <div class="pt-detail" id="pt-detail">
+        <img id="pt-img" src="/assets/images/traditional-thai.jpg" alt="">
+        <div id="pt-text"><span class="eyebrow" id="pt-type"></span><h2 id="pt-name" style="margin:6px 0 10px"></h2><p id="pt-desc"></p><button class="ghost" type="button" id="pt-back">← Terug</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="idea">
+    <div class="idea-head">
+      <div>
+        <h2>Filteren met kaarten die soepel opschuiven</h2>
+        <p>Boven de behandelingen een paar knopjes: met olie, zonder olie, zacht, stevig. Kaarten die niet passen verdwijnen en de rest schuift rustig naar zijn nieuwe plek.</p>
+        <p class="why"><b>Waarom:</b> negen behandelingen is veel om te vergelijken. Filters helpen kiezen, en door het opschuiven zie je wat er veranderde in plaats van een plotseling andere pagina.</p>
+        <p class="src">Bron: Baymard Institute (filters op overzichtspagina's) en Nielsen Norman Group over animatie bij veranderingen.</p>
+      </div>
+      <label class="switch"><input type="checkbox" data-key="filter" checked><span class="track"></span><span class="state">Aan</span></label>
+    </div>
+    <div class="stage">
+      <div class="chips">
+        <button class="chip" type="button" data-f="all" aria-pressed="true">Alles</button>
+        <button class="chip" type="button" data-f="oil" aria-pressed="false">Met olie</button>
+        <button class="chip" type="button" data-f="dry" aria-pressed="false">Zonder olie</button>
+        <button class="chip" type="button" data-f="soft" aria-pressed="false">Zacht</button>
+        <button class="chip" type="button" data-f="firm" aria-pressed="false">Stevig</button>
+      </div>
+      <div class="fgrid">
+        <div class="fcard" data-tags="dry firm"><img src="/assets/images/traditional-thai.jpg" alt=""><div>Thaise massage<small>Zonder olie</small></div></div>
+        <div class="fcard" data-tags="oil soft"><img src="/assets/images/thai-oil.jpg" alt=""><div>Aromatherapie<small>Etherische olie</small></div></div>
+        <div class="fcard" data-tags="oil soft"><img src="/assets/images/migraine.jpg" alt=""><div>Ontspanning<small>Rustig</small></div></div>
+        <div class="fcard" data-tags="oil firm"><img src="/assets/images/thai-sport.jpg" alt=""><div>Sportmassage<small>Doelgericht</small></div></div>
+        <div class="fcard" data-tags="oil firm"><img src="/assets/images/deep-tissue.jpg" alt=""><div>Deep tissue<small>Diep, intensief</small></div></div>
+        <div class="fcard" data-tags="oil firm"><img src="/assets/images/neck-back-shoulders.jpg" alt=""><div>Rug, schouder, nek<small>Bovenlichaam</small></div></div>
+        <div class="fcard" data-tags="soft"><img src="/assets/images/gallery-02.jpg" alt=""><div>Reuma<small>Zacht, aangepast</small></div></div>
+        <div class="fcard" data-tags="soft"><img src="/assets/images/gallery-04.jpg" alt=""><div>Zwangerschap<small>Zacht</small></div></div>
+        <div class="fcard" data-tags="soft"><img src="/assets/images/oncology.jpg" alt=""><div>Oncologie<small>Zorgvuldig afgestemd</small></div></div>
+      </div>
+    </div>
+    <p class="hint">Welke behandeling onder welk filter valt is hier een voorbeeld. Dat laten we Ratree nakijken voordat het op de site komt.</p>
+  </section>
+
+  <section class="idea">
+    <div class="idea-head">
+      <div>
+        <h2>Vragen die zacht openschuiven</h2>
+        <p>Bij de veelgestelde vragen schuift het antwoord rustig open en draait het pijltje mee, in plaats van dat de tekst ineens verschijnt.</p>
+        <p class="why"><b>Waarom:</b> je ziet welk antwoord bij welke vraag hoort en de pagina springt niet onder je vinger weg.</p>
+        <p class="src">Bron: Nielsen Norman Group, ‘Accordions on Desktop’ en ‘The Role of Animation and Motion in UX’.</p>
+      </div>
+      <label class="switch"><input type="checkbox" data-key="faq" checked><span class="track"></span><span class="state">Aan</span></label>
+    </div>
+    <div class="stage faq" id="faq">
+      <details><summary>Hoe maak ik een afspraak?</summary><div class="ans"><p>Online via Treatwell: kies je behandeling, dag en een vrije tijd, en je afspraak staat vast. Een vraag stellen kan via WhatsApp.</p></div></details>
+      <details><summary>Is een Thaise massage met of zonder olie?</summary><div class="ans"><p>De Thaise massage is zonder olie, met drukpunten en stretches. Wil je olie, kies dan de aromatherapie-massage of de ontspanningsmassage. Die zijn rustiger.</p></div></details>
+      <details><summary>Kan ik mijn afspraak annuleren?</summary><div class="ans"><p>Ja. Annuleer liefst ruim van tevoren. Bij annuleren binnen 24 uur voor de afspraak kan Montra kosten rekenen.</p></div></details>
+    </div>
+  </section>
+
+  <section class="idea">
+    <div class="idea-head">
+      <div>
+        <h2>Foto's die zacht scherp worden</h2>
+        <p>Op een trage verbinding komen foto's binnen als een zachte, wazige versie die rustig scherp wordt, in plaats van met een harde plof of in stukjes. Klik op ‘Opnieuw laden’.</p>
+        <p class="why"><b>Waarom:</b> de pagina ziet er meteen af uit, ook als de foto nog laadt. Dat voelt sneller en verzorgder.</p>
+        <p class="src">Bron: de bekende ‘blur-up’-techniek (o.a. Medium) en Google web.dev over ervaren laadsnelheid.</p>
+      </div>
+      <label class="switch"><input type="checkbox" data-key="blurup" checked><span class="track"></span><span class="state">Aan</span></label>
+    </div>
+    <div class="stage">
+      <div class="photos" id="photos">
+        <div class="ph"><img data-src="/assets/images/gallery-01.jpg" alt=""></div>
+        <div class="ph"><img data-src="/assets/images/ratree.jpg" alt=""></div>
+        <div class="ph"><img data-src="/assets/images/gallery-05.jpg" alt=""></div>
+      </div>
+      <div class="photos-bar"><button class="ghost" type="button" id="reload">Opnieuw laden</button></div>
+    </div>
+  </section>
+
+  <section class="idea">
+    <div class="idea-head">
+      <div>
+        <h2>Knopje ‘terug naar boven’</h2>
+        <p>Als je ver naar beneden hebt gescrold, verschijnt rechtsonder een klein rond knopje. Eén tik en je glijdt terug naar boven. Scroll in de telefoon.</p>
+        <p class="why"><b>Waarom:</b> de pagina's zijn lang op de telefoon. Terugduimen is vermoeiend, en het knopje is er pas als je het nodig hebt.</p>
+        <p class="src">Bron: Nielsen Norman Group, ‘Back-to-Top Button Design Guidelines’.</p>
+      </div>
+      <label class="switch"><input type="checkbox" data-key="totop" checked><span class="track"></span><span class="state">Aan</span></label>
+    </div>
+    <div class="phone"><div class="phone-scroll" id="tt-scroll">
+      <div class="mini-body">
+        <img src="/assets/images/gallery-03.jpg" alt="">
+        <h3>Veelgestelde vragen</h3>Wat kost een Thaise massage? Hoe maak ik een afspraak? Waar zit Montra? Wanneer is de salon open?
+        <img src="/assets/images/gallery-06.jpg" alt="">
+        <h3>Prijzen</h3>Thaise massage €40 voor 30 minuten, €65 voor 60, €95 voor 90 en €120 voor 120 minuten.
+        <img src="/assets/images/hero.jpg" alt="">
+        <h3>Reviews</h3>Bekijk de actuele Google-beoordeling en ervaringen van bezoekers.
+        <img src="/assets/images/gallery-01.jpg" alt="">
+        <h3>Contact</h3>Stephensonstraat 2D, 2723 RN Zoetermeer.<br><br><br>
+      </div>
+    </div><button class="totop" type="button" id="totop" aria-label="Terug naar boven">↑</button></div>
+  </section>
+
+  <section class="idea">
+    <div class="idea-head">
+      <div>
+        <h2>Plek die even oplicht na een sprong</h2>
+        <p>Klik je op een link die naar een stuk verderop springt (zoals ‘Prijzen’ of ‘Openingstijden’), dan licht dat stuk kort zacht pruim op.</p>
+        <p class="why"><b>Waarom:</b> na een sprong weet je niet altijd waar je bent beland. Een korte markering wijst het aan en verdwijnt vanzelf.</p>
+        <p class="src">Bron: Nielsen Norman Group over links binnen een pagina en zichtbare feedback.</p>
+      </div>
+      <label class="switch"><input type="checkbox" data-key="flash" checked><span class="track"></span><span class="state">Aan</span></label>
+    </div>
+    <div class="stage"><div style="height:380px;overflow-y:auto;overscroll-behavior:contain;position:relative" id="js-scroll">
+      <nav class="jump-nav"><a href="#j-prijs">Prijzen</a><a href="#j-tijd">Openingstijden</a><a href="#j-adres">Adres</a></nav>
+      <div class="jsec"><h3>Over Ratree</h3><p>Ratree past de massage aan jou aan. Je vertelt vooraf waar het zit en hoe stevig je het wilt.</p></div>
+      <div class="jsec"><h3>Behandelingen</h3><p>Thaise massage, aromatherapie, ontspanning, sport, deep tissue, rug-schouder-nek, reuma, zwangerschap en oncologie.</p></div>
+      <div class="jsec"><h3>Massagekeuze</h3><p>Weet je het nog niet? Beantwoord vijf korte vragen.</p></div>
+      <div class="jsec" id="j-prijs"><h3>Prijzen</h3><p>Thaise massage €40 / €65 / €95 / €120. Aromatherapie €45 / €70 / €100 / €130.</p></div>
+      <div class="jsec"><h3>Reviews</h3><p>Bekijk de actuele Google-beoordeling.</p></div>
+      <div class="jsec" id="j-tijd"><h3>Openingstijden</h3><p>Zie de contactpagina. Kom niet zonder afspraak: boek eerst online.</p></div>
+      <div class="jsec" id="j-adres"><h3>Adres</h3><p>Stephensonstraat 2D, 2723 RN Zoetermeer.</p></div>
+      <div style="height:240px"></div>
+    </div></div>
+  </section>
+
+  <section class="idea">
+    <div class="idea-head">
+      <div>
+        <h2>Behandelingen als veegstrook op de telefoon</h2>
+        <p>Op de telefoon staan de behandelingen naast elkaar en veeg je ze opzij. Je ziet altijd een stukje van de volgende kaart, en streepjes eronder laten zien waar je bent.</p>
+        <p class="why"><b>Waarom:</b> de homepagina wordt veel korter, en het stukje van de volgende kaart laat vanzelf zien dat er meer is. Zonder dat stukje missen mensen het.</p>
+        <p class="src">Bron: Baymard Institute en Nielsen Norman Group over horizontaal scrollen (zichtbaar ‘afgesneden’ item).</p>
+      </div>
+      <label class="switch"><input type="checkbox" data-key="swipe" checked><span class="track"></span><span class="state">Aan</span></label>
+    </div>
+    <div class="phone"><div class="phone-scroll">
+      <div class="mini-body" style="padding-bottom:0"><h3 style="margin-top:4px">Negen behandelingen. Elk met een ander doel.</h3></div>
+      <div class="swipe" id="swipe">
+        <div class="scard"><img src="/assets/images/traditional-thai.jpg" alt=""><div>Thaise massage<small>Vanaf €40</small></div></div>
+        <div class="scard"><img src="/assets/images/thai-oil.jpg" alt=""><div>Aromatherapie-massage<small>Vanaf €45</small></div></div>
+        <div class="scard"><img src="/assets/images/migraine.jpg" alt=""><div>Ontspanningsmassage<small>Vanaf €35</small></div></div>
+        <div class="scard"><img src="/assets/images/thai-sport.jpg" alt=""><div>Sportmassage<small>Vanaf €40</small></div></div>
+        <div class="scard"><img src="/assets/images/deep-tissue.jpg" alt=""><div>Deep tissue massage<small>Vanaf €40</small></div></div>
+        <div class="scard"><img src="/assets/images/neck-back-shoulders.jpg" alt=""><div>Rug-, schouder- en nekmassage<small>Vanaf €40</small></div></div>
+      </div>
+      <div class="dots" id="dots"></div>
+      <div class="mini-body" style="padding-top:4px">Daaronder gaat de pagina gewoon verder.</div>
+    </div></div>
   </section>
 
   <section class="pick">
@@ -314,124 +446,158 @@ h2{font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.05}
 
 <script>
 (function(){
+  const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
   const body=document.body;
-  const NAMES={hero:'Ademende hero-foto',fabric:'Thaise stof die meeschuift',btn:'Afspraakknop die omkeert',price:'Prijs die meeschakelt',chat:'Massagekeuze als gesprek'};
-  const switches=[...document.querySelectorAll('.switch input')];
-  const rm=window.matchMedia('(prefers-reduced-motion: reduce)');
-  let override=false;
-
-  function isOn(k){return body.classList.contains('on-'+k)}
-  function set(k,on){
-    body.classList.toggle('on-'+k,on);
-    const inp=document.querySelector('.switch input[data-key="'+k+'"]');
-    inp.checked=on; inp.closest('.switch').querySelector('.state').textContent=on?'Aan':'Uit';
-    const pill=document.querySelector('.pill[data-jump="'+k+'"]'); if(pill) pill.setAttribute('aria-pressed',on);
-    if(k==='fabric') fabricTick();
-    renderPick();
+  const EASE='cubic-bezier(.2,.7,.2,1)';
+  const NAMES={grow:'Boekvenster uit de knop',skeleton:'Laadplaats voor de agenda',header:'Bovenbalk die wegschuift',morph:'Foto die meegaat naar de behandeling',filter:'Filteren met opschuivende kaarten',faq:'Vragen die openschuiven',blurup:'Foto\'s die zacht scherp worden',totop:'Knopje terug naar boven',flash:'Plek die oplicht na een sprong',swipe:'Veegstrook op de telefoon'};
+  const on=k=>body.classList.contains('on-'+k);
+  const hooks={};
+  function set(k,v){
+    body.classList.toggle('on-'+k,v);
+    const i=$('.switch input[data-key="'+k+'"]');i.checked=v;i.closest('.switch').querySelector('.state').textContent=v?'Aan':'Uit';
+    hooks[k]&&hooks[k](v);renderPick();
   }
-  switches.forEach(i=>i.addEventListener('change',()=>set(i.dataset.key,i.checked)));
-  document.querySelectorAll('.pill').forEach(p=>p.addEventListener('click',()=>{
-    const k=p.dataset.jump; set(k,!isOn(k));
-    document.getElementById('idea-'+k).scrollIntoView({behavior:rm.matches&&!override?'auto':'smooth',block:'start'});
+  $$('.switch input').forEach(i=>{body.classList.add('on-'+i.dataset.key);i.addEventListener('change',()=>set(i.dataset.key,i.checked))});
+
+  // FLIP-hulp: laat 'el' vanaf de plek van 'from' naar zijn eigen plek bewegen
+  function flipFrom(fromRect,el,ms,extra){
+    const b=el.getBoundingClientRect();
+    el.style.transformOrigin='0 0';
+    const t=`translate(${fromRect.left-b.left}px,${fromRect.top-b.top}px) scale(${fromRect.width/b.width},${fromRect.height/b.height})`;
+    return el.animate([Object.assign({transform:t},extra&&extra[0]),Object.assign({transform:'none'},extra&&extra[1])],{duration:ms,easing:EASE});
+  }
+
+  // 1 Boekvenster uit de knop
+  const gb=$('#grow-btn'),gs=$('#grow-sheet');
+  gb.addEventListener('click',()=>{gs.classList.add('open');if(on('grow'))flipFrom(gb.getBoundingClientRect(),gs,480,[{opacity:.3,borderRadius:'40px'},{opacity:1,borderRadius:'12px'}])});
+  $('#grow-close').addEventListener('click',()=>{
+    if(!on('grow')){gs.classList.remove('open');return}
+    const b=gb.getBoundingClientRect(),s=gs.getBoundingClientRect();
+    gs.style.transformOrigin='0 0';
+    gs.animate([{transform:'none',opacity:1},{transform:`translate(${b.left-s.left}px,${b.top-s.top}px) scale(${b.width/s.width},${b.height/s.height})`,opacity:0,borderRadius:'40px'}],{duration:340,easing:EASE}).onfinish=()=>gs.classList.remove('open');
+  });
+
+  // 2 Laadplaats
+  const ks=$('#sk-sheet');let kt;
+  $('#sk-btn').addEventListener('click',()=>{
+    ks.classList.add('open');$('#sk-real').hidden=true;
+    const sk=on('skeleton');$('#sk-skel').classList.toggle('on',sk);$('#sk-blank').style.display=sk?'none':'block';
+    clearTimeout(kt);kt=setTimeout(()=>{$('#sk-skel').classList.remove('on');$('#sk-blank').style.display='none';$('#sk-real').hidden=false},2600);
+  });
+  $('#sk-close').addEventListener('click',()=>{ks.classList.remove('open');clearTimeout(kt)});
+
+  // 3 Bovenbalk
+  const hs=$('#hd-scroll'),hh=$('#hd-head');let last=0;
+  hs.addEventListener('scroll',()=>{
+    const y=hs.scrollTop;
+    if(on('header')){if(y>last+6&&y>60)hh.classList.add('hide');else if(y<last-6)hh.classList.remove('hide')}
+    last=y;
+  },{passive:true});
+  hooks.header=v=>{if(!v)hh.classList.remove('hide')};
+
+  // 4 Foto die meegaat
+  const PT=[['Traditioneel · zonder olie','Thaise massage','De klassieke Thaise massage, zonder olie. Ratree werkt met drukpunten en stretches over je hele lichaam, dus je wordt ook bewogen.','/assets/images/traditional-thai.jpg'],
+    ['Ontspanning · etherische olie','Aromatherapie-massage','Een rustige massage met olie waar etherische oliën doorheen zitten. Lange, zachte halen over je hele lichaam.','/assets/images/thai-oil.jpg'],
+    ['Diep · intensief','Deep tissue massage','Langzaam en diep, voor spieren die echt vastzitten.','/assets/images/deep-tissue.jpg']];
+  const list=$('#pt-list'),det=$('#pt-detail'),pimg=$('#pt-img'),ptext=$('#pt-text');let fromCard=null;
+  $$('.pt-card').forEach(c=>c.addEventListener('click',()=>{
+    const d=PT[c.dataset.i];fromCard=c;
+    $('#pt-type').textContent=d[0];$('#pt-name').textContent=d[1];$('#pt-desc').textContent=d[2];pimg.src=d[3];
+    const r=c.querySelector('img').getBoundingClientRect();
+    list.style.display='none';det.classList.add('open');
+    if(on('morph')){
+      flipFrom(r,pimg,560);
+      ptext.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:420,delay:240,fill:'backwards',easing:'ease-out'});
+    }
   }));
+  $('#pt-back').addEventListener('click',()=>{
+    const r=pimg.getBoundingClientRect();
+    det.classList.remove('open');list.style.display='';
+    if(on('morph')&&fromCard){
+      const ci=fromCard.querySelector('img');ci.style.position='relative';ci.style.zIndex=2;
+      flipFrom(r,ci,440).onfinish=()=>{ci.style.zIndex=''};
+      $$('.pt-card').filter(x=>x!==fromCard).forEach(x=>x.animate([{opacity:0},{opacity:1}],{duration:350,delay:150,fill:'backwards'}));
+    }
+  });
 
-  // Minder beweging: standaard alles uit, met een knop om de demo toch te tonen
-  function applyRM(){
-    if(rm.matches&&!override){body.classList.add('has-rm');Object.keys(NAMES).forEach(k=>set(k,false))}
-    else body.classList.remove('has-rm');
-  }
-  document.getElementById('rm-override').addEventListener('click',()=>{override=true;body.classList.remove('has-rm');Object.keys(NAMES).forEach(k=>set(k,true))});
-
-  // Stofstrook: patroon schuift langzamer mee dan de inhoud
-  const box=document.getElementById('scrollbox');
-  const strips=[...box.querySelectorAll('.fabric div')];
-  let ticking=false;
-  function fabricTick(){
-    const bt=box.getBoundingClientRect();
-    strips.forEach(s=>{
-      if(!isOn('fabric')){s.style.transform='';return}
-      const r=s.parentElement.getBoundingClientRect();
-      const mid=(r.top+r.height/2)-(bt.top+bt.height/2);
-      s.style.transform='translate3d(0,'+(mid*-0.35).toFixed(1)+'px,0)';
+  // 5 Filter
+  const cards=$$('.fcard');
+  $$('.chip').forEach(ch=>ch.addEventListener('click',()=>{
+    $$('.chip').forEach(x=>x.setAttribute('aria-pressed',x===ch));
+    const f=ch.dataset.f;
+    const before=new Map(cards.filter(c=>!c.classList.contains('gone')).map(c=>[c,c.getBoundingClientRect()]));
+    cards.forEach(c=>c.classList.toggle('gone',f!=='all'&&!c.dataset.tags.split(' ').includes(f)));
+    if(!on('filter'))return;
+    cards.forEach(c=>{
+      if(c.classList.contains('gone'))return;
+      const a=before.get(c),b=c.getBoundingClientRect();
+      if(a)c.animate([{transform:`translate(${a.left-b.left}px,${a.top-b.top}px)`},{transform:'none'}],{duration:480,easing:EASE});
+      else c.animate([{opacity:0,transform:'scale(.94)'},{opacity:1,transform:'none'}],{duration:380,delay:120,fill:'backwards',easing:'ease-out'});
     });
-    ticking=false;
-  }
-  box.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(fabricTick)}},{passive:true});
-
-  // Knop die zichzelf indrukt
-  const demo=document.getElementById('demo-press');
-  setInterval(()=>{demo.classList.add('is-pressed');setTimeout(()=>demo.classList.remove('is-pressed'),900)},2600);
-
-  // Prijs
-  const seg=document.getElementById('seg'),ind=document.getElementById('seg-ind'),amount=document.getElementById('amount'),per=document.getElementById('per');
-  const segBtns=[...seg.querySelectorAll('button')];
-  function placeInd(i){ind.style.transform='translateX('+(i*100)+'%)'}
-  placeInd(1);
-  segBtns.forEach((b,i)=>b.addEventListener('click',()=>{
-    if(b.getAttribute('aria-pressed')==='true')return;
-    segBtns.forEach(x=>x.setAttribute('aria-pressed',x===b));
-    placeInd(i);
-    const cur=amount.querySelector('.new').textContent;
-    amount.innerHTML=(isOn('price')?'<span class="old">'+cur+'</span>':'')+'<span class="new">€'+b.dataset.price+'</span>';
-    per.textContent='voor '+b.dataset.min+' minuten';
   }));
 
-  // Massagekeuze
-  const T={
-    'traditional-thai':['Traditioneel · zonder olie','Thaise massage','Drukpunten en stretches over je hele lichaam. Actiever dan een oliemassage.','/assets/images/traditional-thai.jpg'],
-    aromatherapy:['Ontspanning · etherische olie','Aromatherapie-massage','Rustige massage met warme olie en een geur die je zelf kiest.','/assets/images/thai-oil.jpg'],
-    relaxation:['Ontspanning · rustig','Ontspanningsmassage','Zachte, lange halen met olie. Even helemaal niks hoeven.','/assets/images/migraine.jpg'],
-    'thai-sport':['Sport · doelgericht','Sportmassage','Gericht op de spieren die je veel gebruikt, met olie.','/assets/images/thai-sport.jpg'],
-    'deep-tissue':['Diep · intensief','Deep tissue massage','Langzaam en diep, voor spieren die echt vastzitten.','/assets/images/deep-tissue.jpg'],
-    'neck-back-shoulders':['Gericht · bovenlichaam','Rug-, schouder- en nekmassage','Alle aandacht voor je bovenlichaam, waar de spanning vaak zit.','/assets/images/neck-back-shoulders.jpg']
-  };
-  function advise(a){
-    if(a.goal==='focus')return 'neck-back-shoulders';
-    if(a.oil==='dry')return 'traditional-thai';
-    if(a.goal==='muscles')return a.pressure==='firm'?'deep-tissue':'thai-sport';
-    if(a.pressure==='firm')return 'traditional-thai';
-    return a.oil==='oil'&&a.pressure!=='soft'?'aromatherapy':'relaxation';
-  }
-  const chat=document.getElementById('chat'),qs=[...chat.querySelectorAll('.q')],result=document.getElementById('result');
-  let answers={};
-  function reveal(el){el.classList.remove('hidden','enter');void el.offsetWidth;el.classList.add('enter')}
-  qs.forEach((q,qi)=>q.querySelectorAll('.opt').forEach(o=>o.addEventListener('click',()=>{
-    q.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===o));
-    q.classList.add('answered');answers[q.dataset.q]=o.dataset.v;
-    const next=qs.find(x=>!answers[x.dataset.q]);
-    const delay=isOn('chat')?350:0;
-    setTimeout(()=>{
-      if(next){if(next.classList.contains('hidden'))reveal(next)}
-      else{
-        const t=T[advise(answers)];
-        document.getElementById('r-type').textContent=t[0];document.getElementById('r-name').textContent=t[1];
-        document.getElementById('r-text').textContent=t[2];const img=document.getElementById('r-img');img.src=t[3];img.alt=t[1];
-        reveal(result);
+  // 6 Vragen die openschuiven
+  $$('#faq details').forEach(d=>{
+    const s=d.querySelector('summary'),a=d.querySelector('.ans');
+    s.addEventListener('click',e=>{
+      if(!on('faq'))return;
+      e.preventDefault();
+      if(d.open){
+        d.classList.add('closing');
+        a.animate([{height:a.offsetHeight+'px',opacity:1},{height:'0px',opacity:0}],{duration:280,easing:EASE}).onfinish=()=>{d.open=false;d.classList.remove('closing')};
+      }else{
+        d.open=true;
+        a.animate([{height:'0px',opacity:0},{height:a.offsetHeight+'px',opacity:1}],{duration:340,easing:EASE});
       }
-    },delay);
-  })));
-  function resetChat(){
-    answers={};
-    qs.forEach((q,i)=>{q.classList.remove('answered','enter');q.classList.toggle('hidden',i>0&&isOn('chat'));q.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-pressed','false'))});
-    result.classList.add('hidden');result.classList.remove('enter');
-  }
-  document.getElementById('restart').addEventListener('click',resetChat);
-  // Uit = zoals nu: alle vragen tegelijk zichtbaar
-  document.querySelector('.switch input[data-key="chat"]').addEventListener('change',resetChat);
+    });
+  });
 
-  // Keuze-overzicht
-  function renderPick(){
-    document.getElementById('pick-list').innerHTML=Object.keys(NAMES).map(k=>'<li><b>'+NAMES[k]+'</b><span class="'+(isOn(k)?'yes">Wel':'no">Niet')+'</span></li>').join('');
+  // 7 Foto's infaden
+  let loadRun=0;
+  function loadPhotos(){
+    const run=++loadRun;
+    $$('#photos img').forEach((img,i)=>{
+      img.classList.remove('in');img.removeAttribute('src');
+      setTimeout(()=>{if(run!==loadRun)return;img.src=img.dataset.src;const done=()=>requestAnimationFrame(()=>img.classList.add('in'));img.complete?done():img.onload=done},600+i*500);
+    });
   }
-  document.getElementById('copy').addEventListener('click',async()=>{
-    const txt='Motion-keuze: '+Object.keys(NAMES).map(k=>NAMES[k]+': '+(isOn(k)?'wel':'niet')).join(' · ');
-    const c=document.getElementById('copied');
+  $('#reload').addEventListener('click',loadPhotos);
+  const pio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){loadPhotos();pio.disconnect()}}),{threshold:.3});
+  pio.observe($('#photos'));
+
+  // 8 Terug naar boven
+  const ts=$('#tt-scroll'),tb=$('#totop');
+  ts.addEventListener('scroll',()=>tb.classList.toggle('show',on('totop')&&ts.scrollTop>ts.clientHeight*1.2),{passive:true});
+  tb.addEventListener('click',()=>ts.scrollTo({top:0,behavior:'smooth'}));
+  hooks.totop=v=>{if(!v)tb.classList.remove('show')};
+
+  // 9 Oplichten na sprong
+  const jbox=$('#js-scroll');
+  $$('.jump-nav a').forEach(a=>a.addEventListener('click',e=>{
+    e.preventDefault();
+    const t=$(a.getAttribute('href'));
+    jbox.scrollTo({top:t.offsetTop-52,behavior:on('flash')?'smooth':'auto'});
+    if(on('flash')){t.classList.remove('flash');void t.offsetWidth;setTimeout(()=>t.classList.add('flash'),300)}
+  }));
+
+  // 10 Veegstrook
+  const sw=$('#swipe'),dots=$('#dots'),sc=$$('.scard',sw);
+  dots.innerHTML=sc.map((_,i)=>'<i'+(i?'':' class="on"')+'></i>').join('');
+  sw.addEventListener('scroll',()=>{
+    const i=Math.min(sc.length-1,Math.round(sw.scrollLeft/(sc[0].offsetWidth+12)));
+    $$('i',dots).forEach((d,j)=>d.classList.toggle('on',j===i));
+  },{passive:true});
+
+  function renderPick(){
+    $('#pick-list').innerHTML=Object.keys(NAMES).map(k=>'<li><b>'+NAMES[k]+'</b><span class="'+(on(k)?'yes">Wel':'no">Niet')+'</span></li>').join('');
+  }
+  $('#copy').addEventListener('click',async()=>{
+    const txt='Motion-keuze 2: '+Object.keys(NAMES).map(k=>NAMES[k]+': '+(on(k)?'wel':'niet')).join(' · ');
+    const c=$('#copied');
     try{await navigator.clipboard.writeText(txt);c.textContent='Gekopieerd, plak het in de chat'}catch(e){c.textContent=txt}
     c.classList.add('show');setTimeout(()=>c.classList.remove('show'),6000);
   });
-
-  applyRM(); rm.addEventListener('change',applyRM);
-  renderPick(); fabricTick();
+  renderPick();
 })();
 </script>
 </body>
