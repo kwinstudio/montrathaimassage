@@ -302,6 +302,7 @@ a.button{text-decoration:none}
 .contact-card>p{color:var(--muted);margin:14px 0 20px}
 .contact-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
 .contact-card small{color:var(--muted)}
+.no-erotic{font-size:.9rem;color:var(--muted);border-left:3px solid var(--jade);padding-left:10px;margin:0 0 18px}
 .social-links{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 20px}
 .card-icon{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--jade);border:1px solid var(--line);transition:background .2s,border-color .2s,color .2s}
 .card-icon svg{width:20px;height:20px}

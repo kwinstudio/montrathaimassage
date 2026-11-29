@@ -385,7 +385,7 @@ function render(lang, key){
     </section>` : '';
   const contactSection = () => `
     <section class="contact-section section-pad section-tight-top" id="contact">
-      <div class="contact-card"><span class="eyebrow">${esc(t.contactEyebrow)}</span><h2>Montra Thai Massage</h2><a href="https://wa.me/${site.phoneInternational}" target="_blank" rel="noopener">WhatsApp ${esc(site.phoneDisplay)}</a><a href="tel:+${site.phoneInternational}">${esc(t.phone)} ${esc(site.phoneDisplay)}</a><a href="mailto:${esc(site.email)}">${esc(site.email)}</a><p>${esc(site.address)}</p><div class="contact-actions"><a class="button button-ghost" href="https://wa.me/${site.phoneInternational}" target="_blank" rel="noopener">${esc(t.whatsappQuestion)}</a><a class="button button-ghost" href="${esc(site.reviews.googleMapsUrl)}" target="_blank" rel="noopener">${esc(t.directions)}</a></div><div class="social-links" aria-label="${esc(t.socialAria)}">${socialLinks}</div><small>${esc(t.kvk)} ${esc(site.kvk)}${site.vatId ? ` · ${esc(t.vat)} ${esc(site.vatId)}` : ''}</small></div>
+      <div class="contact-card"><span class="eyebrow">${esc(t.contactEyebrow)}</span><h2>Montra Thai Massage</h2><a href="https://wa.me/${site.phoneInternational}" target="_blank" rel="noopener">WhatsApp ${esc(site.phoneDisplay)}</a><a href="tel:+${site.phoneInternational}">${esc(t.phone)} ${esc(site.phoneDisplay)}</a><a href="mailto:${esc(site.email)}">${esc(site.email)}</a><p>${esc(site.address)}</p><p class="no-erotic">${esc(site.noEroticText)}</p><div class="contact-actions"><a class="button button-ghost" href="https://wa.me/${site.phoneInternational}" target="_blank" rel="noopener">${esc(t.whatsappQuestion)}</a><a class="button button-ghost" href="${esc(site.reviews.googleMapsUrl)}" target="_blank" rel="noopener">${esc(t.directions)}</a></div><div class="social-links" aria-label="${esc(t.socialAria)}">${socialLinks}</div><small>${esc(t.kvk)} ${esc(site.kvk)}${site.vatId ? ` · ${esc(t.vat)} ${esc(site.vatId)}` : ''}</small></div>
       <div class="hours-card"><span class="eyebrow">${esc(t.hoursEyebrow)}</span>${openingRows}<p class="hours-note">${esc(t.hoursNote)}</p></div>
       <div class="map-card"><div class="map-placeholder" data-map><div><span class="map-icon">${PIN}</span><h3>${esc(streetAddress)}</h3><p>${esc(postalCity)}</p><button class="button button-primary" data-load-map>${esc(t.loadMap)}</button><small>${esc(t.mapNote)}</small></div></div></div>
     </section>`;
@@ -625,7 +625,7 @@ ${hours}
 ## Behandelingen en prijzen (inclusief btw)
 ${tl}
 
-Cadeaubon op aanvraag. Annuleren of verplaatsen is gratis tot 24 uur voor de afspraak; binnen 24 uur wordt 50% van het behandelbedrag gerekend, bij niet verschijnen zonder bericht 100%. Te laat komen kan de behandeling inkorten tegen het volledige tarief.
+Cadeaubon op aanvraag. Duo massage (met z'n tweeën tegelijk) is mogelijk in overleg via WhatsApp. Geen erotische en/of seksuele diensten. Annuleren of verplaatsen is gratis tot 24 uur voor de afspraak; binnen 24 uur wordt 50% van het behandelbedrag gerekend, bij niet verschijnen zonder bericht 100%. Te laat komen kan de behandeling inkorten tegen het volledige tarief.
 
 ## Pagina's (Nederlands)
 ${pages}
