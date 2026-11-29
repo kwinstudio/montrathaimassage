@@ -16,7 +16,30 @@
       "text": "Before you start, you say where it hurts and how firm you like it. Ratree works from that. Too hard or too soft? Just say so, even halfway through.",
       "secondaryText": "If you mostly want to unwind, the aromatherapy or relaxation massage with oil is a good pick. If your muscles are tight from sport or long hours at a desk, go for something firmer, like Deep tissue or the sports massage.",
       "closingText": "Still not sure? Try the massage finder (five questions) or send Ratree a WhatsApp.",
-      "imageAlt": "Ratree, massage therapist at Montra Thai Massage Zoetermeer"
+      "imageAlt": "Ratree, massage therapist at Montra Thai Massage Zoetermeer",
+      "about": {
+        "title": "Ratree, certified in Thai massage",
+        "intro": "Ratree is the massage therapist at Montra Thai Massage in Zoetermeer. She is officially certified in Thai massage techniques and regularly takes further training.",
+        "voice": [
+          "I work with traditional Thai techniques. Some people come to switch off completely, others have a stiff back or shoulders. I first look at what you need and adjust the massage to that.",
+          "I want you to feel at ease here and be treated with respect. If you go home with a smile, I have done my job well."
+        ],
+        "signature": "Ratree",
+        "points": [
+          [
+            "Certified",
+            "Officially certified in Thai massage techniques."
+          ],
+          [
+            "Keeps learning",
+            "Ratree regularly takes further training."
+          ],
+          [
+            "Adjusted to you",
+            "Calm or firm, with or without oil. You say what feels good."
+          ]
+        ]
+      }
     },
     "booking": {
       "title": "Book your appointment online.",

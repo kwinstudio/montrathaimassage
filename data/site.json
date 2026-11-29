@@ -23,7 +23,30 @@
     "image": "/assets/images/ratree.jpg",
     "imageAlt": "Ratree, masseuse bij Montra Thai Massage Zoetermeer",
     "secondaryText": "Wil je vooral ontspannen, dan zijn de aromatherapie- of de ontspanningsmassage met olie een goede keuze. Zitten je spieren vast door sport of veel zitten, dan past iets stevigers, zoals Deep tissue of de sportmassage.",
-    "closingText": "Weet je het nog niet? Doe de massagekeuze (vijf vragen) of stuur Ratree een WhatsApp."
+    "closingText": "Weet je het nog niet? Doe de massagekeuze (vijf vragen) of stuur Ratree een WhatsApp.",
+    "about": {
+      "title": "Ratree, gecertificeerd in Thaise massage",
+      "intro": "Ratree is de masseuse van Montra Thai Massage in Zoetermeer. Ze is officieel gecertificeerd in Thaise massagetechnieken en volgt regelmatig bijscholing.",
+      "voice": [
+        "Ik werk met de traditionele Thaise technieken. De een komt om helemaal tot rust te komen, de ander heeft last van een vaste rug of schouders. Ik kijk eerst wat jij nodig hebt en stem de massage daarop af.",
+        "Ik wil dat je je hier op je gemak voelt en met respect behandeld wordt. Ga je met een glimlach naar huis, dan heb ik mijn werk goed gedaan."
+      ],
+      "signature": "Ratree",
+      "points": [
+        [
+          "Gecertificeerd",
+          "Officieel gecertificeerd in Thaise massagetechnieken."
+        ],
+        [
+          "Blijft bijleren",
+          "Ratree volgt regelmatig bijscholing."
+        ],
+        [
+          "Afgestemd op jou",
+          "Rustig of stevig, met of zonder olie. Jij zegt wat prettig is."
+        ]
+      ]
+    }
   },
   "reviews": {
     "rating": 5,
