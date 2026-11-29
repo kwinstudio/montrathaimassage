@@ -185,13 +185,6 @@
     openBooking(id);
   });
 
-  qsa('[data-legal]').forEach(btn => btn.addEventListener('click', () => {
-    const key = btn.dataset.legal;
-    qs('#legal-title').textContent = btn.textContent.trim();
-    qs('#legal-content').innerHTML = qs(`#${key}-template`).innerHTML;
-    legalModal.showModal(); document.body.classList.add('modal-open');
-  }));
-
   qs('[data-load-map]')?.addEventListener('click', () => {
     const wrap = qs('[data-map]');
     wrap.classList.add('is-loaded');
