@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Motion-demo · Montra</title>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-stretch:85% 100%;font-display:swap;src:url(/assets/fonts/instrument-sans-latin.woff2) format('woff2')}
+:root{
+  --ink:#24161f;--muted:#6a5b66;--line:rgba(36,22,31,.12);
+  --plum:#7a2468;--plum-dark:#561a55;--night:#2e0f2d;--tint:#faf5f9;
+  --gold:#d9a334;--gold-hi:#e6b54a;--gold-soft:#f0cf7f;
+  --r:10px;--ease:cubic-bezier(.2,.7,.2,1);
+  --sans:"Instrument Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+h1,h2,h3{font-weight:600;font-stretch:88%;letter-spacing:-.025em;margin:0}
+h1{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1}
+h2{font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.05}
+:focus-visible{outline:2px solid var(--plum);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+
+/* Kop */
+.top{border-bottom:1px solid var(--line);padding:16px 0;position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);z-index:20}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top-brand{display:flex;align-items:center;gap:10px;font-weight:700}
+.top-brand img{width:34px;height:auto}
+.top-brand small{font-weight:500;color:var(--muted)}
+.top-pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:.8rem;background:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.pill i{width:8px;height:8px;border-radius:50%;background:#cfc3cb;display:inline-block}
+.pill[aria-pressed="true"] i{background:var(--plum)}
+.pill[aria-pressed="true"]{border-color:rgba(122,36,104,.4)}
+
+.intro{padding:56px 0 30px}
+.intro p{max-width:640px;color:var(--muted);margin:14px 0 0}
+.rm-note{display:none;margin-top:18px;padding:14px 16px;border-left:3px solid var(--plum);background:var(--tint);max-width:640px;font-size:.95rem}
+.rm-note button{margin-top:8px;border:0;background:var(--plum);color:#fff;border-radius:8px;padding:7px 12px;cursor:pointer;font-weight:600}
+.has-rm .rm-note{display:block}
+
+/* Elk idee */
+.idea{border-top:1px solid var(--line);padding:52px 0}
+.idea-head{display:grid;grid-template-columns:1fr auto;gap:18px 30px;align-items:start;margin-bottom:26px}
+.idea-head p{margin:10px 0 0;color:var(--muted);max-width:620px}
+.idea-head .why{color:var(--ink);font-size:.95rem}
+.idea-head .why b{color:var(--plum)}
+.switch{display:flex;padding-right:4px;align-items:center;gap:10px;cursor:pointer;user-select:none;font-weight:600;font-size:.9rem;white-space:nowrap}
+.switch input{position:absolute;opacity:0;pointer-events:none}
+.track{width:48px;height:28px;border-radius:999px;background:#d9ced6;position:relative;transition:background .2s}
+.track::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s var(--ease)}
+.switch input:checked+.track{background:var(--plum)}
+.switch input:checked+.track::after{transform:translateX(20px)}
+.switch input:focus-visible+.track{outline:2px solid var(--plum);outline-offset:3px}
+.state{min-width:24px;color:var(--muted)}
+.replay{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 11px;font-size:.82rem;cursor:pointer;margin-top:12px}
+.stage{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;position:relative;background:#fff}
+
+/* 1 Hero */
+.hero{position:relative;height:min(68vh,560px);background:var(--night);overflow:hidden;color:#fff;display:flex;align-items:flex-end}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 30%;transform-origin:65% 40%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(46,15,45,.86) 0%,rgba(46,15,45,.55) 45%,rgba(46,15,45,0) 75%)}
+.hero-copy{position:relative;z-index:1;padding:34px;max-width:520px}
+.hero-copy small{display:block;text-transform:uppercase;letter-spacing:.14em;font-size:.72rem;font-weight:700;color:var(--gold-soft);margin-bottom:10px}
+.hero-copy p{color:rgba(255,255,255,.8);margin:14px 0 20px}
+.on-hero .hero img{animation:breathe 10s ease-in-out infinite alternate}
+@keyframes breathe{from{transform:scale(1)}to{transform:scale(1.07)}}
+
+/* 2 Stofstrook */
+.scrollbox{height:460px;overflow-y:auto;overscroll-behavior:contain}
+.scrollbox .filler{padding:28px;color:var(--muted);font-size:.95rem}
+.scrollbox .filler h3{color:var(--ink);font-size:1.2rem;margin-bottom:8px}
+.fabric{height:150px;overflow:hidden;position:relative}
+.fabric div{position:absolute;left:0;right:0;top:-120px;bottom:-120px;background:url(/assets/images/fabric.jpg) center/220px auto repeat;will-change:transform}
+.scroll-hint{position:absolute;right:12px;bottom:10px;font-size:.75rem;background:rgba(255,255,255,.92);padding:4px 9px;border-radius:999px;color:var(--muted);pointer-events:none}
+
+/* 3 Afspraakknop */
+.btn-stage{padding:56px 24px;display:flex;gap:28px;align-items:center;justify-content:center;flex-wrap:wrap;background:var(--tint)}
+.book{border:0;border-radius:var(--r);padding:16px 24px;font-weight:700;font-size:1.05rem;cursor:pointer;display:inline-flex;gap:8px;align-items:center;
+  background:var(--gold);color:var(--night);box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 8px 22px -10px rgba(150,100,20,.65)}
+.book span{display:inline-block}
+.book:hover{background:var(--gold-hi)}
+.on-btn .book{transition:background-color .35s var(--ease),color .35s var(--ease),box-shadow .35s var(--ease),transform .18s var(--ease)}
+.on-btn .book span{transition:transform .25s var(--ease)}
+.on-btn .book:hover span{transform:translateX(4px)}
+.on-btn .book:active,.on-btn .book.is-pressed{background:var(--night);color:var(--gold-soft);transform:scale(.97);box-shadow:0 0 0 1px var(--gold) inset,0 4px 12px -8px rgba(46,15,45,.5);transition-duration:.12s}
+.btn-stage small{color:var(--muted);font-size:.85rem;flex-basis:100%;text-align:center}
+
+/* 4 Prijs */
+.price-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.price-stage img{width:100%;height:100%;object-fit:cover;min-height:280px}
+.price-card{padding:30px}
+.price-card small{text-transform:uppercase;letter-spacing:.14em;font-size:.72rem;font-weight:700;color:var(--plum)}
+.price-card h3{font-size:1.6rem;margin:6px 0 4px}
+.price-card p{color:var(--muted);margin:0 0 22px;font-size:.95rem}
+.seg{position:relative;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--r);padding:4px;background:#fff}
+.seg button{position:relative;z-index:1;border:0;background:none;padding:10px 0;border-radius:7px;cursor:pointer;font-weight:600;color:var(--muted)}
+.seg button[aria-pressed="true"]{color:#fff}
+.seg-ind{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/4);border-radius:7px;background:var(--plum)}
+.on-price .seg-ind{transition:transform .4s var(--ease)}
+.on-price .seg button{transition:color .3s}
+.price-line{display:flex;align-items:baseline;gap:12px;margin:22px 0}
+.amount{font-size:2.8rem;font-weight:600;font-stretch:88%;letter-spacing:-.03em;line-height:1;position:relative;display:inline-flex;overflow:hidden;height:1.05em}
+.amount .old,.amount .new{display:inline-block}
+.amount .old{position:absolute;left:0;top:0}
+.on-price .amount .new{animation:rollIn .45s var(--ease) both}
+.on-price .amount .old{animation:rollOut .45s var(--ease) both}
+@keyframes rollIn{from{transform:translateY(60%);opacity:0}to{transform:none;opacity:1}}
+@keyframes rollOut{to{transform:translateY(-60%);opacity:0}}
+.price-line span{color:var(--muted)}
+
+/* 5 Massagekeuze */
+.chat{padding:30px;max-width:720px;min-height:420px}
+.q{margin-bottom:22px}
+.q-text{font-weight:600;font-size:1.2rem;letter-spacing:-.01em;margin-bottom:12px}
+.q-text em{font-style:normal;color:var(--muted);font-weight:400;font-size:.95rem;display:block}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:600}
+.opt:hover{border-color:var(--plum)}
+.opt[aria-pressed="true"]{background:var(--plum);border-color:var(--plum);color:#fff}
+.q.answered .opt:not([aria-pressed="true"]){opacity:.4}
+.q.hidden,.result.hidden{display:none}
+.on-chat .q.enter{animation:rise .55s var(--ease) both}
+.on-chat .opt{transition:background .2s,color .2s,opacity .3s,border-color .2s}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.result{display:grid;grid-template-columns:200px 1fr;gap:22px;border-top:1px solid var(--line);padding-top:24px;margin-top:8px;align-items:center}
+.result img{width:200px;height:160px;object-fit:cover;border-radius:var(--r)}
+.result small{text-transform:uppercase;letter-spacing:.14em;font-size:.72rem;font-weight:700;color:var(--plum)}
+.result h3{font-size:1.5rem;margin:4px 0 6px}
+.result p{margin:0 0 14px;color:var(--muted);font-size:.95rem}
+.on-chat .result.enter img{animation:bloomImg .9s var(--ease) both}
+.on-chat .result.enter .result-copy{animation:rise .6s .25s var(--ease) both}
+@keyframes bloomImg{from{clip-path:inset(42% 42% 42% 42% round 80px);transform:scale(1.08)}to{clip-path:inset(0 0 0 0 round 10px);transform:none}}
+.restart{border:0;background:none;color:var(--plum);font-weight:600;cursor:pointer;padding:0;margin-left:14px;text-decoration:underline;text-underline-offset:3px}
+
+/* Keuze onderaan */
+.pick{border-top:1px solid var(--line);padding:52px 0 80px}
+.pick ul{list-style:none;padding:0;margin:20px 0;display:grid;gap:8px;max-width:520px}
+.pick li{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0}
+.pick li b{font-weight:600}
+.pick li .yes{color:var(--plum);font-weight:700}
+.pick li .no{color:var(--muted)}
+.copy{border:0;background:var(--plum);color:#fff;border-radius:var(--r);padding:12px 18px;font-weight:700;cursor:pointer}
+.copied{margin-left:10px;color:var(--plum);font-weight:600;opacity:0;transition:opacity .2s}
+.copied.show{opacity:1}
+
+@media (max-width:760px){
+  .idea-head{grid-template-columns:1fr}
+  .price-stage{grid-template-columns:1fr}
+  .price-stage img{min-height:200px;max-height:220px}
+  .result{grid-template-columns:1fr}
+  .result img{width:100%;height:200px}
+  .hero-copy{padding:22px}
+  .chat,.price-card{padding:22px}
+  .top-pills{display:none}
+}
+</style>
+</head>
+<body class="on-hero on-fabric on-btn on-price on-chat">
+
+<header class="top">
+  <div class="wrap">
+    <div class="top-brand"><img src="/assets/images/logo-montra.png" alt="" width="200" height="216">Montra <small>· motion-demo, niet openbaar</small></div>
+    <div class="top-pills" aria-label="Snel aan of uit">
+      <button class="pill" data-jump="hero" aria-pressed="true"><i></i>Hero</button>
+      <button class="pill" data-jump="fabric" aria-pressed="true"><i></i>Stof</button>
+      <button class="pill" data-jump="btn" aria-pressed="true"><i></i>Knop</button>
+      <button class="pill" data-jump="price" aria-pressed="true"><i></i>Prijs</button>
+      <button class="pill" data-jump="chat" aria-pressed="true"><i></i>Keuze</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <h1>Welke beweging wil je op de site?</h1>
+    <p>Vijf kleine ideeën, elk met een eigen schakelaar. Zet ze aan en uit en kijk wat je mooi vindt. Uit is hoe de site nu werkt. Onderaan zie je je keuze en kun je die kopiëren.</p>
+    <div class="rm-note" id="rm-note">Je computer staat op ‘minder beweging’. Op de echte site blijft het dan stil, zo hoort het. Om de demo toch te bekijken:
+      <br><button type="button" id="rm-override">Toch laten zien</button></div>
+  </section>
+
+  <!-- Hero -->
+  <section class="idea" id="idea-hero">
+    <div class="idea-head">
+      <div>
+        <h2>Ademende hero-foto</h2>
+        <p>De grote foto bovenaan zoomt heel langzaam in en weer uit, één keer per tien seconden. Je ziet het pas als je erop let.</p>
+        <p class="why"><b>Waarom:</b> de pagina voelt rustig en levend, als ademhalen tijdens een massage. Het kost niks aan snelheid.</p>
+      </div>
+      <label class="switch"><input type="checkbox" data-key="hero" checked><span class="track"></span><span class="state">Aan</span></label>
+    </div>
+    <div class="stage hero">
+      <img src="/assets/images/hero-ratree-wide.jpg" alt="Ratree aan het werk in de salon" width="1600" height="900">
+      <div class="hero-copy">
+        <small>Thaise massage in Zoetermeer</small>
+        <h2>Thaise massage in Zoetermeer, bij Ratree</h2>
+        <p>Met olie of zonder, zacht of stevig, van 30 tot 120 minuten.</p>
+        <button class="book" type="button">Afspraak maken <span>→</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stof -->
+  <section class="idea" id="idea-fabric">
+    <div class="idea-head">
+      <div>
+        <h2>Thaise stof die meeschuift</h2>
+        <p>Een smalle strook van de Thaise stof tussen twee stukken tekst. Als je scrolt, schuift het patroon iets langzamer mee dan de pagina. Scroll in het vak hieronder.</p>
+        <p class="why"><b>Waarom:</b> het geeft diepte, alsof je langs een echte doek loopt. Het is een herkenbaar stukje Thailand zonder versiering.</p>
+      </div>
+      <label class="switch"><input type="checkbox" data-key="fabric" checked><span class="track"></span><span class="state">Aan</span></label>
+    </div>
+    <div class="stage">
+      <div class="scrollbox" id="scrollbox">
+        <div class="filler"><h3>Ratree past de massage aan jou aan.</h3>Je vertelt vooraf waar het zit en hoe stevig je het wilt. Daar stemt Ratree de massage op af. Te hard of te zacht? Zeg het gerust, ook halverwege.<br><br>Wil je vooral ontspannen, dan zijn de aromatherapie- of de ontspanningsmassage met olie een goede keuze. Zitten je spieren vast door sport of veel zitten, dan past iets stevigers, zoals Deep tissue of de sportmassage.<br><br>↓ scroll verder</div>
+        <div class="fabric" id="fabric"><div></div></div>
+        <div class="filler"><h3>Negen behandelingen. Elk met een ander doel.</h3>Met olie of zonder, zacht of stevig, van 30 tot 120 minuten. Je boekt online via Treatwell. Daar zie je welke tijden vrij zijn en ontvang je de bevestiging van je afspraak.<br><br>Weet je het nog niet? Doe de massagekeuze of stuur Ratree een WhatsApp.<br><br>&nbsp;</div>
+        <div class="fabric"><div></div></div>
+        <div class="filler">Einde van het voorbeeld.<br><br><br><br><br></div>
+      </div>
+      <span class="scroll-hint">scroll hier</span>
+    </div>
+  </section>
+
+  <!-- Knop -->
+  <section class="idea" id="idea-btn">
+    <div class="idea-head">
+      <div>
+        <h2>Afspraakknop die zacht omkeert</h2>
+        <p>Als je op de gouden knop drukt, wordt hij kort donkerpruim met gouden letters en zakt hij een heel klein beetje in. Houd de knop ingedrukt om het goed te zien.</p>
+        <p class="why"><b>Waarom:</b> je voelt dat je drukt, vooral op de telefoon. Het is de belangrijkste knop van de site, dus die mag een eigen gevoel hebben.</p>
+      </div>
+      <label class="switch"><input type="checkbox" data-key="btn" checked><span class="track"></span><span class="state">Aan</span></label>
+    </div>
+    <div class="stage btn-stage">
+      <button class="book" type="button">Afspraak maken <span>→</span></button>
+      <button class="book" type="button" id="demo-press">Laat zien <span>→</span></button>
+      <small>De rechterknop drukt zichzelf in, zodat je het effect ziet zonder te klikken.</small>
+    </div>
+  </section>
+
+  <!-- Prijs -->
+  <section class="idea" id="idea-price">
+    <div class="idea-head">
+      <div>
+        <h2>Prijs die vloeiend meeschakelt</h2>
+        <p>Kies 30, 60, 90 of 120 minuten. Het paarse blokje schuift naar je keuze en de prijs rolt naar het nieuwe bedrag.</p>
+        <p class="why"><b>Waarom:</b> je ziet meteen dat de prijs bij de tijd hoort. Een sprong zonder beweging mis je makkelijk.</p>
+      </div>
+      <label class="switch"><input type="checkbox" data-key="price" checked><span class="track"></span><span class="state">Aan</span></label>
+    </div>
+    <div class="stage price-stage">
+      <img src="/assets/images/traditional-thai.jpg" alt="Traditionele Thaise massage" width="900" height="700">
+      <div class="price-card">
+        <small>Traditioneel · zonder olie</small>
+        <h3>Thaise massage</h3>
+        <p>Drukpunten en stretches over je hele lichaam, zonder olie.</p>
+        <div class="seg" id="seg" role="group" aria-label="Duur">
+          <span class="seg-ind" id="seg-ind"></span>
+          <button type="button" data-min="30" data-price="40" aria-pressed="false">30 min</button>
+          <button type="button" data-min="60" data-price="65" aria-pressed="true">60 min</button>
+          <button type="button" data-min="90" data-price="95" aria-pressed="false">90 min</button>
+          <button type="button" data-min="120" data-price="120" aria-pressed="false">120 min</button>
+        </div>
+        <div class="price-line"><span class="amount" id="amount" aria-live="polite"><span class="new">€65</span></span><span id="per">voor 60 minuten</span></div>
+        <button class="book" type="button">Afspraak maken <span>→</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Massagekeuze -->
+  <section class="idea" id="idea-chat">
+    <div class="idea-head">
+      <div>
+        <h2>Massagekeuze als rustig gesprek</h2>
+        <p>Eén vraag tegelijk. Na je antwoord komt de volgende vraag rustig in beeld. Aan het eind opent de foto van jouw massage zich, als een bloem.</p>
+        <p class="why"><b>Waarom:</b> het voelt als een gesprekje met Ratree in plaats van een formulier. Minder tekst tegelijk, dus minder keuzestress.</p>
+      </div>
+      <label class="switch"><input type="checkbox" data-key="chat" checked><span class="track"></span><span class="state">Aan</span></label>
+    </div>
+    <div class="stage">
+      <div class="chat" id="chat">
+        <div class="q" data-q="goal"><div class="q-text">Wat wil je vooral?</div><div class="opts">
+          <button class="opt" type="button" data-v="relax">Ontspannen</button>
+          <button class="opt" type="button" data-v="muscles">Spieren los</button>
+          <button class="opt" type="button" data-v="focus">Nek, rug of schouders</button></div></div>
+        <div class="q hidden" data-q="oil"><div class="q-text">Met olie of zonder?<em>Zonder olie is de klassieke Thaise manier, met stretches.</em></div><div class="opts">
+          <button class="opt" type="button" data-v="oil">Met olie</button>
+          <button class="opt" type="button" data-v="dry">Zonder olie</button>
+          <button class="opt" type="button" data-v="any">Maakt niet uit</button></div></div>
+        <div class="q hidden" data-q="pressure"><div class="q-text">Hoe stevig mag het?</div><div class="opts">
+          <button class="opt" type="button" data-v="soft">Zacht</button>
+          <button class="opt" type="button" data-v="medium">Gemiddeld</button>
+          <button class="opt" type="button" data-v="firm">Stevig</button></div></div>
+        <div class="result hidden" id="result">
+          <img id="r-img" src="" alt="">
+          <div class="result-copy"><small id="r-type"></small><h3 id="r-name"></h3><p id="r-text"></p>
+            <button class="book" type="button">Afspraak maken <span>→</span></button><button class="restart" type="button" id="restart">Opnieuw</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pick">
+    <h2>Jouw keuze</h2>
+    <ul id="pick-list"></ul>
+    <button class="copy" type="button" id="copy">Kopieer mijn keuze</button><span class="copied" id="copied">Gekopieerd, plak het in de chat</span>
+  </section>
+</main>
+
+<script>
+(function(){
+  const body=document.body;
+  const NAMES={hero:'Ademende hero-foto',fabric:'Thaise stof die meeschuift',btn:'Afspraakknop die omkeert',price:'Prijs die meeschakelt',chat:'Massagekeuze als gesprek'};
+  const switches=[...document.querySelectorAll('.switch input')];
+  const rm=window.matchMedia('(prefers-reduced-motion: reduce)');
+  let override=false;
+
+  function isOn(k){return body.classList.contains('on-'+k)}
+  function set(k,on){
+    body.classList.toggle('on-'+k,on);
+    const inp=document.querySelector('.switch input[data-key="'+k+'"]');
+    inp.checked=on; inp.closest('.switch').querySelector('.state').textContent=on?'Aan':'Uit';
+    const pill=document.querySelector('.pill[data-jump="'+k+'"]'); if(pill) pill.setAttribute('aria-pressed',on);
+    if(k==='fabric') fabricTick();
+    renderPick();
+  }
+  switches.forEach(i=>i.addEventListener('change',()=>set(i.dataset.key,i.checked)));
+  document.querySelectorAll('.pill').forEach(p=>p.addEventListener('click',()=>{
+    const k=p.dataset.jump; set(k,!isOn(k));
+    document.getElementById('idea-'+k).scrollIntoView({behavior:rm.matches&&!override?'auto':'smooth',block:'start'});
+  }));
+
+  // Minder beweging: standaard alles uit, met een knop om de demo toch te tonen
+  function applyRM(){
+    if(rm.matches&&!override){body.classList.add('has-rm');Object.keys(NAMES).forEach(k=>set(k,false))}
+    else body.classList.remove('has-rm');
+  }
+  document.getElementById('rm-override').addEventListener('click',()=>{override=true;body.classList.remove('has-rm');Object.keys(NAMES).forEach(k=>set(k,true))});
+
+  // Stofstrook: patroon schuift langzamer mee dan de inhoud
+  const box=document.getElementById('scrollbox');
+  const strips=[...box.querySelectorAll('.fabric div')];
+  let ticking=false;
+  function fabricTick(){
+    const bt=box.getBoundingClientRect();
+    strips.forEach(s=>{
+      if(!isOn('fabric')){s.style.transform='';return}
+      const r=s.parentElement.getBoundingClientRect();
+      const mid=(r.top+r.height/2)-(bt.top+bt.height/2);
+      s.style.transform='translate3d(0,'+(mid*-0.35).toFixed(1)+'px,0)';
+    });
+    ticking=false;
+  }
+  box.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(fabricTick)}},{passive:true});
+
+  // Knop die zichzelf indrukt
+  const demo=document.getElementById('demo-press');
+  setInterval(()=>{demo.classList.add('is-pressed');setTimeout(()=>demo.classList.remove('is-pressed'),900)},2600);
+
+  // Prijs
+  const seg=document.getElementById('seg'),ind=document.getElementById('seg-ind'),amount=document.getElementById('amount'),per=document.getElementById('per');
+  const segBtns=[...seg.querySelectorAll('button')];
+  function placeInd(i){ind.style.transform='translateX('+(i*100)+'%)'}
+  placeInd(1);
+  segBtns.forEach((b,i)=>b.addEventListener('click',()=>{
+    if(b.getAttribute('aria-pressed')==='true')return;
+    segBtns.forEach(x=>x.setAttribute('aria-pressed',x===b));
+    placeInd(i);
+    const cur=amount.querySelector('.new').textContent;
+    amount.innerHTML=(isOn('price')?'<span class="old">'+cur+'</span>':'')+'<span class="new">€'+b.dataset.price+'</span>';
+    per.textContent='voor '+b.dataset.min+' minuten';
+  }));
+
+  // Massagekeuze
+  const T={
+    'traditional-thai':['Traditioneel · zonder olie','Thaise massage','Drukpunten en stretches over je hele lichaam. Actiever dan een oliemassage.','/assets/images/traditional-thai.jpg'],
+    aromatherapy:['Ontspanning · etherische olie','Aromatherapie-massage','Rustige massage met warme olie en een geur die je zelf kiest.','/assets/images/thai-oil.jpg'],
+    relaxation:['Ontspanning · rustig','Ontspanningsmassage','Zachte, lange halen met olie. Even helemaal niks hoeven.','/assets/images/migraine.jpg'],
+    'thai-sport':['Sport · doelgericht','Sportmassage','Gericht op de spieren die je veel gebruikt, met olie.','/assets/images/thai-sport.jpg'],
+    'deep-tissue':['Diep · intensief','Deep tissue massage','Langzaam en diep, voor spieren die echt vastzitten.','/assets/images/deep-tissue.jpg'],
+    'neck-back-shoulders':['Gericht · bovenlichaam','Rug-, schouder- en nekmassage','Alle aandacht voor je bovenlichaam, waar de spanning vaak zit.','/assets/images/neck-back-shoulders.jpg']
+  };
+  function advise(a){
+    if(a.goal==='focus')return 'neck-back-shoulders';
+    if(a.oil==='dry')return 'traditional-thai';
+    if(a.goal==='muscles')return a.pressure==='firm'?'deep-tissue':'thai-sport';
+    if(a.pressure==='firm')return 'traditional-thai';
+    return a.oil==='oil'&&a.pressure!=='soft'?'aromatherapy':'relaxation';
+  }
+  const chat=document.getElementById('chat'),qs=[...chat.querySelectorAll('.q')],result=document.getElementById('result');
+  let answers={};
+  function reveal(el){el.classList.remove('hidden','enter');void el.offsetWidth;el.classList.add('enter')}
+  qs.forEach((q,qi)=>q.querySelectorAll('.opt').forEach(o=>o.addEventListener('click',()=>{
+    q.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===o));
+    q.classList.add('answered');answers[q.dataset.q]=o.dataset.v;
+    const next=qs.find(x=>!answers[x.dataset.q]);
+    const delay=isOn('chat')?350:0;
+    setTimeout(()=>{
+      if(next){if(next.classList.contains('hidden'))reveal(next)}
+      else{
+        const t=T[advise(answers)];
+        document.getElementById('r-type').textContent=t[0];document.getElementById('r-name').textContent=t[1];
+        document.getElementById('r-text').textContent=t[2];const img=document.getElementById('r-img');img.src=t[3];img.alt=t[1];
+        reveal(result);
+      }
+    },delay);
+  })));
+  function resetChat(){
+    answers={};
+    qs.forEach((q,i)=>{q.classList.remove('answered','enter');q.classList.toggle('hidden',i>0&&isOn('chat'));q.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-pressed','false'))});
+    result.classList.add('hidden');result.classList.remove('enter');
+  }
+  document.getElementById('restart').addEventListener('click',resetChat);
+  // Uit = zoals nu: alle vragen tegelijk zichtbaar
+  document.querySelector('.switch input[data-key="chat"]').addEventListener('change',resetChat);
+
+  // Keuze-overzicht
+  function renderPick(){
+    document.getElementById('pick-list').innerHTML=Object.keys(NAMES).map(k=>'<li><b>'+NAMES[k]+'</b><span class="'+(isOn(k)?'yes">Wel':'no">Niet')+'</span></li>').join('');
+  }
+  document.getElementById('copy').addEventListener('click',async()=>{
+    const txt='Motion-keuze: '+Object.keys(NAMES).map(k=>NAMES[k]+': '+(isOn(k)?'wel':'niet')).join(' · ');
+    const c=document.getElementById('copied');
+    try{await navigator.clipboard.writeText(txt);c.textContent='Gekopieerd, plak het in de chat'}catch(e){c.textContent=txt}
+    c.classList.add('show');setTimeout(()=>c.classList.remove('show'),6000);
+  });
+
+  applyRM(); rm.addEventListener('change',applyRM);
+  renderPick(); fabricTick();
+})();
+</script>
+</body>
+</html>

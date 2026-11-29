@@ -611,3 +611,7 @@ fs.copyFileSync(path.join(root,'robots.txt'), path.join(root,'dist','robots.txt'
 fs.mkdirSync(path.join(root,'dist','data'), {recursive:true});
 for (const f of ['site.json','treatments.json','packages.json','legal.json']) fs.copyFileSync(path.join(root,'data',f), path.join(root,'dist','data',f));
 console.log(`Built ${written.length} pages:\n  ${written.join('\n  ')}`);
+
+// Alleen op de preview-branch: losse motion-demo (noindex, niet in navigatie of sitemap)
+fs.mkdirSync(path.join(root,'dist','motion-demo'), {recursive:true});
+fs.copyFileSync(path.join(root,'demo','motion-demo.html'), path.join(root,'dist','motion-demo','index.html'));
