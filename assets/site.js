@@ -83,23 +83,6 @@
     revealEls.forEach(el => io.observe(el));
   }
 
-  // Thaise stofstrook: het patroon schuift iets langzamer mee dan de pagina.
-  const fabricStrips = qsa('.fabric-strip>div');
-  if (fabricStrips.length) {
-    let ticking = false;
-    const moveFabric = () => {
-      const vh = window.innerHeight;
-      fabricStrips.forEach(el => {
-        const r = el.parentElement.getBoundingClientRect();
-        if (r.bottom < -100 || r.top > vh + 100) return;
-        const off = Math.max(-55, Math.min(55, ((r.top + r.height / 2) - vh / 2) * -0.15));
-        el.style.transform = `translate3d(0,${off.toFixed(1)}px,0)`;
-      });
-      ticking = false;
-    };
-    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(moveFabric); } }, {passive:true});
-    moveFabric();
-  }
   // Zodat :active (de afspraakknop die omkeert) ook op iPhone werkt.
   document.addEventListener('touchstart', () => {}, {passive:true});
 
