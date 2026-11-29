@@ -157,6 +157,10 @@
     const t = activeTreatments.find(x => x.id === id);
     if (!t) return;
     const image = qs('#treatment-detail-image');
+    const set = (data.imageSets || {})[t.image] || {};
+    const avif = qs('#treatment-detail-avif'), webp = qs('#treatment-detail-webp');
+    if (avif) avif.srcset = set.avif || '';
+    if (webp) webp.srcset = set.webp || '';
     image.src = t.image;
     image.alt = t.imageAlt || t.name;
     qs('#treatment-detail-type').textContent = t.typeLabel || T.treatment;
