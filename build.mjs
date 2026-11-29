@@ -251,14 +251,6 @@ function render(lang, key){
       </div>
     </section>`;
 
-  // Home, stap 04: echte prijs per behandeling en duur (Treatwell is de bron). Elke prijs zet die massage in het Treatwell-mandje.
-  const pricesPreview = () => `
-    <section class="section section-pad tone-4" data-route-step="4">
-      <div class="section-heading">${stepChapter('prices')}<h2>${esc(S.prices.title)}</h2><p>${esc(S.prices.text)}</p></div>
-      <ul class="price-rows">${treatments.filter(tr => tr.durations?.length).map(tr => `<li><span class="price-rows-name">${esc(tr.shortName || tr.name)}</span><span class="price-rows-opts">${tr.durations.map(d => `<a href="${esc(twCart(tr, d))}" target="_blank" rel="noopener" class="js-book" style="--c:${[30,60,90,120].indexOf(d.minutes) + 1}" data-treatment="${esc(tr.id)}" data-minutes="${d.minutes}" aria-label="${esc(`${t.book}: ${tr.name}, ${d.minutes} ${t.minutes}, ${euro(d.price)}`)}"><small>${d.minutes} ${esc(S.prices.min)}</small><b>${euro(d.price)}</b></a>`).join('')}</span></li>`).join('')}</ul>
-      <div class="section-more"><a class="button button-ghost" href="${P('prices')}">${esc(S.prices.all)} ${ARROW}</a></div>
-    </section>`;
-
   const priceRows = treatments.map(tr => {
     if (!tr.durations?.length) return `<tr><th scope="row">${esc(tr.shortName || tr.name)}</th><td colspan="4">${esc(t.durationsOnRequest)}</td></tr>`;
     const by = Object.fromEntries(tr.durations.map(d => [d.minutes, d]));
@@ -396,7 +388,7 @@ function render(lang, key){
 
   /* ---------- pagina-inhoud ---------- */
   const body = {
-    home: () => homeHero() + aboutSection({teaser: true}) + chooseSection() + treatmentsSection({preview: true}) + ribbon() + matSection() + ribbon() + pricesPreview() + reviewsSection() + restGallery() + faqSection() + bookingBand(),
+    home: () => homeHero() + aboutSection({teaser: true}) + chooseSection() + treatmentsSection({preview: true}) + ribbon() + matSection() + ribbon() + reviewsSection() + restGallery() + faqSection() + bookingBand(),
     treatments: () => pageHero(page) + treatmentsSection() + nextStep() + bookingBand(),
     choice: () => choiceSection() + nextStep() + bookingBand(),
     prices: () => pageHero(page) + pricesSection() + nextStep() + bookingBand(),
