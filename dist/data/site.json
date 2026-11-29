@@ -4,7 +4,7 @@
   "phoneDisplay": "06 23 24 99 25",
   "phoneInternational": "31623249925",
   "email": "info@montrathaimassage.nl",
-  "address": "Poortugaalstraat 51, 2729 HB Zoetermeer",
+  "address": "Stephensonstraat 2D, 2723 RN Zoetermeer",
   "kvk": "93738390",
   "noEroticText": "Montra Thai Massage biedt geen erotische en/of seksuele diensten aan.",
   "hero": {
@@ -28,7 +28,7 @@
     "rating": 5,
     "count": 30,
     "text": "Bekijk de actuele Google-beoordeling en ervaringen van bezoekers.",
-    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Montra+Thai+Massage+Poortugaalstraat+51+Zoetermeer",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Montra+Thai+Massage+Stephensonstraat+2D+Zoetermeer&query_place_id=ChIJT42taffPxUcRsH1gfRQK1To",
     "writeReviewUrl": "https://search.google.com/local/writereview?placeid=ChIJT42taffPxUcRsH1gfRQK1To"
   },
   "booking": {
@@ -134,7 +134,7 @@
     },
     {
       "label": "Google",
-      "url": "https://www.google.com/maps/search/?api=1&query=Montra+Thai+Massage+Poortugaalstraat+51+Zoetermeer",
+      "url": "https://www.google.com/maps/search/?api=1&query=Montra+Thai+Massage+Stephensonstraat+2D+Zoetermeer&query_place_id=ChIJT42taffPxUcRsH1gfRQK1To",
       "kind": "google"
     }
   ],
