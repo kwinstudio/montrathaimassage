@@ -18,21 +18,26 @@
     "durations": [
       {
         "minutes": 30,
-        "price": 40
+        "price": 40,
+        "treatwellOption": "14532845"
       },
       {
         "minutes": 60,
-        "price": 65
+        "price": 65,
+        "treatwellOption": "14532842"
       },
       {
         "minutes": 90,
-        "price": 95
+        "price": 95,
+        "treatwellOption": "14532843"
       },
       {
         "minutes": 120,
-        "price": 120
+        "price": 120,
+        "treatwellOption": "14532844"
       }
-    ]
+    ],
+    "treatwellId": "TR7650422"
   },
   {
     "id": "aromatherapy",
@@ -53,21 +58,26 @@
     "durations": [
       {
         "minutes": 30,
-        "price": 45
+        "price": 45,
+        "treatwellOption": "14532848"
       },
       {
         "minutes": 60,
-        "price": 70
+        "price": 70,
+        "treatwellOption": "14532847"
       },
       {
         "minutes": 90,
-        "price": 100
+        "price": 100,
+        "treatwellOption": "14532849"
       },
       {
         "minutes": 120,
-        "price": 130
+        "price": 130,
+        "treatwellOption": "14532846"
       }
-    ]
+    ],
+    "treatwellId": "TR7650423"
   },
   {
     "id": "relaxation",
@@ -88,21 +98,26 @@
     "durations": [
       {
         "minutes": 30,
-        "price": 35
+        "price": 35,
+        "treatwellOption": "14532835"
       },
       {
         "minutes": 60,
-        "price": 65
+        "price": 65,
+        "treatwellOption": "14532837"
       },
       {
         "minutes": 90,
-        "price": 90
+        "price": 90,
+        "treatwellOption": "14532834"
       },
       {
         "minutes": 120,
-        "price": 120
+        "price": 120,
+        "treatwellOption": "14532836"
       }
-    ]
+    ],
+    "treatwellId": "TR7650420"
   },
   {
     "id": "thai-sport",
@@ -123,21 +138,26 @@
     "durations": [
       {
         "minutes": 30,
-        "price": 40
+        "price": 40,
+        "treatwellOption": "14532832"
       },
       {
         "minutes": 60,
-        "price": 65
+        "price": 65,
+        "treatwellOption": "14532831"
       },
       {
         "minutes": 90,
-        "price": 95
+        "price": 95,
+        "treatwellOption": "14532830"
       },
       {
         "minutes": 120,
-        "price": 120
+        "price": 120,
+        "treatwellOption": "14532833"
       }
-    ]
+    ],
+    "treatwellId": "TR7650419"
   },
   {
     "id": "deep-tissue",
@@ -158,21 +178,26 @@
     "durations": [
       {
         "minutes": 30,
-        "price": 40
+        "price": 40,
+        "treatwellOption": "14532841"
       },
       {
         "minutes": 60,
-        "price": 65
+        "price": 65,
+        "treatwellOption": "14532840"
       },
       {
         "minutes": 90,
-        "price": 95
+        "price": 95,
+        "treatwellOption": "14532838"
       },
       {
         "minutes": 120,
-        "price": 120
+        "price": 120,
+        "treatwellOption": "14532839"
       }
-    ]
+    ],
+    "treatwellId": "TR7650421"
   },
   {
     "id": "neck-back-shoulders",
@@ -193,13 +218,16 @@
     "durations": [
       {
         "minutes": 30,
-        "price": 40
+        "price": 40,
+        "treatwellOption": "14532851"
       },
       {
         "minutes": 60,
-        "price": 65
+        "price": 65,
+        "treatwellOption": "14532850"
       }
-    ]
+    ],
+    "treatwellId": "TR7650424"
   },
   {
     "id": "rheumatism",
@@ -220,13 +248,16 @@
     "durations": [
       {
         "minutes": 30,
-        "price": 40
+        "price": 40,
+        "treatwellOption": "14588375"
       },
       {
         "minutes": 60,
-        "price": 65
+        "price": 65,
+        "treatwellOption": "14588376"
       }
-    ]
+    ],
+    "treatwellId": "TR7679741"
   },
   {
     "id": "pregnancy",
@@ -247,13 +278,16 @@
     "durations": [
       {
         "minutes": 60,
-        "price": 65
+        "price": 65,
+        "treatwellOption": "14588400"
       },
       {
         "minutes": 90,
-        "price": 95
+        "price": 95,
+        "treatwellOption": "14588401"
       }
-    ]
+    ],
+    "treatwellId": "TR7679754"
   },
   {
     "id": "oncology",
@@ -274,16 +308,20 @@
     "durations": [
       {
         "minutes": 30,
-        "price": 40
+        "price": 40,
+        "treatwellOption": "14588384"
       },
       {
         "minutes": 60,
-        "price": 65
+        "price": 65,
+        "treatwellOption": "14588385"
       },
       {
         "minutes": 90,
-        "price": 95
+        "price": 95,
+        "treatwellOption": "14588386"
       }
-    ]
+    ],
+    "treatwellId": "TR7679745"
   }
 ]

@@ -268,7 +268,8 @@
           ]
         }
       ],
-      "mapTitle": "Google Maps locatie Montra Thai Massage"
+      "mapTitle": "Google Maps locatie Montra Thai Massage",
+      "bookDuration": "Boek"
     },
     "allTreatments": "Bekijk alle behandelingen",
     "choiceTeaserEyebrow": "Massagekeuze",
@@ -443,7 +444,8 @@
       ]
     },
     "whatsappQuestion": "Vraag via WhatsApp",
-    "bookOnline": "Online boeken"
+    "bookOnline": "Online boeken",
+    "priceHint": "Klik op een prijs en die massage staat meteen klaar in de agenda."
   },
   "en": {
     "htmlLang": "en",
@@ -714,7 +716,8 @@
           ]
         }
       ],
-      "mapTitle": "Google Maps location of Montra Thai Massage"
+      "mapTitle": "Google Maps location of Montra Thai Massage",
+      "bookDuration": "Book"
     },
     "allTreatments": "View all treatments",
     "choiceTeaserEyebrow": "Massage finder",
@@ -889,6 +892,7 @@
       ]
     },
     "whatsappQuestion": "Ask via WhatsApp",
-    "bookOnline": "Book online"
+    "bookOnline": "Book online",
+    "priceHint": "Click a price and that massage is ready in the booking calendar."
   }
 }

@@ -52,6 +52,10 @@ function render(lang, key){
   const {t, site, treatments, packages, legal} = LANGS[lang];
   const P = (k) => pagePath(lang, k);
   const page = t.pages[key];
+  // Treatwell-deeplinks: behandeling openen, of behandeling + duur direct in het winkelmandje
+  const twMenu = (campaign = 'website_booknow') => `${site.treatwell.widgetUrl}?utm_source=widget&utm_medium=partners&utm_campaign=${campaign}`;
+  const twTreatment = (tr) => tr?.treatwellId ? `${twMenu()}#serviceDetails=${tr.treatwellId}` : site.treatwell.bookingUrl;
+  const twCart = (tr, d) => d?.treatwellOption ? `https://widget.treatwell.nl/availability?venueId=${site.treatwell.venueId}&proposedServices=${encodeURIComponent(JSON.stringify([{menuItemId: tr.treatwellId, optionIds: [d.treatwellOption]}]))}` : twTreatment(tr);
   const wa = (text) => `https://wa.me/${site.phoneInternational}?text=${encodeURIComponent(text)}`;
   const seo = key === 'home' ? {title: site.seo.title, description: site.seo.description} : {title: page.title, description: page.description};
 
@@ -78,7 +82,7 @@ function render(lang, key){
       <div class="treatment-topline"><h3>${esc(tr.name)}</h3><span>${tr.durations?.length ? `${t.fromLower} ${euro(Math.min(...tr.durations.map(d=>d.price)))}` : esc(t.onRequest)}</span></div>
       <p>${esc(tr.teaser || tr.description)}</p>
       <div class="treatment-meta"><span>${esc(tr.intensity || t.tailored)}</span><span>${esc(tr.oilLabel || '')}</span></div>
-      <div class="treatment-actions"><button class="button button-ghost js-treatment-detail" data-treatment="${esc(tr.id)}">${esc(t.viewTreatment)}</button><a class="text-link js-book" href="${esc(site.treatwell.bookingUrl)}" target="_blank" rel="noopener" data-treatment="${esc(tr.id)}">${esc(t.bookShort)} <span aria-hidden="true">↗</span></a></div>
+      <div class="treatment-actions"><button class="button button-ghost js-treatment-detail" data-treatment="${esc(tr.id)}">${esc(t.viewTreatment)}</button><a class="text-link js-book" href="${esc(twTreatment(tr))}" target="_blank" rel="noopener" data-treatment="${esc(tr.id)}">${esc(t.bookShort)} <span aria-hidden="true">↗</span></a></div>
     </div>
   </article>`;
 
@@ -167,8 +171,8 @@ function render(lang, key){
 
   const priceRows = treatments.map(tr => {
     if (!tr.durations?.length) return `<tr><th scope="row">${esc(tr.shortName || tr.name)}</th><td colspan="4">${esc(t.durationsOnRequest)}</td></tr>`;
-    const by = Object.fromEntries(tr.durations.map(d => [d.minutes, d.price]));
-    return `<tr><th scope="row">${esc(tr.shortName || tr.name)}</th>${[30,60,90,120].map(m => `<td>${by[m] ? euro(by[m]) : '—'}</td>`).join('')}</tr>`;
+    const by = Object.fromEntries(tr.durations.map(d => [d.minutes, d]));
+    return `<tr><th scope="row">${esc(tr.shortName || tr.name)}</th>${[30,60,90,120].map(m => `<td>${by[m] ? `<a class="price-link js-book" href="${esc(twCart(tr, by[m]))}" target="_blank" rel="noopener" data-treatment="${esc(tr.id)}" data-minutes="${m}" aria-label="${esc(`${t.book}: ${tr.name}, ${m} ${t.minutes}`)}">${euro(by[m].price)}</a>` : '—'}</td>`).join('')}</tr>`;
   }).join('');
   const priceFor = (m) => Math.min(...treatments.flatMap(tr => (tr.durations || []).filter(d => d.minutes === m).map(d => d.price)));
   const saving = (minutes, times, price) => { const n = priceFor(minutes) * times - price; return Number.isFinite(n) && n > 0 ? `<em class="saving">${esc(fill(S.save, {n}))}</em>` : ''; };
@@ -176,6 +180,7 @@ function render(lang, key){
 
   const pricesSection = () => `
     <section class="section section-pad section-tight-top" id="prijzen">
+      <p class="price-hint">${esc(t.priceHint)}</p>
       <div class="price-table-wrap"><table class="price-table"><thead><tr><th>${esc(t.treatment)}</th><th>30 min</th><th>60 min</th><th>90 min</th><th>120 min</th></tr></thead><tbody>${priceRows}</tbody></table></div>
       ${packages.length ? `<div class="packages-grid">${packageCards}</div>` : ''}
       <section class="passes-feature" aria-label="${esc(t.passesAria)}">
