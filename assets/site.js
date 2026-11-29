@@ -64,27 +64,23 @@
     if (text) openEls.forEach(el => { el.textContent = text; el.classList.add('is-set'); });
   }
 
-  // Typemachine in de hero: typt een reden, wist hem en typt de volgende (keuze Kwin, net als de oude site).
+  // Hero-tekst: het woord komt wazig binnen en wordt scherp, zoals je ogen na een massage weer opengaan (keuze Kwin).
   const tw = qs('.hero-type .tw');
   if (tw) {
     let words = [];
     try { words = JSON.parse(tw.dataset.words || '[]'); } catch (e) {}
     if (words.length > 1) {
-      let w = 0, i = words[0].length, deleting = true;
-      const step = () => {
-        const word = words[w];
-        if (deleting) {
-          tw.textContent = word.slice(0, --i);
-          if (i > 0) return setTimeout(step, 35);
-          deleting = false; w = (w + 1) % words.length;
-          return setTimeout(step, 350);
-        }
-        tw.textContent = word.slice(0, ++i);
-        if (i < word.length) return setTimeout(step, 70 + Math.random() * 50);
-        deleting = true;
-        setTimeout(step, 2300);
+      let w = 0;
+      const next = () => {
+        tw.classList.add('is-blurred');
+        setTimeout(() => {
+          w = (w + 1) % words.length;
+          tw.textContent = words[w];
+          requestAnimationFrame(() => requestAnimationFrame(() => tw.classList.remove('is-blurred')));
+          setTimeout(next, 3400 + 1400);
+        }, 1200);
       };
-      setTimeout(step, 2600);
+      setTimeout(next, 3400);
     }
   }
 
