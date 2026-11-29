@@ -56,39 +56,6 @@
    ]
   ]
  },
- "/assets/images/fabric-tile.jpg": {
-  "hash": "d622a698",
-  "w": 660,
-  "h": 660,
-  "avif": [
-   [
-    320,
-    "/assets/images/opt/fabric-tile-d622a698-320.avif"
-   ],
-   [
-    480,
-    "/assets/images/opt/fabric-tile-d622a698-480.avif"
-   ],
-   [
-    660,
-    "/assets/images/opt/fabric-tile-d622a698-660.avif"
-   ]
-  ],
-  "webp": [
-   [
-    320,
-    "/assets/images/opt/fabric-tile-d622a698-320.webp"
-   ],
-   [
-    480,
-    "/assets/images/opt/fabric-tile-d622a698-480.webp"
-   ],
-   [
-    660,
-    "/assets/images/opt/fabric-tile-d622a698-660.webp"
-   ]
-  ]
- },
  "/assets/images/fabric.jpg": {
   "hash": "a1c68947",
   "w": 330,
