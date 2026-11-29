@@ -65,9 +65,10 @@
   }
 
   // Rustige motion: elementen komen zacht binnen als ze in beeld scrollen.
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isPhone = window.matchMedia('(max-width: 700px)').matches;
   const revealEls = qsa('main section:not(.hero) h2, .treatment-card, .time-blocks li, .package-card, .pass-card, .trust-media, .mat-photo, .gallery-item, .rest-strip img');
-  if (!reduce && 'IntersectionObserver' in window) {
+  if (isPhone) revealEls.splice(0, revealEls.length, ...revealEls.filter(el => !el.closest('.treatment-grid-swipe')));
+  if ('IntersectionObserver' in window) {
     const groups = new Map();
     revealEls.forEach(el => {
       const parent = el.parentElement;
@@ -81,6 +82,95 @@
     }), {rootMargin: '0px 0px -8% 0px', threshold: .08});
     revealEls.forEach(el => io.observe(el));
   }
+
+  // Thaise stofstrook: het patroon schuift iets langzamer mee dan de pagina.
+  const fabricStrips = qsa('.fabric-strip>div');
+  if (fabricStrips.length) {
+    let ticking = false;
+    const moveFabric = () => {
+      const vh = window.innerHeight;
+      fabricStrips.forEach(el => {
+        const r = el.parentElement.getBoundingClientRect();
+        if (r.bottom < -100 || r.top > vh + 100) return;
+        const off = Math.max(-55, Math.min(55, ((r.top + r.height / 2) - vh / 2) * -0.15));
+        el.style.transform = `translate3d(0,${off.toFixed(1)}px,0)`;
+      });
+      ticking = false;
+    };
+    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(moveFabric); } }, {passive:true});
+    moveFabric();
+  }
+  // Zodat :active (de afspraakknop die omkeert) ook op iPhone werkt.
+  document.addEventListener('touchstart', () => {}, {passive:true});
+
+  // Foto's komen zacht en wazig binnen en worden rustig scherp.
+  qsa('main img').forEach(img => {
+    if (img.complete || img.closest('.hero')) return;
+    img.classList.add('is-loading');
+    const done = () => { img.classList.add('is-loaded'); requestAnimationFrame(() => img.classList.remove('is-loading')); };
+    img.addEventListener('load', done, {once:true});
+    img.addEventListener('error', done, {once:true});
+  });
+
+  // Op de telefoon schuift de bovenbalk weg bij naar beneden lezen en komt terug bij omhoog scrollen.
+  const siteHeader = qs('.site-header');
+  if (siteHeader) {
+    let lastY = window.scrollY;
+    const phoneMq = window.matchMedia('(max-width: 700px)');
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      const menuOpen = qs('.menu-toggle')?.getAttribute('aria-expanded') === 'true';
+      if (!phoneMq.matches || menuOpen || y < 80) siteHeader.classList.remove('is-hidden');
+      else if (y > lastY + 6) siteHeader.classList.add('is-hidden');
+      else if (y < lastY - 6) siteHeader.classList.remove('is-hidden');
+      lastY = y;
+    }, {passive:true});
+  }
+
+  // Behandelingen als veegstrook op de telefoon: streepjes laten zien waar je bent.
+  qsa('.treatment-grid-swipe').forEach(grid => {
+    const dots = grid.parentElement.querySelector('.swipe-dots');
+    const cards = qsa('.treatment-card', grid);
+    if (!dots || !cards.length) return;
+    dots.innerHTML = cards.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('');
+    grid.addEventListener('scroll', () => {
+      const i = Math.min(cards.length - 1, Math.round(grid.scrollLeft / (cards[0].offsetWidth + 12)));
+      qsa('i', dots).forEach((d, j) => d.classList.toggle('on', j === i));
+    }, {passive:true});
+  });
+
+  // Veelgestelde vragen: het antwoord schuift zacht open en dicht.
+  qsa('.faq-item').forEach(d => {
+    const sum = qs('summary', d), body = qs('p', d);
+    if (!sum || !body || !body.animate) return;
+    sum.addEventListener('click', e => {
+      e.preventDefault();
+      if (d.open) {
+        d.classList.add('is-closing');
+        body.animate([{height: `${body.offsetHeight}px`, opacity: 1}, {height: '0px', opacity: 0}], {duration: 280, easing: 'cubic-bezier(.2,.7,.2,1)'})
+          .onfinish = () => { d.open = false; d.classList.remove('is-closing'); };
+      } else {
+        d.open = true;
+        body.animate([{height: '0px', opacity: 0}, {height: `${body.offsetHeight}px`, opacity: 1}], {duration: 340, easing: 'cubic-bezier(.2,.7,.2,1)'});
+      }
+    });
+  });
+
+  // Na een sprong naar een plek op de pagina licht die plek even zacht op.
+  const flashTarget = (id) => {
+    const el = id && document.getElementById(decodeURIComponent(id));
+    if (!el || id === 'main') return;
+    el.classList.remove('is-target'); void el.offsetWidth;
+    setTimeout(() => el.classList.add('is-target'), 350);
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href*="#"]');
+    if (!a) return;
+    const url = new URL(a.href, location.href);
+    if (url.pathname === location.pathname && url.hash.length > 1) flashTarget(url.hash.slice(1));
+  });
+  if (location.hash.length > 1) window.addEventListener('load', () => flashTarget(location.hash.slice(1)));
+  document.addEventListener('animationend', e => { if (e.animationName === 'target-flash') e.target.classList.remove('is-target'); });
 
   const stickyCta = qs('.mobile-sticky');
   const updateStickyCta = () => {
@@ -119,41 +209,76 @@
     if (d?.treatwellOption) return `https://widget.treatwell.nl/availability?venueId=${TW.venueId}&proposedServices=${encodeURIComponent(JSON.stringify([{menuItemId: tr.treatwellId, optionIds: [d.treatwellOption]}]))}`;
     return `${twSrc(campaign)}#serviceDetails=${tr.treatwellId}`;
   }
-  function openBooking(id, minutes){
+  // Het boekvenster groeit uit de knop waarop je klikte, en krimpt er bij sluiten weer in.
+  const EASE = 'cubic-bezier(.2,.7,.2,1)';
+  let bookFrom = null;
+  const growFrom = (dialog, rect) => {
+    if (!rect || !dialog.animate) return;
+    const b = dialog.getBoundingClientRect();
+    if (!b.width) return;
+    dialog.animate([{transformOrigin: '0 0', transform: `translate(${rect.left - b.left}px,${rect.top - b.top}px) scale(${rect.width / b.width},${rect.height / b.height})`, opacity: .3, borderRadius: '40px'}, {transformOrigin: '0 0', transform: 'none', opacity: 1}], {duration: 480, easing: EASE});
+  };
+  function closeDialog(d){
+    if (!d?.open) return;
+    if (d === bookModal && bookFrom?.isConnected && d.animate) {
+      const r = bookFrom.getBoundingClientRect(), b = d.getBoundingClientRect();
+      d.animate([{transformOrigin: '0 0', transform: 'none', opacity: 1}, {transformOrigin: '0 0', transform: `translate(${r.left - b.left}px,${r.top - b.top}px) scale(${r.width / b.width},${r.height / b.height})`, opacity: 0, borderRadius: '40px'}], {duration: 340, easing: EASE}).onfinish = () => d.close();
+      return;
+    }
+    d.close();
+  }
+  // Laadplaats: weg zodra de agenda echt geladen is.
+  const skelFor = el => el?.closest('.book-frame-wrap, .book-frame')?.querySelector('.agenda-skel');
+  const watchFrame = frame => {
+    const sk = skelFor(frame);
+    if (!sk) return;
+    sk.classList.remove('is-done');
+    frame.addEventListener('load', () => sk.classList.add('is-done'), {once:true});
+    setTimeout(() => sk.classList.add('is-done'), 12000);
+  };
+  function openBooking(id, minutes, srcEl){
     const inline = qs('[data-book-inline]');
     if (inline) {
       const f = qs('iframe', inline);
-      if (f && id) f.src = twUrl(id, minutes, 'website_embed');
+      if (f && id) { skelFor(f)?.classList.remove('is-done'); f.addEventListener('load', () => skelFor(f)?.classList.add('is-done'), {once:true}); f.src = twUrl(id, minutes, 'website_embed'); }
       inline.scrollIntoView({behavior: 'smooth', block: 'start'});
       return;
     }
     if (!bookModal) { window.location.href = TW.bookingUrl; return; }
     const frame = qs('#book-frame', bookModal);
     const src = twUrl(id, minutes);
-    if (frame.dataset.src !== src) { frame.src = src; frame.dataset.src = src; }
+    if (frame.dataset.src !== src) { watchFrame(frame); frame.src = src; frame.dataset.src = src; }
     bookModal.showModal();
     document.body.classList.add('modal-open');
+    bookFrom = srcEl || null;
+    growFrom(bookModal, srcEl?.getBoundingClientRect());
   }
   qsa('.js-book').forEach(el => el.addEventListener('click', e => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; // nieuw tabblad mag gewoon
     e.preventDefault();
-    openBooking(el.dataset.treatment, el.dataset.minutes);
+    openBooking(el.dataset.treatment, el.dataset.minutes, el);
   }));
 
   // Contactpagina: de agenda staat in de pagina. Maakt het Treatwell-script geen iframe, dan zetten we hem er zelf in.
   const twInline = qs('#wahanda-online-booking-widget-iframe');
   if (twInline) {
+    const sk = skelFor(twInline);
+    const hookFrames = () => qsa('iframe', twInline).forEach(f => { if (f.dataset.watched) return; f.dataset.watched = '1'; f.addEventListener('load', () => sk?.classList.add('is-done'), {once:true}); });
+    hookFrames();
+    new MutationObserver(hookFrames).observe(twInline, {childList: true, subtree: true});
+    setTimeout(() => sk?.classList.add('is-done'), 12000);
     window.addEventListener('load', () => setTimeout(() => {
       if (twInline.querySelector('iframe')) return;
       twInline.innerHTML = `<iframe title="${qs('[data-book-inline] h2')?.textContent || 'Treatwell'}" src="${twSrc('website_embed')}" loading="lazy"></iframe>`;
     }, 2500));
   }
 
-  qsa('[data-close]').forEach(btn => btn.addEventListener('click', () => { btn.closest('dialog')?.close(); document.body.classList.remove('modal-open'); }));
-  [legalModal, treatmentModal, bookModal].filter(Boolean).forEach(d => d.addEventListener('click', e => { if(e.target === d){ d.close(); document.body.classList.remove('modal-open'); }}));
+  qsa('[data-close]').forEach(btn => btn.addEventListener('click', () => closeDialog(btn.closest('dialog'))));
+  [legalModal, treatmentModal, bookModal].filter(Boolean).forEach(d => d.addEventListener('click', e => { if(e.target === d) closeDialog(d); }));
+  bookModal?.addEventListener('cancel', e => { e.preventDefault(); closeDialog(bookModal); });
   [legalModal, treatmentModal, bookModal].filter(Boolean).forEach(d => d.addEventListener('close', () => document.body.classList.remove('modal-open')));
 
-  function openTreatmentDetail(id){
+  function openTreatmentDetail(id, srcImg){
     const t = activeTreatments.find(x => x.id === id);
     if (!t) return;
     const image = qs('#treatment-detail-image');
@@ -168,21 +293,57 @@
     qs('#treatment-detail-description').textContent = t.description;
     qs('#treatment-detail-best').textContent = t.bestFor || '';
     qs('#treatment-detail-facts').innerHTML = `<span><b>${T.intensity}</b>${t.intensity || T.tailored}</span><span><b>${T.oil}</b>${t.oilLabel || T.onRequest}</span>`;
-    qs('#treatment-detail-prices').innerHTML = t.durations?.length
-      ? t.durations.map(d => `<button type="button" class="detail-price js-detail-book" data-treatment="${t.id}" data-minutes="${d.minutes}"><b>${d.minutes} min</b>${euro(d.price)}</button>`).join('')
-      : `<span><b>${T.durationPrice}</b>${T.onRequest}</span>`;
-    qsa('.js-detail-book').forEach(btn => btn.addEventListener('click', () => { treatmentModal.close(); openBooking(btn.dataset.treatment, btn.dataset.minutes); }));
     const book = qs('#treatment-detail-book');
     book.dataset.treatment = t.id;
+    delete book.dataset.minutes;
+    const pricesEl = qs('#treatment-detail-prices');
+    const durs = t.durations || [];
+    if (durs.length) {
+      // Kies de duur: het blokje schuift mee en de prijs rolt naar het nieuwe bedrag.
+      let sel = Math.max(0, durs.findIndex(d => d.minutes === 60));
+      pricesEl.innerHTML = `<div class="dur-seg" role="radiogroup" aria-label="${T.durationPrice}" style="--n:${durs.length}"><span class="dur-ind" aria-hidden="true"></span>${durs.map((d, i) => `<button type="button" role="radio" aria-checked="${i === sel}" data-i="${i}">${d.minutes} min</button>`).join('')}</div><div class="dur-price"><span class="dur-amount" aria-live="polite"><span class="new">${euro(durs[sel].price)}</span></span><small>${durs[sel].minutes} min</small></div>`;
+      const ind = qs('.dur-ind', pricesEl), amount = qs('.dur-amount', pricesEl), mins = qs('.dur-price small', pricesEl);
+      const place = () => { ind.style.transform = `translateX(${sel * 100}%)`; book.dataset.minutes = durs[sel].minutes; };
+      place();
+      qsa('.dur-seg button', pricesEl).forEach(btn => btn.addEventListener('click', () => {
+        const i = Number(btn.dataset.i);
+        if (i === sel) return;
+        sel = i;
+        qsa('.dur-seg button', pricesEl).forEach(b => b.setAttribute('aria-checked', String(b === btn)));
+        place();
+        amount.innerHTML = `<span class="old">${qs('.new', amount).textContent}</span><span class="new">${euro(durs[sel].price)}</span>`;
+        mins.textContent = `${durs[sel].minutes} min`;
+      }));
+    } else {
+      pricesEl.innerHTML = `<span><b>${T.durationPrice}</b>${T.onRequest}</span>`;
+    }
     treatmentModal.showModal();
     document.body.classList.add('modal-open');
+    // De foto vliegt van de kaart naar zijn plek in het venster.
+    const from = srcImg?.getBoundingClientRect();
+    if (from?.width && treatmentModal.animate) {
+      treatmentModal.animate([{opacity: 0}, {opacity: 1}], {duration: 260, easing: 'ease-out'});
+      const go = () => {
+        const to = image.getBoundingClientRect();
+        if (!to.width) return;
+        const fly = document.createElement('img');
+        fly.className = 'fly-photo'; fly.src = image.currentSrc || image.src; fly.alt = '';
+        Object.assign(fly.style, {left: `${to.left}px`, top: `${to.top}px`, width: `${to.width}px`, height: `${to.height}px`});
+        treatmentModal.appendChild(fly);
+        image.style.opacity = '0';
+        fly.animate([{transformOrigin: '0 0', transform: `translate(${from.left - to.left}px,${from.top - to.top}px) scale(${from.width / to.width},${from.height / to.height})`}, {transformOrigin: '0 0', transform: 'none'}], {duration: 560, easing: 'cubic-bezier(.2,.7,.2,1)'})
+          .onfinish = () => { image.style.opacity = ''; fly.remove(); };
+        qs('.treatment-detail-copy', treatmentModal)?.animate([{opacity: 0, transform: 'translateY(12px)'}, {opacity: 1, transform: 'none'}], {duration: 420, delay: 200, fill: 'backwards', easing: 'ease-out'});
+      };
+      requestAnimationFrame(go);
+    }
   }
 
-  qsa('.js-treatment-detail').forEach(btn => btn.addEventListener('click', () => openTreatmentDetail(btn.dataset.treatment)));
+  qsa('.js-treatment-detail').forEach(btn => btn.addEventListener('click', () => openTreatmentDetail(btn.dataset.treatment, btn.closest('.treatment-card')?.querySelector('.treatment-media img'))));
   qs('#treatment-detail-book')?.addEventListener('click', (e) => {
-    const id = e.currentTarget.dataset.treatment;
+    const {treatment, minutes} = e.currentTarget.dataset;
     treatmentModal.close();
-    openBooking(id);
+    openBooking(treatment, minutes, e.currentTarget);
   });
 
   qs('[data-load-map]')?.addEventListener('click', () => {
@@ -206,15 +367,44 @@
     renderQuestion();
   }
 
+  // Als een rustig gesprek: beantwoorde vragen blijven klein staan (klik om terug te gaan),
+  // de volgende vraag komt zacht in beeld.
+  let animate=false;
+  function logHtml(){
+    return `<div class="choice-log">${questions.slice(0,step).map((q,i)=>{
+      const o=q.options.find(([v])=>v===answers[q.key]);
+      return o?`<button type="button" class="choice-done" data-back="${i}"><span>${q.title}</span><b>${o[1]}</b></button>`:'';
+    }).join('')}</div>`;
+  }
+  function bindLog(){
+    qsa('[data-back]',helperContent).forEach(b=>b.addEventListener('click',()=>{
+      step=Number(b.dataset.back);
+      questions.slice(step).forEach(q=>delete answers[q.key]);
+      animate=true; renderQuestion();
+    }));
+  }
+  function showNew(el){
+    if(!animate||!el) return;
+    el.classList.add('is-new');
+    const r=el.getBoundingClientRect();
+    if(r.bottom>window.innerHeight||r.top<0) el.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
   function renderQuestion(){
     const q=questions[step];
     stepEl.textContent=String(step+1);
     progress.style.width=`${((step+1)/questions.length)*100}%`;
-    helperContent.innerHTML=`<div class="choice-question"><h3>${q.title}</h3><div class="choice-options">${q.options.map(([v,l,s=''])=>`<button type="button" class="choice-option" data-value="${v}"><strong>${l}</strong>${s ? `<span>${s}</span>` : ''}</button>`).join('')}</div></div>`;
+    helperContent.innerHTML=`${logHtml()}<div class="choice-question"><h3>${q.title}</h3><div class="choice-options">${q.options.map(([v,l,s=''])=>`<button type="button" class="choice-option" data-value="${v}"><strong>${l}</strong>${s ? `<span>${s}</span>` : ''}</button>`).join('')}</div></div>`;
+    bindLog();
+    showNew(qs('.choice-question',helperContent));
+    let busy=false;
     qsa('.choice-option',helperContent).forEach(btn=>btn.addEventListener('click',()=>{
+      if(busy) return; busy=true;
+      btn.classList.add('is-picked');
       answers[q.key]=btn.dataset.value;
-      step++;
-      step<questions.length?renderQuestion():renderResult();
+      setTimeout(()=>{
+        step++; animate=true;
+        step<questions.length?renderQuestion():renderResult();
+      },320);
     }));
   }
 
@@ -267,10 +457,14 @@
     progress.style.width='100%';
     const t=chooseResult();
     const special=t.id==='oncology';
-    helperContent.innerHTML=`<div class="choice-result"><span class="eyebrow">${special?T.resultSpecial:T.resultMatch}</span><h3>${t.name}</h3><div class="result-type">${t.typeLabel || ''}</div><div class="result-card"><p>${t.description}</p><div class="result-facts"><span>${t.intensity || ''}</span><span>${t.oilLabel || ''}</span></div></div><p><small>${special?T.resultSpecialNote:T.resultNote}</small></p><div class="choice-result-actions"><button class="button button-book" id="choice-book">${special?T.contactUs:T.requestAppointment}</button><button class="button button-ghost" id="choice-detail">${T.viewTreatment}</button><button class="text-link" id="choice-restart">${T.restart}</button></div></div>`;
-    qs('#choice-book').addEventListener('click',()=>{ if(special) window.open(`https://wa.me/${site.phoneInternational}`,'_blank','noopener'); else openBooking(t.id); });
-    qs('#choice-detail').addEventListener('click',()=>openTreatmentDetail(t.id));
-    qs('#choice-restart').addEventListener('click',resetChoice);
+    const set=(data.imageSets||{})[t.image]||{};
+    const photo=t.image?`<figure class="result-photo"><picture>${set.avif?`<source type="image/avif" srcset="${set.avif}" sizes="(min-width: 900px) 600px, 92vw">`:''}${set.webp?`<source type="image/webp" srcset="${set.webp}" sizes="(min-width: 900px) 600px, 92vw">`:''}<img src="${t.image}" alt="${t.imageAlt||t.name}"></picture></figure>`:'';
+    helperContent.innerHTML=`${logHtml()}<div class="choice-result">${photo}<span class="eyebrow">${special?T.resultSpecial:T.resultMatch}</span><h3>${t.name}</h3><div class="result-type">${t.typeLabel || ''}</div><div class="result-card"><p>${t.description}</p><div class="result-facts"><span>${t.intensity || ''}</span><span>${t.oilLabel || ''}</span></div></div><p><small>${special?T.resultSpecialNote:T.resultNote}</small></p><div class="choice-result-actions"><button class="button button-book" id="choice-book">${special?T.contactUs:T.requestAppointment}</button><button class="button button-ghost" id="choice-detail">${T.viewTreatment}</button><button class="text-link" id="choice-restart">${T.restart}</button></div></div>`;
+    qs('#choice-book').addEventListener('click',()=>{ if(special) window.open(`https://wa.me/${site.phoneInternational}`,'_blank','noopener'); else openBooking(t.id, null, qs('#choice-book')); });
+    qs('#choice-detail').addEventListener('click',()=>openTreatmentDetail(t.id, qs('.result-photo img',helperContent)));
+    qs('#choice-restart').addEventListener('click',()=>{animate=true;resetChoice();});
+    bindLog();
+    showNew(qs('.choice-result',helperContent));
   }
 
   function startChoiceFromHero(value){
@@ -281,6 +475,7 @@
     }else{
       step=0;
     }
+    animate=false;
     renderQuestion();
     qs('#keuzehulp')?.scrollIntoView({behavior:'smooth',block:'start'});
   }

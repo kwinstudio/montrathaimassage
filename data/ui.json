@@ -464,7 +464,8 @@
     "priceHint": "Klik op een prijs en die massage staat meteen klaar in de agenda.",
     "vat": "Btw-id",
     "followOn": "Montra op {name} (opent in een nieuw tabblad)",
-    "followAria": "Volg Montra"
+    "followAria": "Volg Montra",
+    "agendaLoading": "Agenda van Treatwell wordt geladen"
   },
   "en": {
     "htmlLang": "en",
@@ -931,6 +932,7 @@
     "priceHint": "Click a price and that massage is ready in the booking calendar.",
     "vat": "VAT ID",
     "followOn": "Montra on {name} (opens in a new tab)",
-    "followAria": "Follow Montra"
+    "followAria": "Follow Montra",
+    "agendaLoading": "Loading the Treatwell calendar"
   }
 }

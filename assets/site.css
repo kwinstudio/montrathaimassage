@@ -132,7 +132,7 @@ main .ribbon{display:none}
 @keyframes hero-in{from{transform:scale(1.07);opacity:.4}to{transform:none;opacity:1}}
 @keyframes rise{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
 
-/* Motion bij scrollen (alleen met JS en zonder reduced-motion) */
+/* Motion bij scrollen (alleen met JS) */
 .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease) var(--d,0ms),transform .7s var(--ease) var(--d,0ms)}
 .js .reveal.is-in{opacity:1;transform:none}
 .time-blocks li.reveal span{transform-origin:left center}
@@ -502,7 +502,56 @@ a.button{text-decoration:none}
   .treatment-detail-image{height:220px}
   .treatment-detail-copy{padding:24px 16px 28px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition-duration:.001ms!important;animation-duration:.001ms!important}}
+
+/* ---------- Motion (gekozen door Kwin, 29 nov) ----------
+   Bewust ook bij 'minder beweging' aan (keuze Kwin). */
+/* Thaise stofstrook */
+.fabric-strip{height:110px;overflow:hidden;position:relative;background:var(--night)}
+.fabric-strip>div{position:absolute;left:0;right:0;top:-60px;bottom:-60px;background:url(/assets/images/fabric-tile.jpg) center/440px auto repeat;will-change:transform}
+main>.fabric-strip+section{border-top:0}
+/* Afspraakknop keert om bij drukken: goud wordt pruim met gouden letters */
+.button-book:active,.button-book.is-pressed{background:var(--night);color:var(--saffron-soft);box-shadow:0 0 0 1px var(--saffron) inset,0 4px 12px -8px rgba(46,15,45,.5)}
+/* Duur en prijs in het behandelvenster */
+.dur-seg{position:relative;display:grid;grid-template-columns:repeat(var(--n,4),1fr);border:1px solid var(--line);border-radius:var(--r);padding:4px;background:#fff;flex-basis:100%}
+.dur-seg button{position:relative;z-index:1;border:0;background:none;padding:9px 0;border-radius:7px;cursor:pointer;font-weight:600;font-size:.88rem;color:var(--muted)}
+.dur-seg button[aria-checked="true"]{color:#fff}
+.dur-ind{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/var(--n,4));border-radius:7px;background:var(--jade)}
+.detail-prices .dur-seg span,.detail-prices .dur-price span{border:0;padding:0;border-radius:0;font-size:inherit;color:inherit}
+.detail-prices .dur-ind{border-radius:7px}
+.detail-prices .dur-price .dur-amount{font-size:2.2rem;color:var(--ink);display:inline-flex}
+.dur-price{flex-basis:100%;margin-top:14px;display:flex;align-items:baseline;gap:10px}
+.dur-amount{position:relative;display:inline-flex;overflow:hidden;font-size:2.2rem;font-weight:600;font-stretch:88%;letter-spacing:-.03em;line-height:1.05;height:1.05em;font-variant-numeric:tabular-nums}
+.dur-amount .old{position:absolute;left:0;top:0}
+.dur-price small{color:var(--muted);font-size:.9rem}
+/* Massagekeuze als gesprek: beantwoorde vragen blijven staan */
+.choice-log{display:grid;gap:6px;margin-bottom:22px}
+.choice-log:empty{display:none}
+.choice-done{display:flex;justify-content:space-between;gap:16px;align-items:baseline;border:0;border-bottom:1px solid var(--line);background:none;padding:8px 0;text-align:left;cursor:pointer;font-size:.86rem;color:var(--muted)}
+.choice-done b{color:var(--jade);font-weight:600;text-align:right}
+.choice-done:hover span{color:var(--ink)}
+.choice-option.is-picked{border-color:var(--jade);background:var(--jade);color:#fff}
+.choice-option.is-picked span{color:rgba(255,255,255,.8)}
+.result-photo{margin:0}
+.result-photo img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r)}
+/* beweging */
+.hero-bg{transform-origin:65% 40%;animation:hero-in 1.8s var(--ease) both,hero-breathe 10s 1.8s ease-in-out infinite alternate}
+.button-book{transition:background-color .35s var(--ease),color .35s var(--ease),box-shadow .35s var(--ease),transform .18s var(--ease)}
+.button-book:active,.button-book.is-pressed{transform:scale(.97);transition-duration:.12s}
+.dur-ind{transition:transform .4s var(--ease)}
+.dur-seg button{transition:color .3s}
+.dur-amount .new{animation:price-in .45s var(--ease) both}
+.dur-amount .old{animation:price-out .45s var(--ease) both}
+.choice-question.is-new{animation:rise .55s var(--ease) both}
+.choice-option{transition:border-color .15s ease,background .2s ease,color .2s ease}
+.choice-result.is-new .result-photo img{animation:bloom .9s var(--ease) both}
+.choice-result.is-new>:not(.result-photo){animation:rise .6s .25s var(--ease) both}
+@keyframes hero-breathe{from{transform:scale(1)}to{transform:scale(1.06)}}
+@keyframes price-in{from{transform:translateY(60%);opacity:0}to{transform:none;opacity:1}}
+@keyframes price-out{to{transform:translateY(-60%);opacity:0}}
+@keyframes bloom{from{clip-path:inset(40% 40% 40% 40% round 80px);transform:scale(1.08)}to{clip-path:inset(0 0 0 0 round 10px);transform:none}}
+@media(max-width:760px){.fabric-strip{height:72px}.fabric-strip>div{background-size:320px auto}}
+
+
 
 /* ---------- veelgestelde vragen ---------- */
 .faq-section{padding-top:96px;padding-bottom:96px;background:#fff}
@@ -515,3 +564,44 @@ a.button{text-decoration:none}
 .faq-item summary:hover{color:var(--jade)}
 .faq-item p{margin:0 0 22px;max-width:680px;color:var(--muted)}
 @media (max-width:700px){.faq-section{padding-top:64px;padding-bottom:64px}.faq-item summary{font-size:1rem;padding:16px 0}}
+
+/* ---------- Motion ronde 2 (gekozen door Kwin, 29 nov) ---------- */
+/* Laadplaats voor de Treatwell-agenda */
+.book-frame-wrap{position:relative;flex:1;display:flex}
+.book-frame{position:relative}
+.agenda-skel{position:absolute;inset:0;z-index:1;background:#fff;border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:12px;transition:opacity .4s ease}
+.agenda-skel.is-done{opacity:0;pointer-events:none}
+.agenda-skel-mark{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.92rem;margin-bottom:6px}
+.agenda-skel-lotus{width:34px;height:36px;background:url(/assets/images/logo-montra.png) center/contain no-repeat;animation:lotus 2.4s ease-in-out infinite}
+.agenda-skel .bar{display:block;height:12px;width:30%;border-radius:6px;background:#f1eaf0;position:relative;overflow:hidden}
+.agenda-skel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.agenda-skel-grid i{height:42px;border-radius:8px;background:#f1eaf0;position:relative;overflow:hidden}
+.agenda-skel .bar::after,.agenda-skel-grid i::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent);animation:shimmer 1.4s infinite}
+@keyframes shimmer{to{transform:translateX(100%)}}
+@keyframes lotus{50%{transform:scale(1.08);opacity:.7}}
+/* Foto's worden zacht scherp */
+img.is-loading{opacity:0;filter:blur(16px);transform:scale(1.04)}
+img.is-loaded{transition:opacity .6s ease,filter .9s ease,transform .9s var(--ease)}
+/* Vragen die openschuiven */
+.faq-item p{overflow:hidden}
+.faq-item.is-closing summary::after{transform:none}
+/* Plek die even oplicht na een sprong */
+.is-target{animation:target-flash 2s ease-out}
+@keyframes target-flash{0%,30%{background-color:#f3e3ef;box-shadow:inset 4px 0 0 var(--jade)}}
+/* Bovenbalk schuift weg op de telefoon */
+.site-header{transition:transform .35s var(--ease)}
+.site-header.is-hidden{transform:translateY(-100%)}
+/* Foto die meevliegt naar de behandeling */
+.fly-photo{position:fixed;z-index:10;object-fit:cover;border-radius:var(--r);pointer-events:none;margin:0}
+/* Veegstrook behandelingen op de telefoon */
+.swipe-dots{display:none}
+@media(max-width:700px){
+  .treatment-grid-swipe{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:2px 16px 6px;scroll-padding-left:16px;scrollbar-width:none}
+  .treatment-grid-swipe::-webkit-scrollbar{display:none}
+  .treatment-grid-swipe .treatment-card{flex:0 0 80%;display:flex;flex-direction:column;scroll-snap-align:start}
+  .treatment-grid-swipe .treatment-media{aspect-ratio:4/3;height:auto}
+  .treatment-grid-swipe .treatment-body{flex:1}
+  .swipe-dots{display:flex;justify-content:center;gap:6px;margin-top:14px}
+  .swipe-dots i{width:7px;height:7px;border-radius:4px;background:#d9ced6;transition:background .2s,width .25s var(--ease)}
+  .swipe-dots i.on{background:var(--jade);width:18px}
+}
