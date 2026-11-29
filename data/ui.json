@@ -116,7 +116,7 @@
     "fineprint": "Je aanvraag is pas definitief nadat Montra Thai Massage via WhatsApp heeft bevestigd.",
     "bestFor": "Past vooral bij",
     "legalEyebrow": "Informatie",
-    "cancellationHtml": "<section><h3>Afspraak maken</h3><p>Je boekt online via Treatwell. Daar zie je welke tijden vrij zijn en ontvang je de bevestiging van je afspraak. Bellen of een WhatsApp sturen kan ook.</p></section><section><h3>Annuleren</h3><p>Bij annulering minder dan 24 uur voor de afspraak behoudt Montra Thai Massage zich het recht voor om kosten in rekening te brengen.</p><p>Bij te late aankomst kan de behandeling worden ingekort zonder prijsreductie.</p></section>",
+    "cancellationHtml": "<section><h3>Afspraak maken</h3><p>Je boekt online via Treatwell. Daar zie je welke tijden vrij zijn en ontvang je de bevestiging van je afspraak. Een vraag? Stuur gerust een WhatsApp.</p></section><section><h3>Annuleren</h3><p>Bij annulering minder dan 24 uur voor de afspraak behoudt Montra Thai Massage zich het recht voor om kosten in rekening te brengen.</p><p>Bij te late aankomst kan de behandeling worden ingekort zonder prijsreductie.</p></section>",
     "businessHeading": "Bedrijfsgegevens",
     "phone": "Telefoon",
     "email": "E-mail",
@@ -329,10 +329,10 @@
         "slug": "contact",
         "nav": "Contact",
         "title": "Contact & openingstijden | Montra Thai Massage Zoetermeer",
-        "description": "Online boeken, adres, openingstijden, telefoon en WhatsApp van Montra Thai Massage, Stephensonstraat 2D in Zoetermeer.",
+        "description": "Online boeken, adres, openingstijden en WhatsApp van Montra Thai Massage, Stephensonstraat 2D in Zoetermeer.",
         "eyebrow": "Contact & locatie",
         "h1": "Boek je massage in Zoetermeer.",
-        "lead": "Kies hieronder je behandeling en een vrije tijd. Een vraag over je klachten of een cadeaubon? Stuur Ratree een WhatsApp of bel even."
+        "lead": "Kies hieronder je behandeling en een vrije tijd. Een vraag over je klachten of een cadeaubon? Stuur Ratree een WhatsApp."
       }
     },
     "story": {
@@ -410,7 +410,7 @@
         ],
         [
           "Hoe maak ik een afspraak?",
-          "Online via Treatwell: kies je behandeling, dag en een vrije tijd, en je afspraak staat vast. Je vindt de agenda op de contactpagina en achter elke knop “Afspraak maken”. Bellen of WhatsAppen op {phone} kan ook."
+          "Online via Treatwell: kies je behandeling, dag en een vrije tijd, en je afspraak staat vast. Je vindt de agenda op de contactpagina en achter elke knop “Afspraak maken”. Een vraag stellen kan via WhatsApp."
         ],
         [
           "Waar zit Montra Thai Massage?",
@@ -418,7 +418,7 @@
         ],
         [
           "Wanneer is de salon open?",
-          "{hours}. Kom niet zonder afspraak: boek eerst online of bel even."
+          "{hours}. Kom niet zonder afspraak: boek eerst online."
         ],
         [
           "Welke massage kies ik bij vaste schouders of rugklachten?",
@@ -562,7 +562,7 @@
     "fineprint": "Your request is only final once Montra Thai Massage has confirmed it via WhatsApp.",
     "bestFor": "Best suited for",
     "legalEyebrow": "Information",
-    "cancellationHtml": "<section><h3>Booking</h3><p>You book online through Treatwell. It shows which times are free and sends you the confirmation of your appointment. You can also call or send a WhatsApp.</p></section><section><h3>Cancellations</h3><p>If you cancel less than 24 hours before your appointment, Montra Thai Massage reserves the right to charge a fee.</p><p>If you arrive late, the treatment may be shortened without a reduction in price.</p></section>",
+    "cancellationHtml": "<section><h3>Booking</h3><p>You book online through Treatwell. It shows which times are free and sends you the confirmation of your appointment. Questions? Just send a WhatsApp.</p></section><section><h3>Cancellations</h3><p>If you cancel less than 24 hours before your appointment, Montra Thai Massage reserves the right to charge a fee.</p><p>If you arrive late, the treatment may be shortened without a reduction in price.</p></section>",
     "businessHeading": "Company details",
     "phone": "Phone",
     "email": "Email",
@@ -775,10 +775,10 @@
         "slug": "contact",
         "nav": "Contact",
         "title": "Contact & opening hours | Montra Thai Massage Zoetermeer",
-        "description": "Book online, plus address, opening hours, phone and WhatsApp for Montra Thai Massage, Stephensonstraat 2D in Zoetermeer.",
+        "description": "Book online, plus address, opening hours and WhatsApp for Montra Thai Massage, Stephensonstraat 2D in Zoetermeer.",
         "eyebrow": "Contact & location",
         "h1": "Book your massage in Zoetermeer.",
-        "lead": "Pick your treatment and a free time below. A question about your complaints or a gift voucher? Send Ratree a WhatsApp or give us a call."
+        "lead": "Pick your treatment and a free time below. A question about your complaints or a gift voucher? Send Ratree a WhatsApp."
       }
     },
     "story": {
@@ -856,7 +856,7 @@
         ],
         [
           "How do I book?",
-          "Online through Treatwell: pick your treatment, day and a free time, and your appointment is set. The calendar is on the contact page and behind every “Book now” button. You can also call or WhatsApp {phone}."
+          "Online through Treatwell: pick your treatment, day and a free time, and your appointment is set. The calendar is on the contact page and behind every “Book now” button. Questions are welcome on WhatsApp."
         ],
         [
           "Where is Montra Thai Massage?",
@@ -864,7 +864,7 @@
         ],
         [
           "When is the salon open?",
-          "{hours}. Please do not walk in without an appointment; book online first or give us a call."
+          "{hours}. Please do not walk in without an appointment; book online first."
         ],
         [
           "Which massage should I pick for stiff shoulders or back pain?",
