@@ -111,19 +111,33 @@
   const TW = site.treatwell || {};
   const bookModal = qs('#book-modal');
   const twSrc = (campaign) => `${TW.widgetUrl}?utm_source=widget&utm_medium=partners&utm_campaign=${campaign}`;
-  function openBooking(){
+  // Met behandeling: Treatwell opent die behandeling. Met behandeling + duur: die staat direct in het winkelmandje.
+  function twUrl(id, minutes, campaign = 'website_booknow'){
+    const tr = activeTreatments.find(x => x.id === id);
+    if (!tr?.treatwellId) return twSrc(campaign);
+    const d = minutes && (tr.durations || []).find(x => x.minutes === Number(minutes));
+    if (d?.treatwellOption) return `https://widget.treatwell.nl/availability?venueId=${TW.venueId}&proposedServices=${encodeURIComponent(JSON.stringify([{menuItemId: tr.treatwellId, optionIds: [d.treatwellOption]}]))}`;
+    return `${twSrc(campaign)}#serviceDetails=${tr.treatwellId}`;
+  }
+  function openBooking(id, minutes){
     const inline = qs('[data-book-inline]');
-    if (inline) { inline.scrollIntoView({behavior: 'smooth', block: 'start'}); return; }
+    if (inline) {
+      const f = qs('iframe', inline);
+      if (f && id) f.src = twUrl(id, minutes, 'website_embed');
+      inline.scrollIntoView({behavior: 'smooth', block: 'start'});
+      return;
+    }
     if (!bookModal) { window.location.href = TW.bookingUrl; return; }
     const frame = qs('#book-frame', bookModal);
-    if (!frame.getAttribute('src')) frame.src = twSrc('website_booknow');
+    const src = twUrl(id, minutes);
+    if (frame.dataset.src !== src) { frame.src = src; frame.dataset.src = src; }
     bookModal.showModal();
     document.body.classList.add('modal-open');
   }
   qsa('.js-book').forEach(el => el.addEventListener('click', e => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; // nieuw tabblad mag gewoon
     e.preventDefault();
-    openBooking();
+    openBooking(el.dataset.treatment, el.dataset.minutes);
   }));
 
   // Contactpagina: de agenda staat in de pagina. Maakt het Treatwell-script geen iframe, dan zetten we hem er zelf in.
@@ -151,8 +165,9 @@
     qs('#treatment-detail-best').textContent = t.bestFor || '';
     qs('#treatment-detail-facts').innerHTML = `<span><b>${T.intensity}</b>${t.intensity || T.tailored}</span><span><b>${T.oil}</b>${t.oilLabel || T.onRequest}</span>`;
     qs('#treatment-detail-prices').innerHTML = t.durations?.length
-      ? t.durations.map(d => `<span><b>${d.minutes} min</b>${euro(d.price)}</span>`).join('')
+      ? t.durations.map(d => `<button type="button" class="detail-price js-detail-book" data-treatment="${t.id}" data-minutes="${d.minutes}"><b>${d.minutes} min</b>${euro(d.price)}</button>`).join('')
       : `<span><b>${T.durationPrice}</b>${T.onRequest}</span>`;
+    qsa('.js-detail-book').forEach(btn => btn.addEventListener('click', () => { treatmentModal.close(); openBooking(btn.dataset.treatment, btn.dataset.minutes); }));
     const book = qs('#treatment-detail-book');
     book.dataset.treatment = t.id;
     treatmentModal.showModal();
@@ -161,8 +176,9 @@
 
   qsa('.js-treatment-detail').forEach(btn => btn.addEventListener('click', () => openTreatmentDetail(btn.dataset.treatment)));
   qs('#treatment-detail-book')?.addEventListener('click', (e) => {
+    const id = e.currentTarget.dataset.treatment;
     treatmentModal.close();
-    openBooking();
+    openBooking(id);
   });
 
   qsa('[data-legal]').forEach(btn => btn.addEventListener('click', () => {
@@ -255,7 +271,7 @@
     const t=chooseResult();
     const special=t.id==='oncology';
     helperContent.innerHTML=`<div class="choice-result"><span class="eyebrow">${special?T.resultSpecial:T.resultMatch}</span><h3>${t.name}</h3><div class="result-type">${t.typeLabel || ''}</div><div class="result-card"><p>${t.description}</p><div class="result-facts"><span>${t.intensity || ''}</span><span>${t.oilLabel || ''}</span></div></div><p><small>${special?T.resultSpecialNote:T.resultNote}</small></p><div class="choice-result-actions"><button class="button button-book" id="choice-book">${special?T.contactUs:T.requestAppointment}</button><button class="button button-ghost" id="choice-detail">${T.viewTreatment}</button><button class="text-link" id="choice-restart">${T.restart}</button></div></div>`;
-    qs('#choice-book').addEventListener('click',()=>{ if(special) window.open(`https://wa.me/${site.phoneInternational}`,'_blank','noopener'); else openBooking(); });
+    qs('#choice-book').addEventListener('click',()=>{ if(special) window.open(`https://wa.me/${site.phoneInternational}`,'_blank','noopener'); else openBooking(t.id); });
     qs('#choice-detail').addEventListener('click',()=>openTreatmentDetail(t.id));
     qs('#choice-restart').addEventListener('click',resetChoice);
   }

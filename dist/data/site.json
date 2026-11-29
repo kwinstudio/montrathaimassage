@@ -140,6 +140,7 @@
   ],
   "treatwell": {
     "bookingUrl": "https://trea.tw/UwpEyFs9DgBiqKqP5",
-    "widgetUrl": "https://widget.treatwell.nl/salon/549599/menu/"
+    "widgetUrl": "https://widget.treatwell.nl/salon/549599/menu/",
+    "venueId": "549599"
   }
 }
