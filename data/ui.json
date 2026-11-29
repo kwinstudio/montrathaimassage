@@ -285,13 +285,13 @@
         "slug": "",
         "nav": "Home",
         "title": "Thaise massage Zoetermeer | Montra Thai Massage",
-        "description": "Thaise massage in Zoetermeer bij Ratree: Thais, aromatherapie, sport, deep tissue en meer. Vanaf €35 voor 30 minuten. Online boeken via Treatwell."
+        "description": "Thaise massage in Zoetermeer bij Ratree: Thais, aromatherapie, sport, deep tissue en meer. Een Thaise massage van 60 minuten kost €65. Online boeken via Treatwell."
       },
       "treatments": {
         "slug": "behandelingen",
         "nav": "Behandelingen",
         "title": "Behandelingen | Montra Thai Massage Zoetermeer",
-        "description": "Massages in Zoetermeer: Thaise massage, aromatherapie, ontspanning, sport, deep tissue, rug/schouder/nek, reuma, zwangerschap en oncologie. Vanaf €35 voor 30 minuten.",
+        "description": "Massages in Zoetermeer: Thaise massage, aromatherapie, ontspanning, sport, deep tissue, rug/schouder/nek, reuma, zwangerschap en oncologie. Prijzen per massage en duur, online te boeken via Treatwell.",
         "eyebrow": "Behandelingen",
         "h1": "Negen behandelingen. Elk met een ander doel.",
         "lead": "Van rustig tot stevig. Per massage lees je wat er gebeurt, voor wie hij bedoeld is en wat hij kost."
@@ -309,7 +309,7 @@
         "slug": "prijzen",
         "nav": "Prijzen",
         "title": "Prijzen Thaise massage Zoetermeer | Montra Thai Massage",
-        "description": "Prijzen massage in Zoetermeer: 30 minuten vanaf €35, 60 minuten €65 of €70, 90 minuten vanaf €90, 120 minuten vanaf €120. Inclusief btw. Cadeaubon op aanvraag.",
+        "description": "Prijzen massage in Zoetermeer per behandeling en duur, bijvoorbeeld Thaise massage 60 minuten €65. Inclusief btw, online boeken via Treatwell. Cadeaubon op aanvraag.",
         "eyebrow": "Prijzen",
         "h1": "Alle prijzen op een rij.",
         "lead": "Alle tarieven zijn inclusief btw. Iemand verrassen? Er zijn ook cadeaubonnen."
@@ -389,8 +389,8 @@
         "finder": "Twijfel je? Vijf vragen en je weet het."
       },
       "prices": {
-        "title": "Je betaalt per tijdsblok.",
-        "text": "Dit zijn de laagste prijzen per duur. Per massage scheelt het een paar euro; alles staat op de prijzenpagina.",
+        "title": "Wat kost een massage?",
+        "text": "De prijs hangt af van de massage en hoe lang hij duurt. Tik op een prijs en die massage staat meteen klaar op Treatwell.",
         "min": "min",
         "all": "Alle prijzen"
       },
@@ -757,13 +757,13 @@
         "slug": "",
         "nav": "Home",
         "title": "Thai Massage Zoetermeer | Montra Thai Massage",
-        "description": "Thai massage in Zoetermeer with Ratree: Thai, aromatherapy, sports, deep tissue and more. From €35 for 30 minutes. Book online through Treatwell."
+        "description": "Thai massage in Zoetermeer with Ratree: Thai, aromatherapy, sports, deep tissue and more. A 60-minute Thai massage costs €65. Book online through Treatwell."
       },
       "treatments": {
         "slug": "treatments",
         "nav": "Treatments",
         "title": "Treatments | Montra Thai Massage Zoetermeer",
-        "description": "Massages in Zoetermeer: Thai, aromatherapy, relaxation, sports, deep tissue, back/shoulder/neck, rheumatism, pregnancy and oncology. From €35 for 30 minutes.",
+        "description": "Massages in Zoetermeer: Thai, aromatherapy, relaxation, sports, deep tissue, back/shoulder/neck, rheumatism, pregnancy and oncology. Prices per massage and duration, bookable online through Treatwell.",
         "eyebrow": "Treatments",
         "h1": "Nine treatments. Each with its own purpose.",
         "lead": "From calm to firm. For each massage you can read what happens, who it is for and what it costs."
@@ -781,7 +781,7 @@
         "slug": "prices",
         "nav": "Prices",
         "title": "Thai massage prices Zoetermeer | Montra Thai Massage",
-        "description": "Massage prices in Zoetermeer: 30 minutes from €35, 60 minutes €65 or €70, 90 minutes from €90, 120 minutes from €120. VAT included. Gift vouchers on request.",
+        "description": "Massage prices in Zoetermeer per treatment and duration, for example a 60-minute Thai massage €65. VAT included, book online through Treatwell. Gift vouchers on request.",
         "eyebrow": "Prices",
         "h1": "All prices in one list.",
         "lead": "All rates include VAT. Want to surprise someone? Gift vouchers are available too."
@@ -861,8 +861,8 @@
         "finder": "Not sure? Five questions and you'll know."
       },
       "prices": {
-        "title": "You pay per time slot.",
-        "text": "These are the lowest prices per duration. Each massage differs by a few euros; the full list is on the prices page.",
+        "title": "What does a massage cost?",
+        "text": "The price depends on the massage and how long it lasts. Tap a price and that massage is ready for you on Treatwell.",
         "min": "min",
         "all": "All prices"
       },
