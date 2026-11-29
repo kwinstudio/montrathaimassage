@@ -307,7 +307,7 @@ function render(lang, key){
     </section>`;
   };
 
-  const restGallery = () => `<div class="rest-strip section-pad tone-5" aria-hidden="true">${[0, 2, 5].map(i => site.gallery[i]).filter(Boolean).map(g => pic(g.src, {sizes: '(min-width: 900px) 400px, 33vw'})).join('')}</div>`;
+  const restGallery = () => `<div class="rest-strip section-pad tone-5" aria-hidden="true">${[0, 2, 3].map(i => site.gallery[i]).filter(Boolean).map(g => pic(g.src, {sizes: '(min-width: 900px) 400px, 33vw'})).join('')}</div>`;
 
   const shortHours = site.openingHours.filter(h => h.open).map(h => `<li><span>${esc(t.days[h.dayIndex] || h.day)}</span><span>${esc(h.from)}–${esc(h.to)}</span></li>`).join('');
   const bookingBand = () => `
