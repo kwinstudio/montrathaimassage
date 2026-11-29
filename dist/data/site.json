@@ -134,6 +134,16 @@
       "kind": "whatsapp"
     },
     {
+      "label": "Instagram",
+      "url": "https://www.instagram.com/montra_thai_massage/",
+      "kind": "instagram"
+    },
+    {
+      "label": "Facebook",
+      "url": "https://www.facebook.com/profile.php?id=61572585842985",
+      "kind": "facebook"
+    },
+    {
       "label": "Google",
       "url": "https://www.google.com/maps/search/?api=1&query=Montra+Thai+Massage+Stephensonstraat+2D+Zoetermeer&query_place_id=ChIJT42taffPxUcRsH1gfRQK1To",
       "kind": "google"

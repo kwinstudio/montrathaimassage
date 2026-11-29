@@ -366,7 +366,13 @@ function render(lang, key){
       <div class="faq-list">${faqItems.map(([q, a]) => `<details class="faq-item"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
     </section>` : '';
   const openingRows = site.openingHours.map(h => `<div class="hours-row"><span>${esc(t.days[h.dayIndex] || h.day)}</span><strong>${h.open ? `${esc(h.from)}–${esc(h.to)}` : esc(t.closed)}</strong></div>`).join('');
-  const socialLinks = (site.socials || []).filter(s => s.url).map(s => `<a class="social-link social-${esc(s.kind || 'link')}" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)} <span aria-hidden="true">↗</span></a>`).join('');
+  const SOCIAL_ICONS = {
+    instagram: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg>',
+    facebook: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M13.6 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21h3.1z" fill="currentColor"/></svg>'
+  };
+  const followLinks = (site.socials || []).filter(s => s.url && SOCIAL_ICONS[s.kind]);
+  const socialIcons = (cls) => followLinks.length ? `<div class="${cls}" role="group" aria-label="${esc(t.followAria)}">${followLinks.map(s => `<a class="social-icon social-${esc(s.kind)}" href="${esc(s.url)}" target="_blank" rel="noopener" aria-label="${esc(fill(t.followOn, {name: s.label}))}">${SOCIAL_ICONS[s.kind]}</a>`).join('')}</div>` : '';
+  const socialLinks = (site.socials || []).filter(s => s.url).map(s => `<a class="social-link social-${esc(s.kind || 'link')}" href="${esc(s.url)}" target="_blank" rel="noopener">${SOCIAL_ICONS[s.kind] || ''}${esc(s.label)} <span aria-hidden="true">↗</span></a>`).join('');
   const tw = site.treatwell;
   const bookSection = () => `
     <section class="book-section section-pad section-tight-top" id="${lang === 'nl' ? 'boeken' : 'book'}" data-book-inline>
@@ -437,7 +443,7 @@ function render(lang, key){
     address: {'@type': 'PostalAddress', streetAddress, postalCode: (postalCity.match(/\d{4}\s?[A-Z]{2}/) || ['2723 RN'])[0], addressLocality: 'Zoetermeer', addressRegion: 'Zuid-Holland', addressCountry: 'NL'},
     areaServed: {'@type': 'City', name: 'Zoetermeer'},
     hasMap: site.reviews.googleMapsUrl,
-    sameAs: [site.reviews.googleMapsUrl, site.treatwell.bookingUrl],
+    sameAs: [site.reviews.googleMapsUrl, site.treatwell.bookingUrl, ...followLinks.map(s => s.url)],
     knowsAbout: ['Thaise massage', 'Thai massage', ...treatments.map(tr => tr.name)],
     employee: {'@type': 'Person', name: 'Ratree', jobTitle: lang === 'nl' ? 'Masseuse' : 'Massage therapist', worksFor: {'@id': bizId}},
     identifier: {'@type': 'PropertyValue', propertyID: 'KvK', value: site.kvk},
@@ -527,7 +533,7 @@ function render(lang, key){
   </main>
 
   <div class="ribbon ribbon-footer" aria-hidden="true"></div>
-  <footer class="site-footer section-pad"><div class="footer-brand"><div><strong>Montra Thai Massage</strong><p>${esc(site.address)}<br>${esc(t.kvk)} ${esc(site.kvk)}${site.vatId ? ` · ${esc(t.vat)} ${esc(site.vatId)}` : ''} · <a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p></div></div><nav class="footer-nav" aria-label="${esc(t.footerNavAria)}">${PAGE_KEYS.map(k => navLink(k)).join('')}</nav><div class="footer-links">${Object.entries(t.legalTitles).map(([k, v]) => `<a href="${legalHref(k)}">${esc(v)}</a>`).join('')}</div><div class="footer-bottom"><span>© 2026 Montra Thai Massage</span><span>${esc(site.noEroticText)}</span></div></footer>
+  <footer class="site-footer section-pad"><div class="footer-brand"><div><strong>Montra Thai Massage</strong><p>${esc(site.address)}<br>${esc(t.kvk)} ${esc(site.kvk)}${site.vatId ? ` · ${esc(t.vat)} ${esc(site.vatId)}` : ''} · <a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p></div>${socialIcons('footer-follow')}</div><nav class="footer-nav" aria-label="${esc(t.footerNavAria)}">${PAGE_KEYS.map(k => navLink(k)).join('')}</nav><div class="footer-links">${Object.entries(t.legalTitles).map(([k, v]) => `<a href="${legalHref(k)}">${esc(v)}</a>`).join('')}</div><div class="footer-bottom"><span>© 2026 Montra Thai Massage</span><span>${esc(site.noEroticText)}</span></div></footer>
 
   <div class="mobile-sticky"><a class="button button-book js-book" href="${esc(site.treatwell.bookingUrl)}" target="_blank" rel="noopener">${esc(t.book)} ${ARROW}</a><small><span class="stars" aria-hidden="true">★★★★★</span> ${esc(proof)}</small></div>
 
