@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Bewegende hero-tekst · Montra</title>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-stretch:85% 100%;font-display:swap;src:url(/assets/fonts/instrument-sans-latin.woff2) format('woff2')}
+:root{
+  --ink:#24161f;--muted:#6a5b66;--line:rgba(36,22,31,.12);
+  --plum:#7a2468;--night:#2e0f2d;--tint:#faf5f9;
+  --gold:#d9a334;--gold-soft:#f0cf7f;
+  --r:10px;--ease:cubic-bezier(.2,.7,.2,1);
+  --sans:"Instrument Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+h1,h2{font-weight:600;font-stretch:88%;letter-spacing:-.025em;margin:0}
+h1{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1}
+h2{font-size:clamp(1.4rem,2.6vw,1.9rem);line-height:1.1}
+:focus-visible{outline:2px solid var(--plum);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+
+.top{border-bottom:1px solid var(--line);padding:12px 0;position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);z-index:30}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top-brand{display:flex;align-items:center;gap:10px;font-weight:700}
+.top-brand img{width:32px;height:auto}
+.top-brand small{font-weight:500;color:var(--muted)}
+.lang{display:flex;border:1px solid var(--line);border-radius:8px;padding:3px}
+.lang button{border:0;background:none;padding:6px 12px;border-radius:6px;font-weight:700;font-size:.82rem;cursor:pointer;color:var(--muted)}
+.lang button[aria-pressed="true"]{background:var(--plum);color:#fff}
+
+.intro{padding:44px 0 20px}
+.intro p{max-width:660px;color:var(--muted);margin:12px 0 0}
+
+.idea{border-top:1px solid var(--line);padding:40px 0}
+.idea-head{display:grid;grid-template-columns:1fr auto;gap:14px 28px;align-items:start;margin-bottom:20px}
+.idea-head p{margin:8px 0 0;color:var(--muted);max-width:640px}
+.pick-btn{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px 9px 10px;font-weight:700;font-size:.88rem;cursor:pointer;white-space:nowrap}
+.pick-btn i{width:20px;height:20px;border-radius:50%;border:2px solid #cbbfc8;display:inline-block;position:relative;transition:border-color .2s}
+.pick-btn[aria-pressed="true"]{border-color:var(--plum);color:var(--plum);background:var(--tint)}
+.pick-btn[aria-pressed="true"] i{border-color:var(--plum)}
+.pick-btn[aria-pressed="true"] i::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--plum)}
+.replay{border:0;background:none;color:var(--plum);font-weight:700;font-size:.86rem;cursor:pointer;text-decoration:underline;text-underline-offset:4px;padding:0;margin-top:12px}
+
+/* Mini-hero: dezelfde foto, kleuren en letters als de echte site */
+.hero{position:relative;border-radius:var(--r);overflow:hidden;background:var(--night);color:#fff;min-height:360px;display:flex;align-items:center}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 30%}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(46,12,44,.92) 0%,rgba(46,12,44,.72) 42%,rgba(46,12,44,0) 70%)}
+.hero .copy{position:relative;padding:44px;max-width:620px}
+.hero h1{margin-bottom:18px}
+.hero .sub{font-size:1.22rem;line-height:1.45;color:rgba(255,255,255,.9);min-height:2.9em;margin:0}
+
+/* 1. Typemachine */
+.tw-word{color:var(--gold-soft);position:relative}
+.tw-word::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--gold);border-radius:2px}
+.caret{display:inline-block;width:2px;height:1.05em;background:var(--gold-soft);margin-left:2px;vertical-align:-.15em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* 2. Wisselend woord dat zacht omhoog schuift */
+.swap{display:inline-grid;vertical-align:bottom;overflow:hidden;padding-bottom:8px;margin-bottom:-8px;position:relative}
+.swap span{grid-area:1/1;justify-self:start;color:var(--gold-soft);white-space:nowrap}
+.swap span.in{animation:swap-in .7s var(--ease) both}
+.swap span.out{animation:swap-out .7s var(--ease) both}
+.swap .bar{grid-area:1/1;align-self:end;height:2px;background:var(--gold);border-radius:2px;margin-bottom:-7px;transition:width .6s var(--ease);justify-self:start}
+@keyframes swap-in{from{transform:translateY(100%);opacity:0}to{transform:none;opacity:1}}
+@keyframes swap-out{to{transform:translateY(-100%);opacity:0}}
+
+/* 3. Woord voor woord, rustig inademend */
+.breathe .w{display:inline-block;opacity:0;filter:blur(6px);transform:translateY(8px);animation:word-in .9s var(--ease) forwards;animation-delay:calc(var(--i) * 110ms + 200ms)}
+@keyframes word-in{to{opacity:1;filter:none;transform:none}}
+
+/* 4. Gouden lijn die van zin naar zin loopt */
+.glide{position:relative}
+.glide .hl{transition:color .5s ease}
+.glide .hl.on{color:var(--gold-soft)}
+.glide .line{position:absolute;left:0;top:0;width:0;height:2px;background:var(--gold);border-radius:2px;transition:left .7s var(--ease),top .7s var(--ease),width .7s var(--ease);pointer-events:none}
+
+.choice{border-top:1px solid var(--line);padding:40px 0 70px}
+.choice p{color:var(--muted);margin:8px 0 18px}
+.choice output{display:block;background:var(--tint);border-left:3px solid var(--plum);padding:12px 14px;font-weight:600;margin-bottom:16px}
+.copy-btn{border:0;background:var(--gold);color:var(--night);font-weight:700;padding:13px 20px;border-radius:var(--r);cursor:pointer}
+.copied{margin-left:12px;color:var(--plum);font-weight:600;font-size:.9rem;opacity:0;transition:opacity .3s}
+.copied.show{opacity:1}
+
+@media(max-width:700px){
+  .idea-head{grid-template-columns:1fr}
+  .pick-btn{justify-self:start}
+  .hero{min-height:420px;align-items:flex-end}
+  .hero img{object-position:58% 20%}
+  .hero .shade{background:linear-gradient(0deg,rgba(46,12,44,.95) 0%,rgba(46,12,44,.75) 55%,rgba(46,12,44,.15) 85%)}
+  .hero .copy{padding:26px 18px}
+  .hero h1{font-size:2.3rem}
+  .hero .sub{font-size:1.05rem}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="top-brand"><img src="/assets/images/logo-montra.png" alt=""><span>Montra <small>· bewegende tekst</small></span></div>
+  <div class="lang" role="group" aria-label="Taal"><button type="button" data-lang="nl" aria-pressed="true">NL</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+</div></header>
+
+<main class="wrap">
+  <section class="intro">
+    <h1 data-t="introTitle">Welke beweging past bij de hero?</h1>
+    <p data-t="introText">Op de oude site typte de zin onder de titel zichzelf. Hieronder vier manieren om de tekst onder de titel te laten bewegen, met de echte foto en teksten van de site. Kies er één (of geen) en kopieer je keuze onderaan. Dit staat nog niet op de echte site.</p>
+  </section>
+
+  <section class="idea" data-v="type">
+    <div class="idea-head"><div><h2 data-t="v1t">1. Typemachine, zoals op de oude site</h2><p data-t="v1p">De zin typt zichzelf, wist het laatste stuk weer en typt een nieuwe reden. Met een gouden streepje onder het woord dat wisselt.</p></div><button class="pick-btn" type="button" aria-pressed="false"><i></i><span data-t="pick">Deze kies ik</span></button></div>
+    <div class="hero"><img src="/assets/images/hero-ratree.jpg" alt=""><div class="shade"></div><div class="copy"><h1 data-t="title">Thaise massage in Zoetermeer, bij Ratree</h1><p class="sub"><span data-t="typeLead">Massages voor</span> <span class="tw-word" id="tw"></span><span class="caret"></span></p></div></div>
+  </section>
+
+  <section class="idea" data-v="swap">
+    <div class="idea-head"><div><h2 data-t="v2t">2. Eén woord dat zacht wisselt</h2><p data-t="v2p">De zin blijft staan, alleen het laatste stuk schuift rustig omhoog en maakt plaats voor het volgende. Het gouden streepje groeit of krimpt mee. Rustiger dan typen, en de zin is altijd heel te lezen.</p></div><button class="pick-btn" type="button" aria-pressed="false"><i></i><span data-t="pick">Deze kies ik</span></button></div>
+    <div class="hero"><img src="/assets/images/hero-ratree.jpg" alt=""><div class="shade"></div><div class="copy"><h1 data-t="title">Thaise massage in Zoetermeer, bij Ratree</h1><p class="sub"><span data-t="swapLead">Een massage voor</span> <span class="swap" id="swap"><span class="bar"></span></span></p></div></div>
+  </section>
+
+  <section class="idea" data-v="breathe">
+    <div class="idea-head"><div><h2 data-t="v3t">3. Woord voor woord, als een rustige ademhaling</h2><p data-t="v3p">De bestaande zin verschijnt één keer, woord voor woord, van wazig naar scherp. Daarna staat hij stil. Het meest ingetogen van de vier.</p></div><button class="pick-btn" type="button" aria-pressed="false"><i></i><span data-t="pick">Deze kies ik</span></button></div>
+    <div class="hero"><img src="/assets/images/hero-ratree.jpg" alt=""><div class="shade"></div><div class="copy"><h1 data-t="title">Thaise massage in Zoetermeer, bij Ratree</h1><p class="sub breathe" id="breathe"></p></div></div>
+    <button class="replay" type="button" id="breathe-replay" data-t="replay">Nog een keer afspelen</button>
+  </section>
+
+  <section class="idea" data-v="glide">
+    <div class="idea-head"><div><h2 data-t="v4t">4. Gouden lijn die meeloopt</h2><p data-t="v4p">De bestaande zin staat stil. Een gouden lijn wandelt rustig van “vaste schouders” naar “een zware week” naar “even niks hoeven”, en dat stukje licht even goud op.</p></div><button class="pick-btn" type="button" aria-pressed="false"><i></i><span data-t="pick">Deze kies ik</span></button></div>
+    <div class="hero"><img src="/assets/images/hero-ratree.jpg" alt=""><div class="shade"></div><div class="copy"><h1 data-t="title">Thaise massage in Zoetermeer, bij Ratree</h1><p class="sub glide" id="glide"></p></div></div>
+  </section>
+
+  <section class="choice">
+    <h2 data-t="choiceTitle">Jouw keuze</h2>
+    <p data-t="choiceText">Druk bij één voorbeeld op “Deze kies ik”, kopieer en plak het in de chat.</p>
+    <output id="out" data-t="none">Nog niets gekozen</output>
+    <button class="copy-btn" type="button" id="copy" data-t="copy">Kopieer mijn keuze</button><span class="copied" id="copied" data-t="copied">Gekopieerd, plak het in de chat</span>
+  </section>
+</main>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const T = {
+    nl: {
+      title: 'Thaise massage in Zoetermeer, bij Ratree',
+      typeLead: 'Massages voor', typeWords: ['diepe ontspanning', 'vaste schouders', 'een zware week', 'spieren na het sporten', 'even niks hoeven'],
+      swapLead: 'Een massage voor', swapWords: ['vaste schouders', 'een zware week', 'pijnlijke spieren', 'diepe ontspanning', 'even niks hoeven'],
+      lead: 'Vaste schouders, een zware week of gewoon even niks hoeven. Met olie of zonder, zacht of stevig, van 30 tot 120 minuten.',
+      marks: ['Vaste schouders', 'een zware week', 'even niks hoeven'],
+      names: {type: 'Typemachine', swap: 'Eén woord dat zacht wisselt', breathe: 'Woord voor woord', glide: 'Gouden lijn die meeloopt'}
+    },
+    en: {
+      title: 'Thai massage in Zoetermeer, with Ratree',
+      typeLead: 'Massage for', typeWords: ['deep relaxation', 'stiff shoulders', 'a long week', 'muscles after sport', 'doing nothing for an hour'],
+      swapLead: 'A massage for', swapWords: ['stiff shoulders', 'a long week', 'sore muscles', 'deep relaxation', 'an hour of nothing'],
+      lead: 'Stiff shoulders, a long week, or just an hour of doing nothing. With oil or without, gentle or firm, from 30 to 120 minutes.',
+      marks: ['Stiff shoulders', 'a long week', 'an hour of doing nothing'],
+      names: {type: 'Typewriter', swap: 'One word that gently changes', breathe: 'Word by word', glide: 'Golden line that moves along'}
+    }
+  };
+  // Uitleg op de pagina zelf blijft Nederlands (voor Kwin); alleen de hero-teksten wisselen van taal.
+  let lang = 'nl', timers = [];
+  const later = (fn, ms) => { const id = setTimeout(fn, ms); timers.push(id); return id; };
+  const clearAll = () => { timers.forEach(clearTimeout); timers = []; };
+
+  function setHeroTexts(){
+    const t = T[lang];
+    $$('[data-t="title"]').forEach(e => e.textContent = t.title);
+    $('[data-t="typeLead"]').textContent = t.typeLead;
+    $('[data-t="swapLead"]').textContent = t.swapLead;
+  }
+
+  // 1. Typemachine
+  function typewriter(){
+    const el = $('#tw'), words = T[lang].typeWords;
+    let w = 0, i = 0, deleting = false;
+    el.textContent = '';
+    const step = () => {
+      const word = words[w];
+      if (!deleting) {
+        el.textContent = word.slice(0, ++i);
+        if (i === word.length) { deleting = true; return later(step, 2200); }
+        return later(step, 75 + Math.random() * 50);
+      }
+      el.textContent = word.slice(0, --i);
+      if (i === 0) { deleting = false; w = (w + 1) % words.length; return later(step, 380); }
+      later(step, 38);
+    };
+    later(step, 600);
+  }
+
+  // 2. Wisselend woord
+  function swapper(){
+    const box = $('#swap'), bar = $('.bar', box), words = T[lang].swapWords;
+    $$('span:not(.bar)', box).forEach(s => s.remove());
+    let w = 0;
+    const measure = s => s.getBoundingClientRect().width;
+    const first = document.createElement('span');
+    first.textContent = words[0]; box.appendChild(first);
+    bar.style.width = measure(first) + 'px';
+    const next = () => {
+      const old = $('span:not(.bar):not(.out)', box);
+      w = (w + 1) % words.length;
+      const s = document.createElement('span'); s.textContent = words[w]; s.className = 'in';
+      box.appendChild(s);
+      old.className = 'out';
+      bar.style.width = measure(s) + 'px';
+      later(() => old.remove(), 750);
+      later(next, 2800);
+    };
+    later(next, 2600);
+  }
+
+  // 3. Woord voor woord
+  function breathe(){
+    const el = $('#breathe');
+    el.innerHTML = T[lang].lead.split(' ').map((w, i) => `<span class="w" style="--i:${i}">${w}</span>`).join(' ');
+  }
+
+  // 4. Gouden lijn
+  function glide(){
+    const el = $('#glide'), t = T[lang];
+    let html = t.lead;
+    t.marks.forEach((m, i) => { html = html.replace(m, `<span class="hl" data-i="${i}">${m}</span>`); });
+    el.innerHTML = html + '<span class="line" aria-hidden="true"></span>';
+    const line = $('.line', el), hls = $$('.hl', el);
+    let k = 0;
+    const place = () => {
+      const hl = hls[k], pr = el.getBoundingClientRect();
+      // Een stukje kan over twee regels lopen: neem dan de laatste regel.
+      const rects = hl.getClientRects(), r = rects[rects.length - 1];
+      hls.forEach(h => h.classList.toggle('on', h === hl));
+      Object.assign(line.style, {left: (r.left - pr.left) + 'px', top: (r.bottom - pr.top + 2) + 'px', width: r.width + 'px'});
+      k = (k + 1) % hls.length;
+      later(place, 2600);
+    };
+    later(place, 500);
+  }
+
+  function startAll(){ clearAll(); setHeroTexts(); typewriter(); swapper(); breathe(); glide(); }
+
+  $$('.lang button').forEach(b => b.addEventListener('click', () => {
+    lang = b.dataset.lang;
+    $$('.lang button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    startAll();
+  }));
+  $('#breathe-replay').addEventListener('click', breathe);
+  let resizeT; window.addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(startAll, 300); });
+
+  // Keuze
+  let picked = null;
+  $$('.idea').forEach(sec => $('.pick-btn', sec).addEventListener('click', () => {
+    picked = picked === sec.dataset.v ? null : sec.dataset.v;
+    $$('.idea').forEach(s => $('.pick-btn', s).setAttribute('aria-pressed', String(s.dataset.v === picked)));
+    $('#out').textContent = picked ? 'Hero-tekst: ' + T.nl.names[picked] : 'Nog niets gekozen';
+  }));
+  $('#copy').addEventListener('click', async () => {
+    const txt = $('#out').textContent;
+    try { await navigator.clipboard.writeText(txt); } catch (e) {
+      const r = document.createRange(); r.selectNodeContents($('#out')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy');
+    }
+    $('#copied').classList.add('show'); setTimeout(() => $('#copied').classList.remove('show'), 2500);
+  });
+
+  if (document.fonts?.ready) document.fonts.ready.then(startAll); else startAll();
+})();
+</script>
+</body>
+</html>

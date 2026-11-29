@@ -658,3 +658,5 @@ console.log(`Built ${written.length} pages:\n  ${written.join('\n  ')}`);
 // Alleen op de preview-branch: losse motion-demo (noindex, niet in navigatie of sitemap)
 fs.mkdirSync(path.join(root,'dist','motion-demo'), {recursive:true});
 fs.copyFileSync(path.join(root,'demo','motion-demo.html'), path.join(root,'dist','motion-demo','index.html'));
+fs.mkdirSync(path.join(root,'dist','hero-tekst'), {recursive:true});
+fs.copyFileSync(path.join(root,'demo','hero-tekst.html'), path.join(root,'dist','hero-tekst','index.html'));
