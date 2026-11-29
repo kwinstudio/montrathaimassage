@@ -258,7 +258,7 @@ function render(lang, key){
   const hoursText = hourGroups.map((g, i) => { const d = listJoin(g.days.map(lc)); return `${i === 0 ? d[0].toUpperCase() + d.slice(1) : d} ${g.k}`; }).join('; ');
   const priceRef = treatments.find(tr => tr.durations?.length >= 4) || treatments[0];
   const pricesText = (priceRef?.durations || []).map(d => `${d.minutes} ${lang === 'nl' ? 'minuten' : 'minutes'} €${d.price}`).join(', ');
-  const faqItems = (t.faq?.items || []).map(([q, a]) => [q, fill(a, {prices: pricesText.charAt(0).toUpperCase() + pricesText.slice(1), hours: hoursText, address: site.address, phone: site.phoneDisplay})]);
+  const faqItems = (t.faq?.items || []).map(([q, a]) => [q, fill(a, {prices: pricesText, min: Math.min(...treatments.flatMap(x => (x.durations || []).map(d => d.price))), max: Math.max(...treatments.flatMap(x => (x.durations || []).map(d => d.price))), hours: hoursText, address: site.address, phone: site.phoneDisplay})]);
   const faqSection = () => faqItems.length ? `
     <section class="faq-section section-pad" id="${lang === 'nl' ? 'vragen' : 'faq'}">
       <div class="section-heading"><h2>${esc(t.faq.title)}</h2></div>

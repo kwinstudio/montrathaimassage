@@ -40,7 +40,7 @@
     "heroTrustAria": "Kerninformatie",
     "scrollTreatments": "Bekijk behandelingen",
     "treatmentsEyebrow": "Behandelingen",
-    "treatmentsTitle": "Zeven behandelingen. Elk met een ander doel.",
+    "treatmentsTitle": "Negen behandelingen. Elk met een ander doel.",
     "choiceEyebrow": "Persoonlijke massagekeuze",
     "choiceTitle": "Vijf vragen, dan weet je welke massage past.",
     "question": "Vraag",
@@ -284,15 +284,15 @@
         "slug": "",
         "nav": "Home",
         "title": "Thaise massage Zoetermeer | Montra Thai Massage",
-        "description": "Thaise massage in Zoetermeer bij Ratree: traditioneel, met olie, sport of deep tissue. 30 min €35, 60 min €65. Online boeken via Treatwell."
+        "description": "Thaise massage in Zoetermeer bij Ratree: Thais, aromatherapie, sport, deep tissue en meer. Vanaf €35 voor 30 minuten. Online boeken via Treatwell."
       },
       "treatments": {
         "slug": "behandelingen",
         "nav": "Behandelingen",
         "title": "Behandelingen | Montra Thai Massage Zoetermeer",
-        "description": "Thaise massage in Zoetermeer: Traditional Thai, Thai Oil, sport, deep tissue, nek/rug/schouders, migraine en oncologie. Vanaf €35 voor 30 minuten.",
+        "description": "Massages in Zoetermeer: Thaise massage, aromatherapie, ontspanning, sport, deep tissue, rug/schouder/nek, reuma, zwangerschap en oncologie. Vanaf €35 voor 30 minuten.",
         "eyebrow": "Behandelingen",
-        "h1": "Zeven behandelingen. Elk met een ander doel.",
+        "h1": "Negen behandelingen. Elk met een ander doel.",
         "lead": "Van rustig tot stevig. Per massage lees je wat er gebeurt, voor wie hij bedoeld is en wat hij kost."
       },
       "choice": {
@@ -308,7 +308,7 @@
         "slug": "prijzen",
         "nav": "Prijzen",
         "title": "Prijzen Thaise massage Zoetermeer | Montra Thai Massage",
-        "description": "Prijzen Thaise massage in Zoetermeer: 30 min €35, 60 min €65, 90 min €95, 120 min €120. Inclusief btw. Cadeaubon op aanvraag.",
+        "description": "Prijzen massage in Zoetermeer: 30 minuten vanaf €35, 60 minuten €65 of €70, 90 minuten vanaf €90, 120 minuten vanaf €120. Inclusief btw. Cadeaubon op aanvraag.",
         "eyebrow": "Prijzen",
         "h1": "Alle prijzen op een rij.",
         "lead": "Alle tarieven zijn inclusief btw. Iemand verrassen? Er zijn ook cadeaubonnen."
@@ -373,7 +373,7 @@
       },
       "prices": {
         "title": "Je betaalt per tijdsblok.",
-        "text": "Dezelfde prijs voor elke massage met vaste duur. Cadeaubonnen vind je op de prijzenpagina.",
+        "text": "Dit zijn de laagste prijzen per duur. Per massage scheelt het een paar euro; alles staat op de prijzenpagina.",
         "min": "min",
         "all": "Alle prijzen"
       },
@@ -406,7 +406,7 @@
       "items": [
         [
           "Wat kost een Thaise massage bij Montra?",
-          "{prices}. Elke massage met een vaste duur kost hetzelfde. De prijs is inclusief btw. Een oncologiemassage stem je eerst af met de salon."
+          "Een Thaise massage kost {prices}. De andere massages kosten van €{min} tot €{max}, afhankelijk van soort en duur. Alle prijzen zijn inclusief btw. Bij de Thaise massage en de ontspanningsmassage geeft Treatwell in daluren tot 5% korting."
         ],
         [
           "Hoe maak ik een afspraak?",
@@ -422,11 +422,11 @@
         ],
         [
           "Welke massage kies ik bij vaste schouders of rugklachten?",
-          "Neem nek/rug/schouders als je alleen bovenin last hebt, of Deep Tissue als de spanning dieper en langer zit. Een massage is geen medische behandeling; heb je klachten, overleg dan ook met je huisarts."
+          "Neem de rug-, schouder- en nekmassage als je alleen bovenin last hebt, of Deep tissue als de spanning dieper en langer zit. Een massage is geen medische behandeling; heb je klachten, overleg dan ook met je huisarts."
         ],
         [
           "Is een Thaise massage met of zonder olie?",
-          "Allebei kan. De Traditional Thai Massage is zonder olie, met drukpunten en stretches. De Thai Oil Massage is met warme olie en rustiger."
+          "De Thaise massage is zonder olie, met drukpunten en stretches. Wil je olie, kies dan de aromatherapie-massage of de ontspanningsmassage. Die zijn rustiger."
         ],
         [
           "Kan ik mijn afspraak annuleren?",
@@ -486,7 +486,7 @@
     "heroTrustAria": "Key information",
     "scrollTreatments": "View treatments",
     "treatmentsEyebrow": "Treatments",
-    "treatmentsTitle": "Seven treatments. Each with its own purpose.",
+    "treatmentsTitle": "Nine treatments. Each with its own purpose.",
     "choiceEyebrow": "Personal massage finder",
     "choiceTitle": "Five questions, and you know which massage fits.",
     "question": "Question",
@@ -730,15 +730,15 @@
         "slug": "",
         "nav": "Home",
         "title": "Thai Massage Zoetermeer | Montra Thai Massage",
-        "description": "Thai massage in Zoetermeer with Ratree: traditional, oil, sports or deep tissue. 30 min €35, 60 min €65. Book online through Treatwell."
+        "description": "Thai massage in Zoetermeer with Ratree: Thai, aromatherapy, sports, deep tissue and more. From €35 for 30 minutes. Book online through Treatwell."
       },
       "treatments": {
         "slug": "treatments",
         "nav": "Treatments",
         "title": "Treatments | Montra Thai Massage Zoetermeer",
-        "description": "Thai massage in Zoetermeer: Traditional Thai, Thai Oil, sports, deep tissue, neck/back/shoulders, migraine and oncology. From €35 for 30 minutes.",
+        "description": "Massages in Zoetermeer: Thai, aromatherapy, relaxation, sports, deep tissue, back/shoulder/neck, rheumatism, pregnancy and oncology. From €35 for 30 minutes.",
         "eyebrow": "Treatments",
-        "h1": "Seven treatments. Each with its own purpose.",
+        "h1": "Nine treatments. Each with its own purpose.",
         "lead": "From calm to firm. For each massage you can read what happens, who it is for and what it costs."
       },
       "choice": {
@@ -754,7 +754,7 @@
         "slug": "prices",
         "nav": "Prices",
         "title": "Thai massage prices Zoetermeer | Montra Thai Massage",
-        "description": "Thai massage prices in Zoetermeer: 30 min €35, 60 min €65, 90 min €95, 120 min €120. VAT included. Gift vouchers on request.",
+        "description": "Massage prices in Zoetermeer: 30 minutes from €35, 60 minutes €65 or €70, 90 minutes from €90, 120 minutes from €120. VAT included. Gift vouchers on request.",
         "eyebrow": "Prices",
         "h1": "All prices in one list.",
         "lead": "All rates include VAT. Want to surprise someone? Gift vouchers are available too."
@@ -819,7 +819,7 @@
       },
       "prices": {
         "title": "You pay per time slot.",
-        "text": "The same price for every massage with a set duration. Gift vouchers are on the prices page.",
+        "text": "These are the lowest prices per duration. Each massage differs by a few euros; the full list is on the prices page.",
         "min": "min",
         "all": "All prices"
       },
@@ -852,7 +852,7 @@
       "items": [
         [
           "How much does a Thai massage at Montra cost?",
-          "{prices}. Every massage with a fixed duration costs the same. Prices include VAT. An oncology massage is agreed with the salon first."
+          "A Thai massage costs {prices}. The other massages range from €{min} to €{max}, depending on type and duration. All prices include VAT. For the Thai massage and the relaxation massage, Treatwell gives up to 5% off at quiet times."
         ],
         [
           "How do I book?",
@@ -868,11 +868,11 @@
         ],
         [
           "Which massage should I pick for stiff shoulders or back pain?",
-          "Choose neck/back/shoulders if it is only your upper body, or Deep Tissue if the tension sits deeper and has been there longer. A massage is not medical treatment; if you have complaints, also talk to your GP."
+          "Choose the back, shoulder and neck massage if it is only your upper body, or Deep tissue if the tension sits deeper and has been there longer. A massage is not medical treatment; if you have complaints, also talk to your GP."
         ],
         [
           "Is Thai massage done with or without oil?",
-          "Both are possible. The Traditional Thai Massage is without oil, with pressure points and stretches. The Thai Oil Massage uses warm oil and is calmer."
+          "The Thai massage is without oil, with pressure points and stretches. If you want oil, choose the aromatherapy or relaxation massage. Those are calmer."
         ],
         [
           "Can I cancel my appointment?",
