@@ -400,6 +400,55 @@
    ]
   ]
  },
+ "/assets/images/reumamassage.jpg": {
+  "hash": "66644723",
+  "w": 1600,
+  "h": 1067,
+  "avif": [
+   [
+    320,
+    "/assets/images/opt/reumamassage-66644723-320.avif"
+   ],
+   [
+    480,
+    "/assets/images/opt/reumamassage-66644723-480.avif"
+   ],
+   [
+    800,
+    "/assets/images/opt/reumamassage-66644723-800.avif"
+   ],
+   [
+    1200,
+    "/assets/images/opt/reumamassage-66644723-1200.avif"
+   ],
+   [
+    1600,
+    "/assets/images/opt/reumamassage-66644723-1600.avif"
+   ]
+  ],
+  "webp": [
+   [
+    320,
+    "/assets/images/opt/reumamassage-66644723-320.webp"
+   ],
+   [
+    480,
+    "/assets/images/opt/reumamassage-66644723-480.webp"
+   ],
+   [
+    800,
+    "/assets/images/opt/reumamassage-66644723-800.webp"
+   ],
+   [
+    1200,
+    "/assets/images/opt/reumamassage-66644723-1200.webp"
+   ],
+   [
+    1600,
+    "/assets/images/opt/reumamassage-66644723-1600.webp"
+   ]
+  ]
+ },
  "/assets/images/salon-behandelkamer-wastafel.jpg": {
   "hash": "876a646d",
   "w": 2048,
@@ -552,55 +601,6 @@
    [
     1365,
     "/assets/images/opt/salon-behandeltafel-boven-bdaca826-1365.webp"
-   ]
-  ]
- },
- "/assets/images/salon-behandeltafel-stof.jpg": {
-  "hash": "3978cb02",
-  "w": 1365,
-  "h": 1024,
-  "avif": [
-   [
-    320,
-    "/assets/images/opt/salon-behandeltafel-stof-3978cb02-320.avif"
-   ],
-   [
-    480,
-    "/assets/images/opt/salon-behandeltafel-stof-3978cb02-480.avif"
-   ],
-   [
-    800,
-    "/assets/images/opt/salon-behandeltafel-stof-3978cb02-800.avif"
-   ],
-   [
-    1200,
-    "/assets/images/opt/salon-behandeltafel-stof-3978cb02-1200.avif"
-   ],
-   [
-    1365,
-    "/assets/images/opt/salon-behandeltafel-stof-3978cb02-1365.avif"
-   ]
-  ],
-  "webp": [
-   [
-    320,
-    "/assets/images/opt/salon-behandeltafel-stof-3978cb02-320.webp"
-   ],
-   [
-    480,
-    "/assets/images/opt/salon-behandeltafel-stof-3978cb02-480.webp"
-   ],
-   [
-    800,
-    "/assets/images/opt/salon-behandeltafel-stof-3978cb02-800.webp"
-   ],
-   [
-    1200,
-    "/assets/images/opt/salon-behandeltafel-stof-3978cb02-1200.webp"
-   ],
-   [
-    1365,
-    "/assets/images/opt/salon-behandeltafel-stof-3978cb02-1365.webp"
    ]
   ]
  },
@@ -1018,6 +1018,55 @@
    [
     1019,
     "/assets/images/opt/traditional-thai-0bd0dca9-1019.webp"
+   ]
+  ]
+ },
+ "/assets/images/zwangerschapsmassage.jpg": {
+  "hash": "20688135",
+  "w": 1600,
+  "h": 1067,
+  "avif": [
+   [
+    320,
+    "/assets/images/opt/zwangerschapsmassage-20688135-320.avif"
+   ],
+   [
+    480,
+    "/assets/images/opt/zwangerschapsmassage-20688135-480.avif"
+   ],
+   [
+    800,
+    "/assets/images/opt/zwangerschapsmassage-20688135-800.avif"
+   ],
+   [
+    1200,
+    "/assets/images/opt/zwangerschapsmassage-20688135-1200.avif"
+   ],
+   [
+    1600,
+    "/assets/images/opt/zwangerschapsmassage-20688135-1600.avif"
+   ]
+  ],
+  "webp": [
+   [
+    320,
+    "/assets/images/opt/zwangerschapsmassage-20688135-320.webp"
+   ],
+   [
+    480,
+    "/assets/images/opt/zwangerschapsmassage-20688135-480.webp"
+   ],
+   [
+    800,
+    "/assets/images/opt/zwangerschapsmassage-20688135-800.webp"
+   ],
+   [
+    1200,
+    "/assets/images/opt/zwangerschapsmassage-20688135-1200.webp"
+   ],
+   [
+    1600,
+    "/assets/images/opt/zwangerschapsmassage-20688135-1600.webp"
    ]
   ]
  }
