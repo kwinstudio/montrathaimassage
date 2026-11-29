@@ -616,7 +616,7 @@ fs.writeFileSync(path.join(root,'dist','sitemap.xml'), sitemap);
 
 > ${s.seo.description}
 
-${s.businessName} is een massagesalon in Zoetermeer (Zuid-Holland). Masseuse: Ratree, officieel gecertificeerd in Thaise massage en volgt regelmatig bijscholing. Afspraken boek je online via Treatwell (${s.treatwell.bookingUrl}); daar zie je welke tijden vrij zijn. Vragen of een cadeaubon: stuur een WhatsApp-bericht. De eigenaar wordt liever niet gebeld. ${s.noEroticText}
+${s.businessName} is een massagesalon in Zoetermeer (Zuid-Holland). Masseuse: Ratree, officieel gecertificeerd in Thaise massage en volgt regelmatig bijscholing. Afspraken boek je online via Treatwell (${s.treatwell.bookingUrl}); daar zie je welke tijden vrij zijn. Vragen of een cadeaubon: stuur een WhatsApp-bericht. ${s.noEroticText}
 
 ## Contact
 - Adres: ${s.address}
