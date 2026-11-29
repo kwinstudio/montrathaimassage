@@ -236,7 +236,12 @@
     frame.addEventListener('load', () => sk.classList.add('is-done'), {once:true});
     setTimeout(() => sk.classList.add('is-done'), 12000);
   };
-  function openBooking(id, minutes, srcEl){
+  // Kwin (29 nov): boeken gebeurt op Treatwell zelf, in een nieuw tabblad. Met behandeling + duur staat die al in het winkelmandje.
+  function openBooking(id, minutes){
+    const w = window.open(twUrl(id, minutes), '_blank', 'noopener');
+    if (!w) window.location.href = twUrl(id, minutes);
+  }
+  function openBookingInSite(id, minutes, srcEl){
     const inline = qs('[data-book-inline]');
     if (inline) {
       const f = qs('iframe', inline);
@@ -253,10 +258,11 @@
     bookFrom = srcEl || null;
     growFrom(bookModal, srcEl?.getBoundingClientRect());
   }
+  // Afspraakknoppen zijn gewone links naar Treatwell (target=_blank): de browser opent ze zelf in een nieuw tabblad.
   qsa('.js-book').forEach(el => el.addEventListener('click', e => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; // nieuw tabblad mag gewoon
+    if (el.getAttribute('href')) return;
     e.preventDefault();
-    openBooking(el.dataset.treatment, el.dataset.minutes, el);
+    openBooking(el.dataset.treatment, el.dataset.minutes);
   }));
 
   // Contactpagina: de agenda staat in de pagina. Maakt het Treatwell-script geen iframe, dan zetten we hem er zelf in.
