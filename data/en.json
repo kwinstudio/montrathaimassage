@@ -16,7 +16,7 @@
       "text": "Before you start, you say where it hurts and how firm you like it. Ratree works from that. Too hard or too soft? Just say so, even halfway through.",
       "secondaryText": "If you mostly want to unwind, the aromatherapy or relaxation massage with oil is a good pick. If your muscles are tight from sport or long hours at a desk, go for something firmer, like Deep tissue or the sports massage.",
       "closingText": "Still not sure? Try the massage finder (five questions) or send Ratree a WhatsApp.",
-      "imageAlt": "Ratree, massage therapist at Montra Thai Massage Zoetermeer",
+      "imageAlt": "Ratree in the treatment room at Montra Thai Massage in Zoetermeer",
       "about": {
         "title": "Ratree, certified in Thai massage",
         "intro": "Ratree is the massage therapist at Montra Thai Massage in Zoetermeer. She is officially certified in Thai massage techniques and regularly takes further training.",
@@ -49,12 +49,12 @@
       "widgetFallback": "Calendar not loading? Open it on Treatwell"
     },
     "galleryAlts": [
-      "Atmosphere at Montra Thai Massage",
-      "Massage room at Montra Thai Massage",
-      "Lotus flower and hot stones as a calming detail",
-      "Towels, flower and stones in the massage salon",
-      "Atmosphere at the massage practice",
-      "Lotus flower and hot stones at Montra Thai Massage"
+      "Ratree at the front door of Montra Thai Massage, Stephensonstraat 2D in Zoetermeer",
+      "The treatment room with the massage table and Thai fabric",
+      "Cabinet with rolled towels and oils in the salon",
+      "Treatment room with massage table, washbasin and the lotus painting",
+      "Massage table with Thai fabric, towel and lotus flower",
+      "The massage table in the calm Montra treatment room"
     ],
     "seo": {
       "title": "Thai Massage Zoetermeer | Montra Thai Massage",
@@ -137,7 +137,7 @@
       "bestFor": "For people with rheumatism who want to relax without firm pressure. If in doubt, also check with your doctor.",
       "intensity": "Gentle and adapted",
       "oilLabel": "On request",
-      "imageAlt": "Massage mat in the Montra Thai Massage salon"
+      "imageAlt": "Treatment room at Montra Thai Massage, where Ratree gives the rheumatism massage"
     },
     "pregnancy": {
       "name": "Pregnancy massage",
@@ -148,7 +148,7 @@
       "bestFor": "For pregnant women from week 13 until the birth. Mention how far along you are when you book.",
       "intensity": "Gentle",
       "oilLabel": "With oil",
-      "imageAlt": "Lotus flower and stones in the Montra Thai Massage salon"
+      "imageAlt": "Massage table with Thai fabric and lotus flower at Montra Thai Massage"
     },
     "oncology": {
       "name": "Oncology massage",

@@ -20,8 +20,8 @@
   "trust": {
     "title": "Ratree past de massage aan jou aan.",
     "text": "Je vertelt vooraf waar het zit en hoe stevig je het wilt. Daar stemt Ratree de massage op af. Te hard of te zacht? Zeg het gerust, ook halverwege.",
-    "image": "/assets/images/ratree.jpg",
-    "imageAlt": "Ratree, masseuse bij Montra Thai Massage Zoetermeer",
+    "image": "/assets/images/salon-ratree-lotus.jpg",
+    "imageAlt": "Ratree in de behandelkamer van Montra Thai Massage in Zoetermeer",
     "secondaryText": "Wil je vooral ontspannen, dan zijn de aromatherapie- of de ontspanningsmassage met olie een goede keuze. Zitten je spieren vast door sport of veel zitten, dan past iets stevigers, zoals Deep tissue of de sportmassage.",
     "closingText": "Weet je het nog niet? Doe de massagekeuze (vijf vragen) of stuur Ratree een WhatsApp.",
     "about": {
@@ -115,28 +115,28 @@
   ],
   "gallery": [
     {
-      "src": "/assets/images/gallery-01.jpg",
-      "alt": "Sfeerbeeld van Montra Thai Massage"
+      "src": "/assets/images/salon-ratree-voordeur.jpg",
+      "alt": "Ratree bij de voordeur van Montra Thai Massage, Stephensonstraat 2D in Zoetermeer"
     },
     {
-      "src": "/assets/images/gallery-02.jpg",
-      "alt": "Massageomgeving bij Montra Thai Massage"
+      "src": "/assets/images/salon-behandelkamer.jpg",
+      "alt": "De behandelkamer met de massagetafel en Thaise stof"
     },
     {
-      "src": "/assets/images/gallery-03.jpg",
-      "alt": "Lotusbloem en hot stones als rustgevend sfeerbeeld"
+      "src": "/assets/images/salon-kast-handdoeken.jpg",
+      "alt": "Kast met opgerolde handdoeken en oliën in de salon"
     },
     {
-      "src": "/assets/images/gallery-04.jpg",
-      "alt": "Handdoeken, bloem en stenen in de massagesalon"
+      "src": "/assets/images/salon-behandelkamer-wastafel.jpg",
+      "alt": "Behandelkamer met massagetafel, wastafel en het lotusschilderij"
     },
     {
-      "src": "/assets/images/gallery-05.jpg",
-      "alt": "Sfeerbeeld uit de massagepraktijk"
+      "src": "/assets/images/salon-behandeltafel-boven.jpg",
+      "alt": "Massagetafel met Thaise stof, handdoek en lotusbloem"
     },
     {
-      "src": "/assets/images/gallery-06.jpg",
-      "alt": "Lotusbloem en hot stones bij Montra Thai Massage"
+      "src": "/assets/images/salon-behandeltafel.jpg",
+      "alt": "De massagetafel in de rustige behandelkamer van Montra"
     }
   ],
   "seo": {

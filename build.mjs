@@ -242,7 +242,7 @@ function render(lang, key){
   // Home, op de mat: de echte Thaise stof van de salon
   const matSection = () => `
     <section class="mat section-pad" data-route-step="3">
-      <figure class="mat-photo">${pic('/assets/images/gallery-02.jpg', {alt: site.gallery[1]?.alt || S.mat.photoAlt, sizes: '(min-width: 900px) 800px, 92vw'})}</figure>
+      <figure class="mat-photo">${pic('/assets/images/salon-ratree-behandeltafel.jpg', {alt: S.mat.photoAlt, sizes: '(min-width: 900px) 800px, 92vw'})}</figure>
       <div class="mat-copy">
         ${chapter('03', S.mat.label)}
         <h2>${esc(S.mat.title)}</h2>
@@ -370,6 +370,12 @@ function render(lang, key){
       <div class="book-frame">${agendaSkel()}<div id="wahanda-online-booking-widget-iframe" data-widget-url="${esc(tw.widgetUrl)}"><iframe title="${esc(site.booking.widgetTitle)}" src="${esc(twMenu('website_embed'))}" loading="lazy"></iframe></div></div>
       <p class="book-fallback"><a class="text-link" href="${esc(tw.bookingUrl)}" target="_blank" rel="noopener">${esc(site.booking.widgetFallback)} <span aria-hidden="true">↗</span></a></p>
     </section>`;
+  // Contact: zo vind je de voordeur (echte foto van de ingang)
+  const findUsSection = () => t.findUs ? `
+    <section class="find-us section-pad section-tight-top">
+      <figure class="find-us-photo">${pic('/assets/images/salon-voordeur.jpg', {alt: t.findUs.alt, sizes: '(min-width: 900px) 420px, 92vw'})}</figure>
+      <div class="find-us-copy"><span class="eyebrow">${esc(t.findUs.eyebrow)}</span><h2>${esc(t.findUs.title)}</h2><p>${esc(t.findUs.text)}</p><p>${esc(site.address)}</p><a class="button button-ghost" href="${esc(site.reviews.googleMapsUrl)}" target="_blank" rel="noopener">${esc(t.directions)}</a></div>
+    </section>` : '';
   const contactSection = () => `
     <section class="contact-section section-pad section-tight-top" id="contact">
       <div class="contact-card"><span class="eyebrow">${esc(t.contactEyebrow)}</span><h2>Montra Thai Massage</h2><a href="https://wa.me/${site.phoneInternational}" target="_blank" rel="noopener">WhatsApp ${esc(site.phoneDisplay)}</a><a href="mailto:${esc(site.email)}">${esc(site.email)}</a><p>${esc(site.address)}</p><div class="contact-actions"><a class="button button-ghost" href="https://wa.me/${site.phoneInternational}" target="_blank" rel="noopener">${esc(t.whatsappQuestion)}</a><a class="button button-ghost" href="${esc(site.reviews.googleMapsUrl)}" target="_blank" rel="noopener">${esc(t.directions)}</a></div><div class="social-links" aria-label="${esc(t.socialAria)}">${socialLinks}</div><small>${esc(t.kvk)} ${esc(site.kvk)}${site.vatId ? ` · ${esc(t.vat)} ${esc(site.vatId)}` : ''}</small></div>
@@ -398,7 +404,7 @@ function render(lang, key){
     prices: () => pageHero(page) + pricesSection() + nextStep() + bookingBand(),
     about: () => aboutSection() + gallerySection() + nextStep() + bookingBand(),
     reviews: () => reviewsSection({main: true}) + gallerySection() + nextStep() + bookingBand(),
-    contact: () => pageHero(page) + bookSection() + contactSection() + faqSection(),
+    contact: () => pageHero(page) + bookSection() + contactSection() + findUsSection() + faqSection(),
     legal: () => pageHero(page) + legalPage(),
     notfound: () => pageHero(page) + notFoundLinks()
   }[key]();

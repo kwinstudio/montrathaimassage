@@ -87,6 +87,12 @@
     "bookingEyebrow": "Afspraak maken",
     "contactEyebrow": "Contact",
     "directions": "Route plannen",
+    "findUs": {
+      "eyebrow": "Zo vind je ons",
+      "title": "De ingang aan de Stephensonstraat",
+      "text": "De ingang is de glazen deur met het logo van Montra, naast brievenbus 2-D. Montra zit op de 2e verdieping. De ingang deel je met BeeBeautiful.",
+      "alt": "Voordeur van Montra Thai Massage aan de Stephensonstraat 2D in Zoetermeer, met brievenbus 2-D en het logo op het glas"
+    },
     "socialAria": "Social en online profielen",
     "kvk": "KvK",
     "hoursEyebrow": "Openingstijden",
@@ -397,7 +403,7 @@
       "mat": {
         "label": "Op de mat",
         "title": "Op de mat bij Ratree.",
-        "photoAlt": "Ratree aan het werk tijdens een massage bij Montra"
+        "photoAlt": "Ratree op de massagetafel met Thaise stof in de salon van Montra"
       },
       "rest": {
         "title": "Wat anderen ervan vonden."
@@ -559,6 +565,12 @@
     "bookingEyebrow": "Book an appointment",
     "contactEyebrow": "Contact",
     "directions": "Get directions",
+    "findUs": {
+      "eyebrow": "How to find us",
+      "title": "The entrance on Stephensonstraat",
+      "text": "The entrance is the glass door with the Montra logo, next to letterbox 2-D. Montra is on the 2nd floor. You share the entrance with BeeBeautiful.",
+      "alt": "Front door of Montra Thai Massage at Stephensonstraat 2D in Zoetermeer, with letterbox 2-D and the logo on the glass"
+    },
     "socialAria": "Social and online profiles",
     "kvk": "Chamber of Commerce (KvK)",
     "hoursEyebrow": "Opening hours",
@@ -869,7 +881,7 @@
       "mat": {
         "label": "On the mat",
         "title": "On the mat with Ratree.",
-        "photoAlt": "Ratree at work during a massage at Montra"
+        "photoAlt": "Ratree on the massage table with Thai fabric in the Montra salon"
       },
       "rest": {
         "title": "What other people thought."
