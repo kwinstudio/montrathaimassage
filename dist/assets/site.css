@@ -323,7 +323,15 @@ a.button{text-decoration:none}
 .site-footer{background:var(--night);color:#efe7df;padding-top:56px;padding-bottom:32px}
 .footer-brand{display:flex;align-items:center;gap:12px}
 .footer-brand strong{display:block}
-.footer-brand{justify-content:space-between;flex-wrap:wrap}
+.footer-brand{justify-content:space-between;flex-wrap:wrap;align-items:stretch;gap:28px}
+.footer-brand>div:first-child .footer-follow{margin-top:18px}
+.footer-map.map-placeholder{flex:0 1 440px;min-height:220px;height:220px;padding:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:var(--r);color:#fff}
+.footer-map.map-placeholder p{color:rgba(255,255,255,.75);margin:0 0 12px;font-size:.9rem}
+.footer-map.map-placeholder small{color:rgba(255,255,255,.55)}
+.footer-map .button-ghost:hover{background:rgba(255,255,255,.1)}
+.footer-map.map-placeholder.is-loaded{padding:0;overflow:hidden}
+.footer-map.map-placeholder iframe{min-height:220px;height:220px}
+@media (max-width:700px){.footer-map.map-placeholder{flex-basis:100%}}
 .footer-follow{display:flex;gap:10px}
 .social-icon{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#fff;border:1px solid rgba(255,255,255,.28);transition:background .2s,border-color .2s}
 .social-icon:hover,.social-icon:focus-visible{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.6)}
