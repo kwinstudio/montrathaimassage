@@ -6,6 +6,7 @@
   "email": "info@montrathaimassage.nl",
   "address": "Stephensonstraat 2D, 2723 RN Zoetermeer",
   "kvk": "93738390",
+  "vatId": "NL005039463B69",
   "noEroticText": "Montra Thai Massage biedt geen erotische en/of seksuele diensten aan.",
   "hero": {
     "eyebrow": "Thaise massage in Zoetermeer",
@@ -19,10 +20,33 @@
   "trust": {
     "title": "Ratree past de massage aan jou aan.",
     "text": "Je vertelt vooraf waar het zit en hoe stevig je het wilt. Daar stemt Ratree de massage op af. Te hard of te zacht? Zeg het gerust, ook halverwege.",
-    "image": "/assets/images/ratree.jpg",
-    "imageAlt": "Ratree, masseuse bij Montra Thai Massage Zoetermeer",
+    "image": "/assets/images/salon-ratree-lotus.jpg",
+    "imageAlt": "Ratree in de behandelkamer van Montra Thai Massage in Zoetermeer",
     "secondaryText": "Wil je vooral ontspannen, dan zijn de aromatherapie- of de ontspanningsmassage met olie een goede keuze. Zitten je spieren vast door sport of veel zitten, dan past iets stevigers, zoals Deep tissue of de sportmassage.",
-    "closingText": "Weet je het nog niet? Doe de massagekeuze (vijf vragen) of stuur Ratree een WhatsApp."
+    "closingText": "Weet je het nog niet? Doe de massagekeuze (vijf vragen) of stuur Ratree een WhatsApp.",
+    "about": {
+      "title": "Ratree, gecertificeerd in Thaise massage",
+      "intro": "Ratree is de masseuse van Montra Thai Massage in Zoetermeer. Ze is officieel gecertificeerd in Thaise massagetechnieken en volgt regelmatig bijscholing.",
+      "voice": [
+        "Ik werk met de traditionele Thaise technieken. De een komt om helemaal tot rust te komen, de ander heeft last van een vaste rug of schouders. Ik kijk eerst wat jij nodig hebt en stem de massage daarop af.",
+        "Ik wil dat je je hier op je gemak voelt en met respect behandeld wordt. Ga je met een glimlach naar huis, dan heb ik mijn werk goed gedaan."
+      ],
+      "signature": "Ratree",
+      "points": [
+        [
+          "Gecertificeerd",
+          "Officieel gecertificeerd in Thaise massagetechnieken."
+        ],
+        [
+          "Blijft bijleren",
+          "Ratree volgt regelmatig bijscholing."
+        ],
+        [
+          "Afgestemd op jou",
+          "Rustig of stevig, met of zonder olie. Jij zegt wat prettig is."
+        ]
+      ]
+    }
   },
   "reviews": {
     "rating": 5,
@@ -42,9 +66,9 @@
     {
       "day": "Maandag",
       "dayIndex": 1,
-      "open": false,
-      "from": null,
-      "to": null
+      "open": true,
+      "from": "10:00",
+      "to": "20:00"
     },
     {
       "day": "Dinsdag",
@@ -70,9 +94,9 @@
     {
       "day": "Vrijdag",
       "dayIndex": 5,
-      "open": true,
-      "from": "10:00",
-      "to": "20:00"
+      "open": false,
+      "from": null,
+      "to": null
     },
     {
       "day": "Zaterdag",
@@ -85,39 +109,31 @@
       "day": "Zondag",
       "dayIndex": 0,
       "open": true,
-      "from": "10:00",
+      "from": "11:00",
       "to": "19:00"
     }
   ],
   "gallery": [
     {
-      "src": "/assets/images/gallery-01.jpg",
-      "alt": "Sfeerbeeld van Montra Thai Massage"
+      "src": "/assets/images/salon-ratree-voordeur.jpg",
+      "alt": "Ratree bij de voordeur van Montra Thai Massage, Stephensonstraat 2D in Zoetermeer"
     },
     {
-      "src": "/assets/images/gallery-02.jpg",
-      "alt": "Massageomgeving bij Montra Thai Massage"
+      "src": "/assets/images/salon-behandelkamer.jpg",
+      "alt": "De behandelkamer met de massagetafel en Thaise stof"
     },
     {
-      "src": "/assets/images/gallery-03.jpg",
-      "alt": "Lotusbloem en hot stones als rustgevend sfeerbeeld"
+      "src": "/assets/images/salon-kast-handdoeken.jpg",
+      "alt": "Kast met opgerolde handdoeken en oliën in de salon"
     },
     {
-      "src": "/assets/images/gallery-04.jpg",
-      "alt": "Handdoeken, bloem en stenen in de massagesalon"
-    },
-    {
-      "src": "/assets/images/gallery-05.jpg",
-      "alt": "Sfeerbeeld uit de massagepraktijk"
-    },
-    {
-      "src": "/assets/images/gallery-06.jpg",
-      "alt": "Lotusbloem en hot stones bij Montra Thai Massage"
+      "src": "/assets/images/salon-behandelkamer-wastafel.jpg",
+      "alt": "Behandelkamer met massagetafel, wastafel en het lotusschilderij"
     }
   ],
   "seo": {
     "title": "Thaise massage Zoetermeer | Montra Thai Massage",
-    "description": "Thaise massage in Zoetermeer bij Ratree: Thais, aromatherapie, sport, deep tissue en meer. Vanaf €35 voor 30 minuten. Online boeken via Treatwell.",
+    "description": "Thaise massage in Zoetermeer bij Ratree: Thais, aromatherapie, sport, deep tissue en meer. Een Thaise massage van 60 minuten kost €65. Online boeken via Treatwell.",
     "canonical": "https://montrathaimassage.nl/",
     "localKeyword": "Thaise massage Zoetermeer"
   },
@@ -133,7 +149,17 @@
       "kind": "whatsapp"
     },
     {
-      "label": "Google",
+      "label": "Instagram",
+      "url": "https://www.instagram.com/montra_thai_massage/",
+      "kind": "instagram"
+    },
+    {
+      "label": "Facebook",
+      "url": "https://www.facebook.com/profile.php?id=61572585842985",
+      "kind": "facebook"
+    },
+    {
+      "label": "Google Maps",
       "url": "https://www.google.com/maps/search/?api=1&query=Montra+Thai+Massage+Stephensonstraat+2D+Zoetermeer&query_place_id=ChIJT42taffPxUcRsH1gfRQK1To",
       "kind": "google"
     }

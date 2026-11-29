@@ -126,18 +126,20 @@ main .ribbon{display:none}
 .hero .microcopy{color:rgba(255,255,255,.7)}
 .hero-facts{list-style:none;margin:0;padding:18px 0 0;display:flex;flex-wrap:wrap;gap:10px 34px;border-top:1px solid rgba(255,255,255,.22);font-size:.92rem;color:rgba(255,255,255,.88);animation:rise .9s .35s var(--ease) both}
 .hero-facts a{text-decoration:none;color:#fff;font-weight:600}
+/* Alles in de infobalk op één lijn: sterren even groot als de tekst en verticaal gecentreerd */
+.hero-facts{align-items:center}
+.hero-facts li{display:flex;align-items:center;line-height:1.3}
+.hero-facts li>a{display:inline-flex;align-items:center;gap:6px}
+.hero-facts .stars{font-size:1em;line-height:1;letter-spacing:.06em}
 .hero-facts a:hover{text-decoration:underline;text-underline-offset:4px}
 .hero-facts [data-open-today]:not(.is-set){display:none}
 .hero-facts [data-open-today]:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#59d18f;margin-right:8px;box-shadow:0 0 0 4px rgba(89,209,143,.18)}
 @keyframes hero-in{from{transform:scale(1.07);opacity:.4}to{transform:none;opacity:1}}
 @keyframes rise{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
 
-/* Motion bij scrollen (alleen met JS en zonder reduced-motion) */
+/* Motion bij scrollen (alleen met JS) */
 .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease) var(--d,0ms),transform .7s var(--ease) var(--d,0ms)}
 .js .reveal.is-in{opacity:1;transform:none}
-.time-blocks li.reveal span{transform-origin:left center}
-.js .time-blocks li.reveal span{transform:scaleX(.2);transition:transform 1s var(--ease) calc(var(--d,0ms) + 150ms)}
-.js .time-blocks li.reveal.is-in span{transform:none}
 .treatment-card{transition:box-shadow .25s ease,transform .25s var(--ease)}
 .treatment-card:hover{transform:translateY(-3px);box-shadow:0 0 0 1px var(--line),0 18px 40px -20px rgba(15,31,28,.35)}
 
@@ -188,12 +190,6 @@ main .ribbon{display:none}
 .points-section .mat-points{grid-template-columns:repeat(3,1fr);gap:28px}
 .points-section .mat-points li{border-top:2px solid var(--ink)}
 .points-section .points-section .mat-points span{color:var(--muted)}
-
-/* 04 Afrekenen: tijd als lengte */
-.time-blocks{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-width:900px}
-.time-blocks li{display:grid;grid-template-columns:minmax(0,1fr) 90px;align-items:center;gap:18px}
-.time-blocks li span{display:block;width:calc(var(--m) / 120 * 100%);min-width:88px;background:var(--jade);color:#fff;font-weight:700;font-size:.9rem;padding:12px 14px;border-radius:3px}
-.time-blocks strong{font-size:1.3rem;font-variant-numeric:tabular-nums;text-align:right}
 
 /* 05 Nagenieten */
 .reviews-section{display:grid;grid-template-columns:1.2fr .8fr;gap:80px;align-items:end;padding-top:104px;padding-bottom:64px}
@@ -270,9 +266,9 @@ main .ribbon{display:none}
 .package-price strong{display:block;font-size:1.6rem}
 .package-price span{display:block;font-size:.8rem;color:rgba(255,255,255,.7)}
 .package-card .button{grid-column:1/-1;justify-self:start}
-.passes-feature{margin-top:56px;display:grid;grid-template-columns:.7fr 1.3fr;gap:40px;align-items:start}
+.passes-feature{margin-top:56px;display:grid;grid-template-columns:1fr;gap:20px;align-items:start}
 .passes-feature-copy h3{font-size:1.8rem}
-.passes-cards{display:grid;grid-template-columns:minmax(0,420px);gap:12px}
+.passes-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .pass-card{display:grid;gap:4px;align-content:start;text-decoration:none;padding:22px;border-radius:var(--r);background:#fff;box-shadow:0 0 0 1px var(--line);transition:box-shadow .2s ease}
 .pass-card:hover{box-shadow:0 0 0 2px var(--accent)}
 .pass-card-featured{box-shadow:0 0 0 2px var(--jade)}
@@ -306,8 +302,11 @@ a.button{text-decoration:none}
 .contact-card>p{color:var(--muted);margin:14px 0 20px}
 .contact-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
 .contact-card small{color:var(--muted)}
-.social-links{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 20px}
-.social-link{text-decoration:none;color:var(--jade);font-weight:700;font-size:.86rem}
+.no-erotic{font-size:.9rem;color:var(--muted);border-left:3px solid var(--jade);padding-left:10px;margin:0 0 18px}
+.social-links{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 20px}
+.card-icon{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--jade);border:1px solid var(--line);transition:background .2s,border-color .2s,color .2s}
+.card-icon svg{width:20px;height:20px}
+.card-icon:hover,.card-icon:focus-visible{background:var(--jade);border-color:var(--jade);color:#fff}
 .hours-row{display:flex;justify-content:space-between;gap:20px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.9rem}
 .hours-note{font-size:.82rem;color:var(--muted);margin-top:16px}
 .map-card{padding:0;overflow:hidden}
@@ -322,18 +321,38 @@ a.button{text-decoration:none}
 /* Footer: nacht */
 .ribbon-footer{margin-top:0}
 .site-footer{background:var(--night);color:#efe7df;padding-top:56px;padding-bottom:32px}
-.footer-brand{display:flex;align-items:center;gap:12px}
-.footer-brand strong{display:block}
-.footer-brand p{margin:3px 0 0;color:rgba(255,255,255,.6);font-size:.85rem}
-.footer-nav{display:flex;flex-wrap:wrap;gap:8px 22px;margin:34px 0 0}
-.footer-nav a{text-decoration:none;font-size:.9rem;color:rgba(255,255,255,.8)}
-.footer-nav a:hover{color:#fff}
-.footer-links{display:flex;gap:18px;flex-wrap:wrap;margin:26px 0 30px}
-.footer-links button{border:0;background:transparent;color:rgba(255,255,255,.7);padding:0;text-decoration:underline;text-underline-offset:4px;cursor:pointer;font-size:.85rem}
-.footer-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;display:flex;justify-content:space-between;gap:20px;color:rgba(255,255,255,.55);font-size:.78rem}
+.footer-grid{display:grid;grid-template-columns:1.15fr .7fr .9fr 1.45fr;gap:40px;align-items:start}
+.footer-brand strong{display:block;font-size:1rem}
+.footer-brand p{margin:8px 0 0;color:rgba(255,255,255,.7);font-size:.88rem;line-height:1.65}
+.footer-brand p a{color:inherit;text-decoration:none}
+.footer-brand p a:hover{color:#fff}
+.footer-brand .footer-ids{color:rgba(255,255,255,.5);font-size:.8rem;line-height:1.55}
+.footer-brand .footer-follow{margin-top:16px}
+.footer-head{margin:0 0 12px;font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.footer-nav,.footer-links{display:flex;flex-direction:column;align-items:flex-start;gap:9px}
+.footer-nav a,.footer-links a,.footer-links button{border:0;background:transparent;padding:0;font:inherit;font-size:.88rem;line-height:1.4;text-align:left;text-decoration:none;color:rgba(255,255,255,.78);cursor:pointer}
+.footer-nav a:hover,.footer-links a:hover,.footer-links button:hover{color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.footer-map.map-placeholder{height:200px;min-height:0;padding:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:var(--r);color:#fff}
+.footer-map.map-placeholder p{color:rgba(255,255,255,.75);margin:0 0 12px;font-size:.88rem}
+.footer-map.map-placeholder small{color:rgba(255,255,255,.55)}
+.footer-map .button-ghost:hover{background:rgba(255,255,255,.1)}
+.footer-map.map-placeholder.is-loaded{padding:0;overflow:hidden}
+.footer-map.map-placeholder iframe{min-height:0;height:200px}
+@media (max-width:1000px){.footer-grid{grid-template-columns:1.2fr .8fr 1fr}.footer-map.map-placeholder{grid-column:1/-1}}
+.footer-follow{display:flex;gap:10px}
+.social-icon{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#fff;border:1px solid rgba(255,255,255,.28);transition:background .2s,border-color .2s}
+.social-icon:hover,.social-icon:focus-visible{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.6)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:40px;padding-top:20px;display:flex;justify-content:space-between;gap:20px;color:rgba(255,255,255,.5);font-size:.78rem}
 
 /* Mobiele boekknop */
 .mobile-sticky{display:none}
+.consent{position:fixed;left:20px;bottom:20px;z-index:60;max-width:380px;background:#fff;color:var(--ink);border:1px solid var(--line);border-top:3px solid var(--jade);border-radius:var(--r);padding:18px 20px;box-shadow:0 12px 32px rgba(36,22,31,.16)}
+.consent[hidden]{display:none}
+.consent strong{display:block;font-size:1rem;margin-bottom:6px}
+.consent p{margin:0 0 14px;font-size:.9rem;color:var(--muted)}
+.consent p a{color:var(--jade)}
+.consent-actions{display:flex;gap:10px;flex-wrap:wrap}
+.consent-actions .button{padding:10px 16px;font-size:.9rem}
 
 /* Modals */
 .modal{border:0;padding:0;border-radius:var(--r);width:min(720px,calc(100vw - 24px));max-height:90vh;box-shadow:0 30px 100px rgba(0,0,0,.3);color:var(--ink)}
@@ -387,6 +406,14 @@ a.button{text-decoration:none}
 .legal-content section:first-child{border-top:0;padding-top:0}
 .legal-content h3{font-size:1.15rem;margin-bottom:8px}
 .legal-content p{color:#3f3c35;margin:8px 0}
+.legal-content ul{margin:8px 0;padding-left:1.2em;color:#3f3c35}
+.legal-content li{margin:6px 0}
+.legal-page{max-width:820px}
+.legal-toc{display:flex;flex-wrap:wrap;gap:8px 20px;margin-bottom:40px}
+.legal-toc a{color:var(--jade);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.legal-block{scroll-margin-top:110px;padding:32px 0;border-top:1px solid var(--line)}
+.legal-block h2{font-size:clamp(1.4rem,3vw,1.8rem);margin:0 0 16px}
+.legal-content a{color:inherit;text-decoration:underline}
 
 /* Tablet */
 @media(max-width:1180px){
@@ -415,7 +442,7 @@ a.button{text-decoration:none}
   .map-card{grid-column:1/-1}
   .points-section .mat-points{grid-template-columns:1fr}
   .trust-media img{aspect-ratio:4/3}
-  .mat-photo img{aspect-ratio:4/3;object-position:50% 40%}
+  .mat-photo img{aspect-ratio:4/3;object-position:50% 18%}
 }
 
 /* Telefoon */
@@ -452,8 +479,6 @@ a.button{text-decoration:none}
   .treatment-actions .button{padding:7px 9px;font-size:.74rem}
   .treatment-actions .text-link{font-size:.78rem}
   .choose-link{padding:22px}
-  .time-blocks li{grid-template-columns:minmax(0,1fr) 64px;gap:10px}
-  .time-blocks strong{font-size:1.05rem}
   .score-line strong{font-size:4.4rem}
   .booking-band{gap:32px}
   .page-hero{padding-top:56px;padding-bottom:40px}
@@ -472,11 +497,15 @@ a.button{text-decoration:none}
   .book-section{grid-template-columns:1fr;gap:20px}.book-head{position:static}.book-fallback{grid-column:auto;margin:0}.book-frame,.book-frame iframe{min-height:560px}
   .contact-card,.hours-card{min-height:0}
   .map-card{grid-column:auto}
-  .footer-links{display:grid;gap:12px}
-  .footer-bottom{display:grid}
-  .site-footer{padding-bottom:104px}
+  .site-footer{padding-top:44px;padding-bottom:calc(36px + env(safe-area-inset-bottom))}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:32px 20px}
+  .footer-brand{grid-column:1/-1}
+  .footer-map.map-placeholder,.footer-map.map-placeholder iframe{height:170px}
+  .footer-nav a,.footer-links a,.footer-links button{padding:3px 0}
+  .footer-bottom{display:grid;gap:8px;margin-top:32px}
   .mobile-sticky{display:block;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 14px max(10px,env(safe-area-inset-bottom));background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .3s ease}
   .mobile-sticky.is-visible{transform:none}
+  .consent{left:12px;right:12px;bottom:calc(96px + env(safe-area-inset-bottom));max-width:none}
   .mobile-sticky .button{width:100%;min-height:52px}
   .mobile-sticky small{display:block;text-align:center;font-size:.74rem;color:var(--muted);margin-top:5px}
   .modal{width:100vw;max-width:none;max-height:94vh;border-radius:12px 12px 0 0;margin:auto 0 0 0}
@@ -490,7 +519,51 @@ a.button{text-decoration:none}
   .treatment-detail-image{height:220px}
   .treatment-detail-copy{padding:24px 16px 28px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition-duration:.001ms!important;animation-duration:.001ms!important}}
+
+/* ---------- Motion (gekozen door Kwin, 29 nov) ----------
+   Bewust ook bij 'minder beweging' aan (keuze Kwin). */
+/* Afspraakknop keert om bij drukken: goud wordt pruim met gouden letters */
+.button-book:active,.button-book.is-pressed{background:var(--night);color:var(--saffron-soft);box-shadow:0 0 0 1px var(--saffron) inset,0 4px 12px -8px rgba(46,15,45,.5)}
+/* Duur en prijs in het behandelvenster */
+.dur-seg{position:relative;display:grid;grid-template-columns:repeat(var(--n,4),1fr);border:1px solid var(--line);border-radius:var(--r);padding:4px;background:#fff;flex-basis:100%}
+.dur-seg button{position:relative;z-index:1;border:0;background:none;padding:9px 0;border-radius:7px;cursor:pointer;font-weight:600;font-size:.88rem;color:var(--muted)}
+.dur-seg button[aria-checked="true"]{color:#fff}
+.dur-ind{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/var(--n,4));border-radius:7px;background:var(--jade)}
+.detail-prices .dur-seg span,.detail-prices .dur-price span{border:0;padding:0;border-radius:0;font-size:inherit;color:inherit}
+.detail-prices .dur-ind{border-radius:7px}
+.detail-prices .dur-price .dur-amount{font-size:2.2rem;color:var(--ink);display:inline-flex}
+.dur-price{flex-basis:100%;margin-top:14px;display:flex;align-items:baseline;gap:10px}
+.dur-amount{position:relative;display:inline-flex;overflow:hidden;font-size:2.2rem;font-weight:600;font-stretch:88%;letter-spacing:-.03em;line-height:1.05;height:1.05em;font-variant-numeric:tabular-nums}
+.dur-amount .old{position:absolute;left:0;top:0}
+.dur-price small{color:var(--muted);font-size:.9rem}
+/* Massagekeuze als gesprek: beantwoorde vragen blijven staan */
+.choice-log{display:grid;gap:6px;margin-bottom:22px}
+.choice-log:empty{display:none}
+.choice-done{display:flex;justify-content:space-between;gap:16px;align-items:baseline;border:0;border-bottom:1px solid var(--line);background:none;padding:8px 0;text-align:left;cursor:pointer;font-size:.86rem;color:var(--muted)}
+.choice-done b{color:var(--jade);font-weight:600;text-align:right}
+.choice-done:hover span{color:var(--ink)}
+.choice-option.is-picked{border-color:var(--jade);background:var(--jade);color:#fff}
+.choice-option.is-picked span{color:rgba(255,255,255,.8)}
+.result-photo{margin:0}
+.result-photo img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r)}
+/* beweging */
+.hero-bg{transform-origin:65% 40%;animation:hero-in 1.8s var(--ease) both,hero-breathe 10s 1.8s ease-in-out infinite alternate}
+.button-book{transition:background-color .35s var(--ease),color .35s var(--ease),box-shadow .35s var(--ease),transform .18s var(--ease)}
+.button-book:active,.button-book.is-pressed{transform:scale(.97);transition-duration:.12s}
+.dur-ind{transition:transform .4s var(--ease)}
+.dur-seg button{transition:color .3s}
+.dur-amount .new{animation:price-in .45s var(--ease) both}
+.dur-amount .old{animation:price-out .45s var(--ease) both}
+.choice-question.is-new{animation:rise .55s var(--ease) both}
+.choice-option{transition:border-color .15s ease,background .2s ease,color .2s ease}
+.choice-result.is-new .result-photo img{animation:bloom .9s var(--ease) both}
+.choice-result.is-new>:not(.result-photo){animation:rise .6s .25s var(--ease) both}
+@keyframes hero-breathe{from{transform:scale(1)}to{transform:scale(1.06)}}
+@keyframes price-in{from{transform:translateY(60%);opacity:0}to{transform:none;opacity:1}}
+@keyframes price-out{to{transform:translateY(-60%);opacity:0}}
+@keyframes bloom{from{clip-path:inset(40% 40% 40% 40% round 80px);transform:scale(1.08)}to{clip-path:inset(0 0 0 0 round 10px);transform:none}}
+
+
 
 /* ---------- veelgestelde vragen ---------- */
 .faq-section{padding-top:96px;padding-bottom:96px;background:#fff}
@@ -503,3 +576,94 @@ a.button{text-decoration:none}
 .faq-item summary:hover{color:var(--jade)}
 .faq-item p{margin:0 0 22px;max-width:680px;color:var(--muted)}
 @media (max-width:700px){.faq-section{padding-top:64px;padding-bottom:64px}.faq-item summary{font-size:1rem;padding:16px 0}}
+
+/* ---------- Motion ronde 2 (gekozen door Kwin, 29 nov) ---------- */
+/* Laadplaats voor de Treatwell-agenda */
+.book-frame-wrap{position:relative;flex:1;display:flex}
+.book-frame{position:relative}
+.agenda-skel{position:absolute;inset:0;z-index:1;background:#fff;border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:12px;transition:opacity .4s ease}
+.agenda-skel.is-done{opacity:0;pointer-events:none}
+.agenda-skel-mark{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.92rem;margin-bottom:6px}
+.agenda-skel-lotus{width:34px;height:36px;background:url(/assets/images/logo-montra.png) center/contain no-repeat;animation:lotus 2.4s ease-in-out infinite}
+.agenda-skel .bar{display:block;height:12px;width:30%;border-radius:6px;background:#f1eaf0;position:relative;overflow:hidden}
+.agenda-skel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.agenda-skel-grid i{height:42px;border-radius:8px;background:#f1eaf0;position:relative;overflow:hidden}
+.agenda-skel .bar::after,.agenda-skel-grid i::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent);animation:shimmer 1.4s infinite}
+@keyframes shimmer{to{transform:translateX(100%)}}
+@keyframes lotus{50%{transform:scale(1.08);opacity:.7}}
+/* Foto's worden zacht scherp */
+img.is-loading{opacity:0;filter:blur(16px);transform:scale(1.04)}
+img.is-loaded{transition:opacity .6s ease,filter .9s ease,transform .9s var(--ease)}
+/* Vragen die openschuiven */
+.faq-item p{overflow:hidden}
+.faq-item.is-closing summary::after{transform:none}
+/* Plek die even oplicht na een sprong */
+.is-target{animation:target-flash 2s ease-out}
+@keyframes target-flash{0%,30%{background-color:#f3e3ef;box-shadow:inset 4px 0 0 var(--jade)}}
+/* Bovenbalk schuift weg op de telefoon */
+.site-header{transition:transform .35s var(--ease)}
+.site-header.is-hidden{transform:translateY(-100%)}
+/* Foto die meevliegt naar de behandeling */
+.fly-photo{position:fixed;z-index:10;object-fit:cover;border-radius:var(--r);pointer-events:none;margin:0}
+/* Veegstrook behandelingen op de telefoon */
+.swipe-dots{display:none}
+@media(max-width:700px){
+  .treatment-grid-swipe{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:2px 16px 6px;scroll-padding-left:16px;scrollbar-width:none}
+  .treatment-grid-swipe::-webkit-scrollbar{display:none}
+  .treatment-grid-swipe .treatment-card{flex:0 0 80%;display:flex;flex-direction:column;scroll-snap-align:start}
+  .treatment-grid-swipe .treatment-media{aspect-ratio:4/3;height:auto}
+  .treatment-grid-swipe .treatment-body{flex:1}
+  .swipe-dots{display:flex;justify-content:center;gap:6px;margin-top:14px}
+  .swipe-dots i{width:7px;height:7px;border-radius:4px;background:#d9ced6;transition:background .2s,width .25s var(--ease)}
+  .swipe-dots i.on{background:var(--jade);width:18px}
+}
+
+/* ---------- Ratree in haar eigen woorden (Over-pagina) ---------- */
+.ratree-voice{margin:28px 0;padding:4px 0 4px 22px;border-left:3px solid var(--jade)}
+.ratree-voice p{font-size:1.12rem;line-height:1.6;color:var(--ink)!important;margin:0 0 12px}
+.ratree-voice footer{font-weight:600;color:var(--jade);font-size:.95rem}
+.ratree-voice footer::before{content:"— "}
+
+/* Regel met sterren onder de afspraakknop: lucht erboven, sterren even groot als de tekst en op één lijn */
+.booking-copy .microcopy{margin-top:18px;display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;line-height:1.3}
+.booking-copy .microcopy .stars{font-size:1em;line-height:1}
+
+/* ---------- Foto in het behandelvenster: hele foto in beeld, zelfde vorm als op de kaart (4:3) ---------- */
+.treatment-modal{width:min(1040px,calc(100vw - 28px))}
+.treatment-detail-grid{grid-template-columns:1fr 1fr;min-height:0;align-items:start}
+.treatment-detail-image{background:none;padding:28px 0 28px 28px;position:sticky;top:0}
+.treatment-detail-image img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r);background:#eee}
+.treatment-detail-copy{padding:34px 36px 30px}
+.treatment-detail-copy h2{font-size:clamp(1.8rem,3vw,2.5rem)}
+@media(max-width:700px){
+  .treatment-detail-shell{padding:0}
+  .treatment-detail-grid{grid-template-columns:1fr}
+  .treatment-detail-image{position:static;padding:0;height:auto}
+  .treatment-detail-image img{border-radius:0}
+  .treatment-detail-shell .modal-close{background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+  .treatment-detail-copy{padding:22px 16px 28px}
+}
+
+/* Contact: zo vind je de ingang */
+.find-us{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:56px;align-items:center;padding-bottom:104px}
+.find-us-photo{margin:0}
+.find-us-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r)}
+.find-us-copy h2{margin-bottom:16px}
+.find-us-copy p{color:var(--muted);max-width:520px;margin:0 0 14px}
+.find-us-copy .button{margin-top:10px}
+@media(max-width:700px){
+  .find-us{grid-template-columns:1fr;gap:24px;padding-bottom:72px}
+  .find-us-photo img{aspect-ratio:4/3;object-position:50% 70%}
+}
+
+/* Over Ratree: foto en tekst bovenaan gelijk, kop in twee regels, foto blijft staan tijdens lezen */
+.trust-page{align-items:start;padding-top:80px}
+.trust-page .trust-media{position:sticky;top:110px}
+.trust-page .trust-copy h1{font-size:clamp(2.2rem,3.4vw,3.3rem);line-height:1.05;max-width:20ch;margin-top:0}
+@media(max-width:1060px){
+  .trust-page .trust-media{position:static}
+}
+@media(max-width:700px){
+  .trust-page{padding-top:40px}
+  .trust-page .trust-copy h1{font-size:clamp(1.9rem,8vw,2.4rem)}
+}
