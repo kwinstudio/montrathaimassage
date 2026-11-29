@@ -337,17 +337,15 @@
   });
 
   // Google Maps: laadt pas na toestemming (melding) of een klik op 'Kaart laden'. Keuze 1 jaar in montra_consent.
-  const loadMap = () => {
-    const wrap = qs('[data-map]');
-    if (!wrap || wrap.classList.contains('is-loaded')) return;
+  const loadMap = () => qsa('[data-map]:not(.is-loaded)').forEach(wrap => {
     wrap.classList.add('is-loaded');
-    wrap.innerHTML = `<iframe title="${T.mapTitle || 'Google Maps'}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${encodeURIComponent(site.address)}&output=embed"></iframe>`;
-  };
+    wrap.innerHTML = `<iframe title="${T.mapTitle || 'Google Maps'}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${encodeURIComponent(site.businessName + ', ' + site.address)}&output=embed"></iframe>`;
+  });
   const getConsent = () => (document.cookie.match(/(?:^|; )montra_consent=(yes|no)/) || [])[1];
   const setConsent = (v) => { document.cookie = `montra_consent=${v}; path=/; max-age=31536000; SameSite=Lax`; };
   const consentBox = qs('[data-consent]');
   const hideConsent = () => { if (consentBox) consentBox.hidden = true; };
-  qs('[data-load-map]')?.addEventListener('click', () => { setConsent('yes'); hideConsent(); loadMap(); });
+  qsa('[data-load-map]').forEach(btn => btn.addEventListener('click', () => { setConsent('yes'); hideConsent(); loadMap(); }));
   qsa('[data-consent-choice]').forEach(btn => btn.addEventListener('click', () => {
     const v = btn.dataset.consentChoice;
     setConsent(v); hideConsent();
