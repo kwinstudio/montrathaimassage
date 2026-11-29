@@ -10,7 +10,8 @@ const fill = (s, vars) => String(s).replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '
 // Nederlands is de bron: prijzen, duur, foto's, openingstijden en contact komen altijd hieruit.
 const baseSite = read('data/site.json');
 const baseTreatments = read('data/treatments.json').filter(t => t.active);
-const basePackages = read('data/packages.json');
+// Pakketten staan uit (Kwin, 29 nov). Zet "active": true in data/packages.json om ze terug te zetten.
+const basePackages = read('data/packages.json').filter(p => p.active);
 const baseLegal = read('data/legal.json');
 const ui = read('data/ui.json');
 const en = read('data/en.json');
@@ -176,19 +177,12 @@ function render(lang, key){
   const pricesSection = () => `
     <section class="section section-pad section-tight-top" id="prijzen">
       <div class="price-table-wrap"><table class="price-table"><thead><tr><th>${esc(t.treatment)}</th><th>30 min</th><th>60 min</th><th>90 min</th><th>120 min</th></tr></thead><tbody>${priceRows}</tbody></table></div>
-      <div class="packages-grid">${packageCards}</div>
+      ${packages.length ? `<div class="packages-grid">${packageCards}</div>` : ''}
       <section class="passes-feature" aria-label="${esc(t.passesAria)}">
         <div class="passes-feature-copy">
-          <span class="eyebrow">${esc(t.passesEyebrow)}</span>
           <h3>${esc(t.passesTitle)}</h3>
         </div>
         <div class="passes-cards">
-          <a class="pass-card" href="${wa(t.waPass5)}" target="_blank" rel="noopener">
-            <span class="pass-kicker">${esc(t.passKicker)}</span><strong>${esc(t.pass5)}</strong><b>€ 300</b><small>${esc(t.passValid)}</small>${saving(60, 5, 300)}<span class="pass-link">${esc(t.passLink)}</span>
-          </a>
-          <a class="pass-card pass-card-featured" href="${wa(t.waPass10)}" target="_blank" rel="noopener">
-            <span class="pass-kicker">${esc(t.passKicker)}</span><strong>${esc(t.pass10)}</strong><b>€ 585</b><small>${esc(t.passValid)}</small>${saving(60, 10, 585)}<span class="pass-link">${esc(t.passLink)}</span>
-          </a>
           <a class="pass-card pass-card-gift" href="${wa(t.waGift)}" target="_blank" rel="noopener">
             <span class="pass-kicker">${esc(t.giftKicker)}</span><strong>${esc(t.giftTitle)}</strong><b>${esc(t.giftPrice)}</b><small>${esc(t.giftNote)}</small><span class="pass-link">${esc(t.passLink)}</span>
           </a>

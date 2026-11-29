@@ -48,9 +48,9 @@
     "pricesEyebrow": "Prijzen",
     "pricesTitle": "Alles in één oogopslag.",
     "treatment": "Behandeling",
-    "passesAria": "Strippenkaart en cadeaubon",
-    "passesEyebrow": "Strippenkaart & cadeaubon",
-    "passesTitle": "Voordelig vaker komen of cadeau geven.",
+    "passesAria": "Cadeaubon",
+    "passesEyebrow": "Cadeaubon",
+    "passesTitle": "Iemand verrassen met een massage.",
     "passKicker": "Strippenkaart",
     "pass5": "5× 60 minuten",
     "pass10": "10× 60 minuten",
@@ -308,10 +308,10 @@
         "slug": "prijzen",
         "nav": "Prijzen",
         "title": "Prijzen Thaise massage Zoetermeer | Montra Thai Massage",
-        "description": "Actuele prijzen van alle massages bij Montra Thai Massage in Zoetermeer, plus pakketten, strippenkaarten en cadeaubonnen.",
+        "description": "Actuele prijzen van alle massages bij Montra Thai Massage in Zoetermeer, plus cadeaubonnen.",
         "eyebrow": "Prijzen",
         "h1": "Alles in één oogopslag.",
-        "lead": "Alle tarieven zijn inclusief btw. Liever vaker komen of iemand verrassen? Kijk dan naar de pakketten, strippenkaarten en cadeaubonnen."
+        "lead": "Alle tarieven zijn inclusief btw. Iemand verrassen? Er zijn ook cadeaubonnen."
       },
       "about": {
         "slug": "over-ratree",
@@ -373,7 +373,7 @@
       },
       "prices": {
         "title": "Je betaalt per tijdsblok.",
-        "text": "Dezelfde prijs voor elke massage met vaste duur. Pakketten, strippenkaart en cadeaubon staan op de prijzenpagina.",
+        "text": "Dezelfde prijs voor elke massage met vaste duur. Cadeaubonnen vind je op de prijzenpagina.",
         "min": "min",
         "all": "Alle prijzen"
       },
@@ -451,9 +451,9 @@
     "pricesEyebrow": "Prices",
     "pricesTitle": "Everything at a glance.",
     "treatment": "Treatment",
-    "passesAria": "Multi-session pass and gift voucher",
-    "passesEyebrow": "Session pass & gift voucher",
-    "passesTitle": "Come more often for less, or give it as a gift.",
+    "passesAria": "Gift voucher",
+    "passesEyebrow": "Gift voucher",
+    "passesTitle": "Surprise someone with a massage.",
     "passKicker": "Session pass",
     "pass5": "5× 60 minutes",
     "pass10": "10× 60 minutes",
@@ -711,10 +711,10 @@
         "slug": "prices",
         "nav": "Prices",
         "title": "Thai massage prices Zoetermeer | Montra Thai Massage",
-        "description": "Current prices for all massages at Montra Thai Massage in Zoetermeer, plus packages, session passes and gift vouchers.",
+        "description": "Current prices for all massages at Montra Thai Massage in Zoetermeer, plus gift vouchers.",
         "eyebrow": "Prices",
         "h1": "Everything at a glance.",
-        "lead": "All rates include VAT. Want to come more often or surprise someone? Take a look at the packages, session passes and gift vouchers."
+        "lead": "All rates include VAT. Want to surprise someone? Gift vouchers are available too."
       },
       "about": {
         "slug": "about",
@@ -776,7 +776,7 @@
       },
       "prices": {
         "title": "You pay per time slot.",
-        "text": "The same price for every massage with a set duration. Packages, the multi-visit pass and gift vouchers are on the prices page.",
+        "text": "The same price for every massage with a set duration. Gift vouchers are on the prices page.",
         "min": "min",
         "all": "All prices"
       },
