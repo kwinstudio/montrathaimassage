@@ -6,6 +6,7 @@
   "email": "info@montrathaimassage.nl",
   "address": "Stephensonstraat 2D, 2723 RN Zoetermeer",
   "kvk": "93738390",
+  "vatId": "NL005039463B69",
   "noEroticText": "Montra Thai Massage biedt geen erotische en/of seksuele diensten aan.",
   "hero": {
     "eyebrow": "Thaise massage in Zoetermeer",
@@ -42,16 +43,16 @@
     {
       "day": "Maandag",
       "dayIndex": 1,
-      "open": false,
-      "from": null,
-      "to": null
+      "open": true,
+      "from": "10:00",
+      "to": "20:00"
     },
     {
       "day": "Dinsdag",
       "dayIndex": 2,
-      "open": true,
-      "from": "18:00",
-      "to": "20:00"
+      "open": false,
+      "from": null,
+      "to": null
     },
     {
       "day": "Woensdag",
@@ -63,16 +64,16 @@
     {
       "day": "Donderdag",
       "dayIndex": 4,
-      "open": true,
-      "from": "18:00",
-      "to": "20:00"
+      "open": false,
+      "from": null,
+      "to": null
     },
     {
       "day": "Vrijdag",
       "dayIndex": 5,
-      "open": true,
-      "from": "10:00",
-      "to": "20:00"
+      "open": false,
+      "from": null,
+      "to": null
     },
     {
       "day": "Zaterdag",
@@ -85,7 +86,7 @@
       "day": "Zondag",
       "dayIndex": 0,
       "open": true,
-      "from": "10:00",
+      "from": "11:00",
       "to": "19:00"
     }
   ],

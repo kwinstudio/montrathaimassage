@@ -10,16 +10,17 @@ Montra Thai Massage is een massagesalon in Zoetermeer (Zuid-Holland). Masseuse: 
 - WhatsApp: 06 23 24 99 25 (https://wa.me/31623249925), liever niet bellen
 - E-mail: info@montrathaimassage.nl
 - KvK: 93738390
+- Btw-id: NL005039463B69
 - Google-reviews: 5.0 uit 30 (https://www.google.com/maps/search/?api=1&query=Montra+Thai+Massage+Stephensonstraat+2D+Zoetermeer&query_place_id=ChIJT42taffPxUcRsH1gfRQK1To)
 
 ## Openingstijden
-- maandag: gesloten
-- dinsdag: 18:00–20:00
+- maandag: 10:00–20:00
+- dinsdag: gesloten
 - woensdag: 10:00–20:00
-- donderdag: 18:00–20:00
-- vrijdag: 10:00–20:00
+- donderdag: gesloten
+- vrijdag: gesloten
 - zaterdag: 10:00–20:00
-- zondag: 10:00–19:00
+- zondag: 11:00–19:00
 
 ## Behandelingen en prijzen (inclusief btw)
 - [Thaise massage](https://montrathaimassage.nl/behandelingen): De klassieke Thaise massage, zonder olie. Ratree werkt met drukpunten en stretches over je hele lichaam, dus je wordt ook bewogen. Actiever dan een oliemassage. Prijzen: 30 min €40, 60 min €65, 90 min €95, 120 min €120.
