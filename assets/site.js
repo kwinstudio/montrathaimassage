@@ -365,7 +365,7 @@
     openBooking(treatment, minutes, e.currentTarget);
   });
 
-  // Google Maps: laadt pas na toestemming (melding) of een klik op 'Kaart laden'. Keuze 1 jaar in montra_consent.
+  // Google Maps: laadt pas na een klik op 'Kaart laden' (of eerder gegeven toestemming). Keuze 1 jaar in montra_consent.
   const loadMap = () => qsa('[data-map]:not(.is-loaded)').forEach(wrap => {
     wrap.classList.add('is-loaded');
     wrap.innerHTML = `<iframe title="${T.mapTitle || 'Google Maps'}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${encodeURIComponent(site.businessName + ', ' + site.address)}&output=embed"></iframe>`;
@@ -383,7 +383,7 @@
   qsa('[data-consent-open]').forEach(btn => btn.addEventListener('click', () => { if (consentBox) { consentBox.hidden = false; qs('button', consentBox)?.focus(); } }));
   const consent = getConsent();
   if (consent === 'yes') loadMap();
-  else if (!consent && consentBox) consentBox.hidden = false;
+  // Geen melding vooraf (Hick's law: geen extra keuze in beeld). Toestemming = zelf op 'Kaart laden' tikken.
 
   const helper = qs('[data-choice-helper]');
   if (helper) {
@@ -517,4 +517,11 @@
   qsa('.js-start-choice').forEach(link=>link.addEventListener('click',()=>{ if(step>=questions.length) resetChoice(); }));
   renderQuestion();
   }
+})();
+
+// Openingstijden in het boekblok: op brede schermen open, op mobiel ingeklapt.
+(() => {
+  const mq = window.matchMedia('(min-width: 701px)');
+  const sync = () => document.querySelectorAll('details[data-open-wide]').forEach(d => { d.open = mq.matches; });
+  sync(); mq.addEventListener?.('change', sync);
 })();

@@ -215,7 +215,7 @@ function render(lang, key){
     </section>`;
 
   const treatmentsSection = ({preview} = {}) => `
-    <section class="section section-pad ${preview ? 'tone-3' : ''}" id="behandelingen"${preview ? ' data-route-step="3"' : ''}>
+    <section class="section section-pad ${preview ? 'tone-3' : 'section-tight-top'}" id="behandelingen"${preview ? ' data-route-step="3"' : ''}>
       ${preview ? `<div class="section-heading">${stepChapter('treatments')}<h2>${esc(t.treatmentsTitle)}</h2></div>` : ''}
       <div class="treatment-grid${preview ? ' treatment-grid-swipe' : ''}">${treatments.map(treatmentCard).join('')}</div>
       ${preview ? `<div class="swipe-dots" aria-hidden="true"></div>` : ''}
@@ -238,22 +238,10 @@ function render(lang, key){
       <a class="choose-link" href="${P('choice')}"><span>${esc(S.choose.finder)}</span><strong>${esc(t.choiceTeaserCta)} ${ARROW}</strong></a>
     </section>`;
 
-  // Home, op de mat: de echte Thaise stof van de salon
-  const matSection = () => `
-    <section class="mat section-pad" data-route-step="3">
-      <figure class="mat-photo">${pic('/assets/images/salon-ratree-behandeltafel.jpg', {alt: S.mat.photoAlt, sizes: '(min-width: 900px) 800px, 92vw'})}</figure>
-      <div class="mat-copy">
-        ${chapter('03', S.mat.label)}
-        <h2>${esc(S.mat.title)}</h2>
-        <p>${esc(site.trust.secondaryText || '')}</p>
-        <ol class="mat-points">${t.trustPoints.map(([title, text]) => `<li><strong>${esc(title)}</strong><span>${esc(text)}</span></li>`).join('')}</ol>
-      </div>
-    </section>`;
-
   const priceRows = treatments.map(tr => {
     if (!tr.durations?.length) return `<tr><th scope="row">${esc(tr.shortName || tr.name)}</th><td colspan="4">${esc(t.durationsOnRequest)}</td></tr>`;
     const by = Object.fromEntries(tr.durations.map(d => [d.minutes, d]));
-    return `<tr><th scope="row">${esc(tr.shortName || tr.name)}</th>${[30,60,90,120].map(m => `<td>${by[m] ? `<a class="price-link js-book" href="${esc(twCart(tr, by[m]))}" target="_blank" rel="noopener" data-treatment="${esc(tr.id)}" data-minutes="${m}" aria-label="${esc(`${t.book}: ${tr.name}, ${m} ${t.minutes}`)}">${euro(by[m].price)}</a>` : '—'}</td>`).join('')}</tr>`;
+    return `<tr><th scope="row">${esc(tr.shortName || tr.name)}</th>${[30,60,90,120].map(m => `<td data-label="${m} min"${by[m] ? '' : ' class="is-empty"'}>${by[m] ? `<a class="price-link js-book" href="${esc(twCart(tr, by[m]))}" target="_blank" rel="noopener" data-treatment="${esc(tr.id)}" data-minutes="${m}" aria-label="${esc(`${t.book}: ${tr.name}, ${m} ${t.minutes}`)}">${euro(by[m].price)}</a>` : '—'}</td>`).join('')}</tr>`;
   }).join('');
   const priceFor = (m) => Math.min(...treatments.flatMap(tr => (tr.durations || []).filter(d => d.minutes === m).map(d => d.price)));
   const saving = (minutes, times, price) => { const n = priceFor(minutes) * times - price; return Number.isFinite(n) && n > 0 ? `<em class="saving">${esc(fill(S.save, {n}))}</em>` : ''; };
@@ -290,8 +278,7 @@ function render(lang, key){
         ${teaser || !A ? `<${H}>${esc(site.trust.title)}</${H}>
         <p class="trust-intro">${esc(site.trust.text)}</p>` : `<h1>${esc(A.title)}</h1>
         <p class="trust-intro">${esc(A.intro)}</p>
-        <blockquote class="ratree-voice">${A.voice.map(v => `<p>${esc(v)}</p>`).join('')}<footer>${esc(A.signature)}</footer></blockquote>
-        <p>${esc(site.trust.text)}</p>`}
+        <blockquote class="ratree-voice">${A.voice.map(v => `<p>${esc(v)}</p>`).join('')}<footer>${esc(A.signature)}</footer></blockquote>`}
         ${teaser ? `<a class="text-link" href="${P('about')}">${esc(S.meet.more)} ${ARROW}</a>` : `<p>${esc(site.trust.secondaryText || '')}</p><p>${esc(site.trust.closingText || '')}</p>`}
       </div>
     </section>
@@ -304,7 +291,7 @@ function render(lang, key){
     const H = main ? 'h1' : 'h2';
     return `
     <section class="reviews-section section-pad tone-5" id="reviews"${main ? '' : ' data-route-step="5"'}>
-      <div class="review-copy">${main ? pageChapter() : stepChapter('reviews')}<${H}>${esc(main ? t.reviewsTitle : S.rest.title)}</${H}><div class="review-actions"><a class="button button-primary" href="${esc(site.reviews.googleMapsUrl)}" target="_blank" rel="noopener">${esc(t.reviewsView)}</a><a class="text-link" href="${esc(site.reviews.writeReviewUrl)}" target="_blank" rel="noopener">${esc(t.reviewsWrite)}</a></div></div>
+      <div class="review-copy">${main ? pageChapter() : stepChapter('reviews')}<${H}>${esc(main ? t.reviewsTitle : S.rest.title)}</${H}><div class="review-actions"><a class="button button-primary" href="${esc(site.reviews.googleMapsUrl)}" target="_blank" rel="noopener">${esc(t.reviewsView)}</a>${main ? `<a class="text-link" href="${esc(site.reviews.writeReviewUrl)}" target="_blank" rel="noopener">${esc(t.reviewsWrite)}</a>` : ''}</div></div>
       <div class="review-score"><div class="score-line"><strong>${site.reviews.rating.toFixed(1)}</strong><span class="stars" aria-hidden="true">★★★★★</span></div><p>${esc(fill(t.reviewsCount, {n: site.reviews.count}))}</p></div>
     </section>`;
   };
@@ -316,9 +303,9 @@ function render(lang, key){
     <section class="booking-band section-pad tone-6"${key === 'home' ? ' data-route-step="6"' : ''}>
       <div class="booking-copy">${key === 'home' ? stepChapter('contact') : chapter(num(ROUTE.length), S.book.label)}<h2>${esc(site.booking.title)}</h2><p>${esc(site.booking.note)}</p>
         <div class="booking-actions"><a class="button button-book button-lg js-book" href="${esc(site.treatwell.bookingUrl)}" target="_blank" rel="noopener">${esc(t.book)} ${ARROW}</a><a class="text-link" href="https://wa.me/${site.phoneInternational}" target="_blank" rel="noopener">${esc(t.whatsappQuestion)}</a></div>
-        <p class="microcopy"><span class="stars" aria-hidden="true">★★★★★</span> ${esc(proof)} · <span data-open-today></span></p>
+        <p class="microcopy"><span data-open-today></span></p>
       </div>
-      <div class="booking-hours"><span class="eyebrow">${esc(S.book.hours)}</span><ul>${shortHours}</ul></div>
+      <details class="booking-hours" data-open-wide><summary class="eyebrow">${esc(S.book.hours)}</summary><ul>${shortHours}</ul></details>
     </section>`;
 
   // Onderaan elke pagina: de volgende stap van het bezoek
@@ -352,10 +339,13 @@ function render(lang, key){
   const priceRef = treatments.find(tr => tr.durations?.length >= 4) || treatments[0];
   const pricesText = (priceRef?.durations || []).map(d => `${d.minutes} ${lang === 'nl' ? 'minuten' : 'minutes'} €${d.price}`).join(', ');
   const faqItems = (t.faq?.items || []).map(([q, a]) => [q, fill(a, {prices: pricesText, min: Math.min(...treatments.flatMap(x => (x.durations || []).map(d => d.price))), max: Math.max(...treatments.flatMap(x => (x.durations || []).map(d => d.price))), hours: hoursText, address: site.address, phone: site.phoneDisplay})]);
+  const FAQ_TOP = 4;
+  const faqItem = ([q, a]) => `<details class="faq-item"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`;
   const faqSection = () => faqItems.length ? `
     <section class="faq-section section-pad" id="${lang === 'nl' ? 'vragen' : 'faq'}">
       <div class="section-heading"><h2>${esc(t.faq.title)}</h2></div>
-      <div class="faq-list">${faqItems.map(([q, a]) => `<details class="faq-item"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
+      <div class="faq-list">${faqItems.slice(0, FAQ_TOP).map(faqItem).join('')}</div>
+      ${faqItems.length > FAQ_TOP ? `<details class="faq-more"><summary>${esc(fill(t.faq.more, {n: faqItems.length - FAQ_TOP}))}</summary><div class="faq-list">${faqItems.slice(FAQ_TOP).map(faqItem).join('')}</div></details>` : ''}
     </section>` : '';
   const openingRows = site.openingHours.map(h => `<div class="hours-row"><span>${esc(t.days[h.dayIndex] || h.day)}</span><strong>${h.open ? `${esc(h.from)}–${esc(h.to)}` : esc(t.closed)}</strong></div>`).join('');
   const SOCIAL_ICONS = {
@@ -394,11 +384,11 @@ function render(lang, key){
   const findUsSection = () => t.findUs ? `
     <section class="find-us section-pad section-tight-top">
       <figure class="find-us-photo">${pic('/assets/images/salon-voordeur.jpg', {alt: t.findUs.alt, sizes: '(min-width: 900px) 420px, 92vw'})}</figure>
-      <div class="find-us-copy"><span class="eyebrow">${esc(t.findUs.eyebrow)}</span><h2>${esc(t.findUs.title)}</h2><p>${esc(t.findUs.text)}</p><p>${esc(site.address)}</p><a class="button button-ghost" href="${esc(site.reviews.googleMapsUrl)}" target="_blank" rel="noopener">${esc(t.directions)}</a></div>
+      <div class="find-us-copy"><span class="eyebrow">${esc(t.findUs.eyebrow)}</span><h2>${esc(t.findUs.title)}</h2><p>${esc(t.findUs.text)}</p><a class="button button-ghost" href="${esc(site.reviews.googleMapsUrl)}" target="_blank" rel="noopener">${esc(t.directions)}</a></div>
     </section>` : '';
   const contactSection = () => `
     <section class="contact-section section-pad section-tight-top" id="contact">
-      <div class="contact-card"><span class="eyebrow">${esc(t.contactEyebrow)}</span><h2>Montra Thai Massage</h2><a href="https://wa.me/${site.phoneInternational}" target="_blank" rel="noopener">WhatsApp ${esc(site.phoneDisplay)}</a><a href="tel:+${site.phoneInternational}">${esc(t.phone)} ${esc(site.phoneDisplay)}</a><a href="mailto:${esc(site.email)}">${esc(site.email)}</a><p>${esc(site.address)}</p><p class="no-erotic">${esc(site.noEroticText)}</p><div class="contact-actions"><a class="button button-ghost" href="https://wa.me/${site.phoneInternational}" target="_blank" rel="noopener">${esc(t.whatsappQuestion)}</a><a class="button button-ghost" href="${esc(site.reviews.googleMapsUrl)}" target="_blank" rel="noopener">${esc(t.directions)}</a></div><div class="social-links" aria-label="${esc(t.socialAria)}">${socialLinks}</div><small>${esc(t.kvk)} ${esc(site.kvk)}${site.vatId ? ` · ${esc(t.vat)} ${esc(site.vatId)}` : ''}</small></div>
+      <div class="contact-card"><span class="eyebrow">${esc(t.contactEyebrow)}</span><h2>Montra Thai Massage</h2><a href="https://wa.me/${site.phoneInternational}" target="_blank" rel="noopener">WhatsApp ${esc(site.phoneDisplay)}</a><a href="tel:+${site.phoneInternational}">${esc(t.phone)} ${esc(site.phoneDisplay)}</a><a href="mailto:${esc(site.email)}">${esc(site.email)}</a><p>${esc(site.address)}</p><p class="no-erotic">${esc(site.noEroticText)}</p><div class="social-links" aria-label="${esc(t.socialAria)}">${socialLinks}</div><small>${esc(t.kvk)} ${esc(site.kvk)}${site.vatId ? ` · ${esc(t.vat)} ${esc(site.vatId)}` : ''}</small></div>
       <div class="hours-card"><span class="eyebrow">${esc(t.hoursEyebrow)}</span>${openingRows}<p class="hours-note">${esc(t.hoursNote)}</p></div>
       <div class="map-card"><div class="map-placeholder" data-map><div><span class="map-icon">${PIN}</span><h3>${esc(streetAddress)}</h3><p>${esc(postalCity)}</p><button class="button button-primary" data-load-map>${esc(t.loadMap)}</button><small>${esc(t.mapNote)}</small></div></div></div>
     </section>`;
@@ -418,13 +408,13 @@ function render(lang, key){
 
   /* ---------- pagina-inhoud ---------- */
   const body = {
-    home: () => homeHero() + aboutSection({teaser: true}) + chooseSection() + treatmentsSection({preview: true}) + ribbon() + matSection() + ribbon() + reviewsSection() + restGallery() + faqSection() + bookingBand(),
+    home: () => homeHero() + aboutSection({teaser: true}) + chooseSection() + treatmentsSection({preview: true}) + ribbon() + reviewsSection() + restGallery() + faqSection() + bookingBand(),
     treatments: () => pageHero(page) + treatmentsSection() + nextStep() + bookingBand(),
     choice: () => choiceSection() + nextStep() + bookingBand(),
     prices: () => pageHero(page) + pricesSection() + nextStep() + bookingBand(),
     about: () => aboutSection() + gallerySection() + nextStep() + bookingBand(),
-    reviews: () => reviewsSection({main: true}) + gallerySection() + nextStep() + bookingBand(),
-    contact: () => pageHero(page) + bookSection() + contactSection() + findUsSection() + faqSection(),
+    reviews: () => reviewsSection({main: true}) + nextStep() + bookingBand(),
+    contact: () => pageHero(page) + bookSection() + contactSection() + findUsSection(),
     legal: () => pageHero(page) + legalPage(),
     notfound: () => pageHero(page) + notFoundLinks()
   }[key]();
@@ -482,7 +472,7 @@ function render(lang, key){
       {'@type': 'ListItem', position: 1, name: t.navHome || 'Home', item: urlFor(lang, 'home')},
       {'@type': 'ListItem', position: 2, name: page.nav, item: pageUrl}
     ]}]),
-    ...((key === 'home' || key === 'contact') && faqItems.length ? [{'@type': 'FAQPage', '@id': `${pageUrl}#faq`, mainEntity: faqItems.map(([q, a]) => ({'@type': 'Question', name: q, acceptedAnswer: {'@type': 'Answer', text: a}}))}] : [])
+    ...(key === 'home' && faqItems.length ? [{'@type': 'FAQPage', '@id': `${pageUrl}#faq`, mainEntity: faqItems.map(([q, a]) => ({'@type': 'Question', name: q, acceptedAnswer: {'@type': 'Answer', text: a}}))}] : [])
   ];
   const schema = {'@context': 'https://schema.org', '@graph': graph};
 
@@ -549,14 +539,14 @@ function render(lang, key){
   </main>
 
   <div class="ribbon ribbon-footer" aria-hidden="true"></div>
-  <footer class="site-footer section-pad"><div class="footer-grid"><div class="footer-brand"><strong>Montra Thai Massage</strong><p>${esc(site.address)}<br><a href="tel:+${site.phoneInternational}">${esc(site.phoneDisplay)}</a><br><a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p><p class="footer-ids">${esc(t.kvk)} ${esc(site.kvk)}${site.vatId ? `<br>${esc(t.vat)} ${esc(site.vatId)}` : ''}</p>${socialIcons('footer-follow', ['google'])}${footerProof()}</div><nav class="footer-nav" aria-label="${esc(t.footerNavAria)}"><p class="footer-head">${esc(t.footerNavAria)}</p>${PAGE_KEYS.map(k => navLink(k)).join('')}</nav><div class="footer-links"><p class="footer-head">${esc(t.footerInfo)}</p>${Object.entries(t.legalTitles).map(([k, v]) => `<a href="${legalHref(k)}">${esc(v)}</a>`).join('')}<button type="button" data-consent-open>${esc(t.consent.settings)}</button></div>${key === 'contact' ? '' : `<div class="footer-map map-placeholder" data-map><div><p>${esc(site.address)}</p><button type="button" class="button button-ghost" data-load-map>${esc(t.loadMap)}</button><small>${esc(t.mapNote)}</small></div></div>`}</div><div class="footer-bottom"><span>© 2026 Montra Thai Massage</span><span>${esc(site.noEroticText)}</span></div></footer>
+  <footer class="site-footer section-pad"><div class="footer-grid"><div class="footer-brand"><strong>Montra Thai Massage</strong><p>${esc(site.address)}<br><a href="tel:+${site.phoneInternational}">${esc(site.phoneDisplay)}</a><br><a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p>${socialIcons('footer-follow', ['google'])}${footerProof()}</div><nav class="footer-nav" aria-label="${esc(t.footerNavAria)}"><p class="footer-head">${esc(t.footerNavAria)}</p>${PAGE_KEYS.map(k => navLink(k)).join('')}</nav><div class="footer-links"><p class="footer-head">${esc(t.footerInfo)}</p>${Object.entries(t.legalTitles).map(([k, v]) => `<a href="${legalHref(k)}">${esc(v)}</a>`).join('')}<button type="button" data-consent-open>${esc(t.consent.settings)}</button></div>${key === 'contact' ? '' : `<div class="footer-map map-placeholder" data-map><div><p>${esc(site.address)}</p><button type="button" class="button button-ghost" data-load-map>${esc(t.loadMap)}</button><small>${esc(t.mapNote)}</small></div></div>`}</div><div class="footer-bottom"><span>© 2026 Montra Thai Massage · ${esc(t.kvk)} ${esc(site.kvk)}</span><span>${esc(site.noEroticText)}</span></div></footer>
 
   <section class="consent" data-consent role="region" aria-label="${esc(t.consent.aria)}" hidden>
     <strong>${esc(t.consent.title)}</strong>
     <p>${esc(t.consent.text)} <a href="${legalHref('privacy')}">${esc(t.consent.more)}</a></p>
     <div class="consent-actions"><button type="button" class="button button-primary" data-consent-choice="yes">${esc(t.consent.accept)}</button><button type="button" class="button button-ghost" data-consent-choice="no">${esc(t.consent.decline)}</button></div>
   </section>
-  <div class="mobile-sticky"><a class="button button-book js-book" href="${esc(site.treatwell.bookingUrl)}" target="_blank" rel="noopener">${esc(t.book)} ${ARROW}</a><small><span class="stars" aria-hidden="true">★★★★★</span> ${esc(proof)}</small></div>
+  <div class="mobile-sticky"><a class="button button-book js-book" href="${esc(site.treatwell.bookingUrl)}" target="_blank" rel="noopener">${esc(t.book)} ${ARROW}</a></div>
 
 
   ${key === 'contact' ? '' : `<dialog class="modal book-modal" id="book-modal" aria-labelledby="book-modal-title">
