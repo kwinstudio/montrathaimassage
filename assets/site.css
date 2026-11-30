@@ -211,6 +211,11 @@ main .ribbon{display:none}
 .booking-hours ul{list-style:none;margin:0;padding:0}
 .booking-hours li{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:.94rem}
 .booking-hours .eyebrow{color:var(--saffron-soft)}
+.booking-hours summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.booking-hours summary::-webkit-details-marker{display:none}
+.booking-hours summary::after{content:"+";font-size:1.2rem;line-height:1;transition:transform .25s ease}
+.booking-hours[open] summary::after{transform:rotate(45deg)}
+@media(min-width:701px){.booking-hours summary{pointer-events:none}.booking-hours summary::after{display:none}}
 
 /* Pagina's */
 .page-hero{padding-top:96px;padding-bottom:64px}
@@ -321,7 +326,7 @@ a.button{text-decoration:none}
 /* Footer: nacht */
 .ribbon-footer{margin-top:0}
 .site-footer{background:var(--night);color:#efe7df;padding-top:56px;padding-bottom:32px}
-.footer-grid{display:grid;grid-template-columns:1.15fr .7fr .9fr 1.45fr;gap:40px;align-items:start}
+.footer-grid{display:grid;grid-template-columns:1.4fr .8fr 1fr;gap:40px;align-items:start}
 .footer-brand strong{display:block;font-size:1rem}
 .footer-brand p{margin:8px 0 0;color:rgba(255,255,255,.7);font-size:.88rem;line-height:1.65}
 .footer-brand p a{color:inherit;text-decoration:none}
@@ -338,7 +343,7 @@ a.button{text-decoration:none}
 .footer-map .button-ghost:hover{background:rgba(255,255,255,.1)}
 .footer-map.map-placeholder.is-loaded{padding:0;overflow:hidden}
 .footer-map.map-placeholder iframe{min-height:0;height:200px}
-@media (max-width:1000px){.footer-grid{grid-template-columns:1.2fr .8fr 1fr}.footer-map.map-placeholder{grid-column:1/-1}}
+
 .footer-follow{display:flex;gap:10px}
 .footer-proof{margin-top:22px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .footer-proof .footer-head{margin-bottom:2px}
@@ -580,6 +585,12 @@ a.button{text-decoration:none}
 .faq-item[open] summary::after{transform:rotate(45deg)}
 .faq-item summary:hover{color:var(--jade)}
 .faq-item p{margin:0 0 22px;max-width:680px;color:var(--muted)}
+.faq-more{max-width:820px}
+.faq-more>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:10px 0;font-weight:600;color:var(--jade);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.faq-more>summary::-webkit-details-marker{display:none}
+.faq-more>summary::after{content:"+";font-size:1.2rem;line-height:1;text-decoration:none}
+.faq-more[open]>summary{display:none}
+.faq-more .faq-list{border-top:0}
 @media (max-width:700px){.faq-section{padding-top:64px;padding-bottom:64px}.faq-item summary{font-size:1rem;padding:16px 0}}
 
 /* ---------- Motion ronde 2 (gekozen door Kwin, 29 nov) ---------- */
@@ -680,3 +691,33 @@ img.is-loaded{transition:opacity .6s ease,filter .9s ease,transform .9s var(--ea
 .hero-type .tw.is-blurred{filter:blur(10px);opacity:0}
 .lead-rest{margin-top:0}
 @media(max-width:700px){.hero-type{font-size:1.1rem}}
+
+/* Mobiel, Hick's law: per scherm zo min mogelijk keuzes */
+@media(max-width:700px){
+  .booking-band{padding-top:56px;padding-bottom:56px;gap:24px}
+  .booking-hours{border-top:1px solid rgba(255,255,255,.18);padding-top:14px}
+  .booking-hours summary{padding:6px 0;margin:0}
+  .booking-hours[open] ul{margin-top:8px}
+  /* Prijzen: per behandeling een blok, geen tabel die van het scherm valt */
+  .price-table-wrap{overflow:visible}
+  .price-table{min-width:0}
+  .price-table thead{display:none}
+  .price-table,.price-table tbody,.price-table tr,.price-table th{display:block}
+  .price-table tr{display:flex;flex-wrap:wrap;gap:8px;padding:16px;border-bottom:1px solid var(--line)}
+  .price-table tbody tr:last-child{border-bottom:0}
+  .price-table th[scope=row]{flex-basis:100%;padding:0 0 2px;border:0;font-size:1.02rem}
+  .price-table td{display:block;padding:0;border:0}
+  .price-table td.is-empty{display:none}
+  .price-table td[colspan]{padding:0;color:var(--muted)}
+  .price-table .price-link{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:64px;min-height:52px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;text-decoration:none;line-height:1.2}
+  .price-table .price-link::before{content:attr(data-minutes) " min";font-size:.72rem;color:var(--muted);font-weight:500}
+  /* Footer: kort. Pagina's staan al in het menu bovenaan */
+  .site-footer{padding-top:36px}
+  .footer-grid{grid-template-columns:1fr;gap:24px}
+  .footer-nav{display:none}
+  .footer-links{flex-direction:row;flex-wrap:wrap;gap:6px 16px}
+  .footer-links .footer-head{flex-basis:100%;margin-bottom:2px}
+  .footer-proof{margin-top:18px}
+  .footer-bottom{margin-top:24px}
+  .mobile-sticky{padding-top:8px}
+}

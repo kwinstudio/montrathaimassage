@@ -426,6 +426,7 @@
       "save": "€ {n} voordeliger dan los"
     },
     "faq": {
+      "more": "Nog {n} vragen",
       "title": "Veelgestelde vragen",
       "items": [
         [
@@ -927,6 +928,7 @@
       "save": "€ {n} less than booking separately"
     },
     "faq": {
+      "more": "{n} more questions",
       "title": "Frequently asked questions",
       "items": [
         [
