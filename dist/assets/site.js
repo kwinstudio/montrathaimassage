@@ -383,7 +383,8 @@
   qsa('[data-consent-open]').forEach(btn => btn.addEventListener('click', () => { if (consentBox) { consentBox.hidden = false; qs('button', consentBox)?.focus(); } }));
   const consent = getConsent();
   if (consent === 'yes') loadMap();
-  // Geen melding vooraf (Hick's law: geen extra keuze in beeld). Toestemming = zelf op 'Kaart laden' tikken.
+  // Melding alleen op desktop; op mobiel geen extra keuze in beeld (Hick's law), daar is 'Kaart laden' de toestemming.
+  else if (!consent && consentBox && window.matchMedia('(min-width: 701px)').matches) consentBox.hidden = false;
 
   const helper = qs('[data-choice-helper]');
   if (helper) {
@@ -519,7 +520,7 @@
   }
 })();
 
-// Openingstijden in het boekblok: op brede schermen open, op mobiel ingeklapt.
+// Openingstijden en extra vragen: op brede schermen open (zoals altijd), op mobiel ingeklapt.
 (() => {
   const mq = window.matchMedia('(min-width: 701px)');
   const sync = () => document.querySelectorAll('details[data-open-wide]').forEach(d => { d.open = mq.matches; });
