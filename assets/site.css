@@ -175,6 +175,40 @@ main .ribbon{display:none}
 .treatment-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;margin-bottom:16px}
 .treatment-meta span{font-size:.72rem;padding:5px 8px;border-radius:3px;background:var(--plum-tint);color:#4a3a45}
 .treatment-meta span:empty{display:none}
+/* Reviewcitaten */
+.review-quotes{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:8px}
+.review-quote{margin:0;border-top:2px solid var(--jade);padding-top:18px}
+.review-quote .stars{display:block;color:var(--saffron-soft);letter-spacing:.1em;font-size:1rem;margin-bottom:8px}
+.review-quote figcaption .text-link{font-size:.84rem}
+.review-quote blockquote{margin:0 0 12px;font-size:1.02rem;line-height:1.5}
+.review-quote blockquote::before{content:"“"}
+.review-quote blockquote::after{content:"”"}
+.review-quote figcaption{font-size:.84rem;color:var(--muted)}
+.review-quote figcaption strong{color:var(--ink);font-weight:600}
+/* Eerste bezoek: vijf momenten naast elkaar op één lijn (desktop), compacte lijst op telefoon */
+.visit{padding-top:88px;padding-bottom:88px;border-top:1px solid var(--line)}
+.visit-head{display:flex;align-items:baseline;justify-content:space-between;gap:40px;margin-bottom:44px}
+.visit-head p{margin:0;color:var(--muted)}
+.visit-line{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:28px;border-top:2px solid var(--jade)}
+.visit-line li{position:relative;padding-top:24px}
+.visit-line li::before{content:"";position:absolute;left:0;top:-7px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--jade)}
+.visit-when{display:block;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--jade);margin-bottom:6px}
+.visit-line strong{display:block;font-size:1.06rem;line-height:1.3;margin-bottom:4px}
+.visit-line p{margin:0;color:var(--muted);font-size:.94rem;line-height:1.45}
+.visit-more{display:inline-block;margin-top:36px}
+@media(max-width:1000px){
+  .visit{padding-top:56px;padding-bottom:56px}
+  .visit-head{display:block;margin-bottom:24px}
+  .visit-head p{margin-top:8px}
+  .visit-line{grid-template-columns:1fr;gap:0;border-top:0;border-left:2px solid var(--jade);margin-left:5px}
+  .visit-line li{padding:0 0 16px 22px}
+  .visit-line li:last-child{padding-bottom:0}
+  .visit-line li::before{left:-7px;top:3px}
+  .visit-when{display:inline;margin:0 8px 0 0;font-size:.68rem}
+  .visit-line strong{display:inline;font-size:1rem}
+  .visit-line p{font-size:.9rem;margin-top:2px}
+  .visit-more{margin-top:20px;font-size:.92rem}
+}
 .treatment-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid var(--line)}
 .treatment-actions .button{padding:9px 12px;font-size:.8rem}
 .treatment-actions .text-link{font-size:.85rem}
@@ -490,6 +524,7 @@ a.button{text-decoration:none}
   .treatment-topline h3{font-size:1.08rem;margin-bottom:2px}
   .treatment-body p{font-size:.84rem;margin:6px 0 10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .treatment-meta{display:none}
+  .review-quotes{grid-template-columns:1fr;gap:0}
   .treatment-actions{padding-top:10px}
   .treatment-actions .button{padding:7px 9px;font-size:.74rem}
   .treatment-actions .text-link{font-size:.78rem}

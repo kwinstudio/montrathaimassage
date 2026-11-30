@@ -306,8 +306,17 @@ function render(lang, key){
     <section class="reviews-section section-pad tone-5" id="reviews"${main ? '' : ' data-route-step="5"'}>
       <div class="review-copy">${main ? pageChapter() : stepChapter('reviews')}<${H}>${esc(main ? t.reviewsTitle : S.rest.title)}</${H}><div class="review-actions"><a class="button button-primary" href="${esc(site.reviews.googleMapsUrl)}" target="_blank" rel="noopener">${esc(t.reviewsView)}</a><a class="text-link${main ? '' : ' hide-mob'}" href="${esc(site.reviews.writeReviewUrl)}" target="_blank" rel="noopener">${esc(t.reviewsWrite)}</a></div></div>
       <div class="review-score"><div class="score-line"><strong>${site.reviews.rating.toFixed(1)}</strong><span class="stars" aria-hidden="true">★★★★★</span></div><p>${esc(fill(t.reviewsCount, {n: site.reviews.count}))}</p></div>
+      ${(site.reviews.quotes || []).length ? `<div class="review-quotes">${site.reviews.quotes.map((q, i) => `<figure class="review-quote${i ? ' hide-mob' : ''}"><span class="stars" role="img" aria-label="${esc(fill(t.reviewStarsAria, {n: q.rating || 5}))}">${'★'.repeat(q.rating || 5)}</span><blockquote>${esc(q.text)}</blockquote><figcaption><strong>${esc(q.name)}</strong>${q.translated ? ` · ${esc(t.reviewTranslated)}` : ''}${q.url ? ` · <a class="text-link" href="${esc(q.url)}" target="_blank" rel="noopener">${esc(t.reviewReadFull)} <span aria-hidden="true">↗</span></a>` : ` · ${esc(t.reviewQuoteSource)}`}</figcaption></figure>`).join('')}</div>` : ''}
     </section>`;
   };
+
+  // Eerste bezoek: een verticale lijn met vijf momenten, gelabeld met tijd in plaats van nummers.
+  const visitSection = () => t.visit ? `
+    <section class="visit section-pad" id="${lang === 'nl' ? 'eerste-bezoek' : 'first-visit'}">
+      <div class="visit-head"><h2>${esc(t.visit.title)}</h2><p>${esc(t.visit.lead)}</p></div>
+      <ol class="visit-line">${t.visit.steps.map(([when, title, text]) => `<li><span class="visit-when">${esc(when)}</span><strong>${esc(title)}</strong><p>${esc(text)}</p></li>`).join('')}</ol>
+      ${t.visit.more ? `<a class="text-link visit-more" href="#${lang === 'nl' ? 'vragen' : 'faq'}">${esc(t.visit.more)} ${ARROW}</a>` : ''}
+    </section>` : '';
 
   const restGallery = () => `<div class="rest-strip section-pad tone-5" aria-hidden="true">${[0, 2, 3].map(i => site.gallery[i]).filter(Boolean).map(g => pic(g.src, {sizes: '(min-width: 900px) 400px, 33vw'})).join('')}</div>`;
 
@@ -421,7 +430,7 @@ function render(lang, key){
 
   /* ---------- pagina-inhoud ---------- */
   const body = {
-    home: () => homeHero() + aboutSection({teaser: true}) + chooseSection() + treatmentsSection({preview: true}) + ribbon() + matSection() + ribbon() + reviewsSection() + restGallery() + faqSection() + bookingBand(),
+    home: () => homeHero() + aboutSection({teaser: true}) + chooseSection() + treatmentsSection({preview: true}) + ribbon() + matSection() + visitSection() + ribbon() + reviewsSection() + restGallery() + faqSection() + bookingBand(),
     treatments: () => pageHero(page) + treatmentsSection() + nextStep() + bookingBand(),
     choice: () => choiceSection() + nextStep() + bookingBand(),
     prices: () => pageHero(page) + pricesSection() + nextStep() + bookingBand(),
@@ -646,7 +655,7 @@ ${hours}
 ## Behandelingen en prijzen (inclusief btw)
 ${tl}
 
-Strippenkaart: 5× 60 minuten €300 of 10× 60 minuten €585, aan te vragen via WhatsApp; niet geldig voor aromatherapie en hotstone massage. Cadeaubon op aanvraag. Duo massage (met z'n tweeën tegelijk) is mogelijk in overleg via WhatsApp. Geen erotische en/of seksuele diensten. Annuleren of verplaatsen is gratis tot 24 uur voor de afspraak; binnen 24 uur wordt 50% van het behandelbedrag gerekend, bij niet verschijnen zonder bericht 100%. Te laat komen kan de behandeling inkorten tegen het volledige tarief.
+Strippenkaart: 5× 60 minuten €300 of 10× 60 minuten €585, aan te vragen via WhatsApp; niet geldig voor aromatherapie. Cadeaubon op aanvraag. Duo massage (met z'n tweeën tegelijk) is mogelijk in overleg via WhatsApp. Geen erotische en/of seksuele diensten. Annuleren of verplaatsen is gratis tot 24 uur voor de afspraak; binnen 24 uur wordt 50% van het behandelbedrag gerekend, bij niet verschijnen zonder bericht 100%. Te laat komen kan de behandeling inkorten tegen het volledige tarief.
 
 ## Pagina's (Nederlands)
 ${pages}

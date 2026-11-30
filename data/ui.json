@@ -51,7 +51,7 @@
     "passesAria": "Strippenkaart en cadeaubon",
     "passesEyebrow": "Cadeaubon",
     "passesTitle": "Vaker komen of iemand verrassen.",
-    "passNot": "Niet geldig voor aromatherapie en hotstone massage.",
+    "passNot": "Niet geldig voor aromatherapie.",
     "passKicker": "Strippenkaart",
     "pass5": "5× 60 minuten",
     "pass10": "10× 60 minuten",
@@ -467,7 +467,7 @@
         ],
         [
           "Is er een strippenkaart?",
-          "Ja. Een strippenkaart van 5× 60 minuten kost €300, van 10× 60 minuten €585. Hij geldt niet voor aromatherapie en hotstone massage. Je vraagt hem aan via WhatsApp."
+          "Ja. Een strippenkaart van 5× 60 minuten kost €300, van 10× 60 minuten €585. Hij geldt niet voor aromatherapie. Je vraagt hem aan via WhatsApp."
         ],
         [
           "Kunnen we met z'n tweeën tegelijk een massage krijgen?",
@@ -489,7 +489,11 @@
     "vat": "Btw-id",
     "followOn": "Montra op {name} (opent in een nieuw tabblad)",
     "followAria": "Volg Montra",
-    "footerProof": {"head": "Beoordelingen", "line": "{r} op {name}, {n} reviews", "aria": "{r} van 5 sterren op {name}, {n} reviews (opent in een nieuw tabblad)"},
+    "footerProof": {
+      "head": "Beoordelingen",
+      "line": "{r} op {name}, {n} reviews",
+      "aria": "{r} van 5 sterren op {name}, {n} reviews (opent in een nieuw tabblad)"
+    },
     "agendaLoading": "Agenda van Treatwell wordt geladen",
     "consent": {
       "title": "Google Maps op deze site",
@@ -499,7 +503,43 @@
       "more": "Meer in de privacyverklaring",
       "settings": "Cookie-instellingen",
       "aria": "Toestemming voor cookies"
-    }
+    },
+    "reviewQuoteSource": "Google-review",
+    "reviewTranslated": "vertaald",
+    "visit": {
+      "title": "Je eerste bezoek.",
+      "lead": "Van boeken tot naar huis, in vijf momenten.",
+      "more": "Meer vragen? Bekijk de veelgestelde vragen",
+      "steps": [
+        [
+          "Boeken",
+          "Online via Treatwell",
+          "Kies een massage en een tijd."
+        ],
+        [
+          "Aankomen",
+          "Stephensonstraat 2D",
+          "Glazen deur bij brievenbus 2-D, 2e verdieping."
+        ],
+        [
+          "Vooraf",
+          "Kort gesprek",
+          "Waar zit het en hoe stevig?"
+        ],
+        [
+          "Tijdens",
+          "Jij houdt de regie",
+          "Te hard of te zacht? Zeg het gerust."
+        ],
+        [
+          "Daarna",
+          "Rustig aan",
+          "Drink wat water en doe het kalm aan."
+        ]
+      ]
+    },
+    "reviewStarsAria": "{n} van 5 sterren op Google",
+    "reviewReadFull": "Lees op Google"
   },
   "en": {
     "htmlLang": "en",
@@ -553,7 +593,7 @@
     "passesAria": "Session pass and gift voucher",
     "passesEyebrow": "Gift voucher",
     "passesTitle": "Come more often, or surprise someone.",
-    "passNot": "Not valid for aromatherapy and hot stone massage.",
+    "passNot": "Not valid for aromatherapy.",
     "passKicker": "Session pass",
     "pass5": "5× 60 minutes",
     "pass10": "10× 60 minutes",
@@ -969,7 +1009,7 @@
         ],
         [
           "Is there a session pass?",
-          "Yes. A pass for 5× 60 minutes costs €300, for 10× 60 minutes €585. It is not valid for aromatherapy and hot stone massage. You request it via WhatsApp."
+          "Yes. A pass for 5× 60 minutes costs €300, for 10× 60 minutes €585. It is not valid for aromatherapy. You request it via WhatsApp."
         ],
         [
           "Can the two of us get a massage at the same time?",
@@ -991,7 +1031,11 @@
     "vat": "VAT ID",
     "followOn": "Montra on {name} (opens in a new tab)",
     "followAria": "Follow Montra",
-    "footerProof": {"head": "Reviews", "line": "{r} on {name}, {n} reviews", "aria": "{r} out of 5 stars on {name}, {n} reviews (opens in a new tab)"},
+    "footerProof": {
+      "head": "Reviews",
+      "line": "{r} on {name}, {n} reviews",
+      "aria": "{r} out of 5 stars on {name}, {n} reviews (opens in a new tab)"
+    },
     "agendaLoading": "Loading the Treatwell calendar",
     "consent": {
       "title": "Google Maps on this site",
@@ -1001,6 +1045,42 @@
       "more": "More in the privacy statement",
       "settings": "Cookie settings",
       "aria": "Cookie consent"
-    }
+    },
+    "reviewQuoteSource": "Google review",
+    "reviewTranslated": "translated from Dutch",
+    "visit": {
+      "title": "Your first visit.",
+      "lead": "From booking to heading home, in five moments.",
+      "more": "More questions? See the FAQ",
+      "steps": [
+        [
+          "Booking",
+          "Online via Treatwell",
+          "Pick your massage and a free time."
+        ],
+        [
+          "Arriving",
+          "Stephensonstraat 2D",
+          "Glass door by letterbox 2-D, 2nd floor."
+        ],
+        [
+          "Before",
+          "A short talk",
+          "Where does it hurt, and how firm?"
+        ],
+        [
+          "During",
+          "You stay in control",
+          "Too hard or too soft? Just say so."
+        ],
+        [
+          "Afterwards",
+          "Take it easy",
+          "Drink some water and take it slow."
+        ]
+      ]
+    },
+    "reviewStarsAria": "{n} out of 5 stars on Google",
+    "reviewReadFull": "Read on Google"
   }
 }

@@ -384,7 +384,12 @@
   const consent = getConsent();
   if (consent === 'yes') loadMap();
   // Melding alleen op desktop; op mobiel geen extra keuze in beeld (Hick's law), daar is 'Kaart laden' de toestemming.
-  else if (!consent && consentBox && window.matchMedia('(min-width: 701px)').matches) consentBox.hidden = false;
+  // Pas na wat scrollen, zodat de melding niet over de reviewregel en openingstijd in de hero valt.
+  else if (!consent && consentBox && window.matchMedia('(min-width: 701px)').matches) {
+    const showConsent = () => { if (window.scrollY > window.innerHeight * 0.6 && !getConsent()) { consentBox.hidden = false; window.removeEventListener('scroll', showConsent); } };
+    window.addEventListener('scroll', showConsent, {passive: true});
+    showConsent();
+  }
 
   const helper = qs('[data-choice-helper]');
   if (helper) {

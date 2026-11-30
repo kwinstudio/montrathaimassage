@@ -8,7 +8,18 @@
       "title": "Thai massage in Zoetermeer, with Ratree",
       "copy": "Stiff shoulders, a long week, or just an hour of doing nothing. With oil or without, gentle or firm, from 30 to 120 minutes.",
       "typeLead": "Massage for",
-      "typeWords": ["stiff shoulders", "a head full of noise", "a stiff neck", "a long week", "muscles after sport", "peace of mind", "a tight lower back", "a moment for yourself", "tired legs", "doing nothing at all"],
+      "typeWords": [
+        "stiff shoulders",
+        "a head full of noise",
+        "a stiff neck",
+        "a long week",
+        "muscles after sport",
+        "peace of mind",
+        "a tight lower back",
+        "a moment for yourself",
+        "tired legs",
+        "doing nothing at all"
+      ],
       "typeRest": "With oil or without, gentle or firm, from 30 to 120 minutes.",
       "primaryCta": "Book now",
       "secondaryCta": "Find my massage",
@@ -60,6 +71,30 @@
     "seo": {
       "title": "Thai Massage Zoetermeer | Montra Thai Massage",
       "description": "Thai massage in Zoetermeer with Ratree: Thai, aromatherapy, sports, deep tissue and more. A 60-minute Thai massage costs €65. Book online through Treatwell."
+    },
+    "reviews": {
+      "quotes": [
+        {
+          "name": "M. A.",
+          "rating": 5,
+          "url": "https://maps.app.goo.gl/rV2X4pjof6eAXe6v6",
+          "text": "She really listened to my concerns, asked about the areas that were bothering me, and adjusted the massage to exactly what my body needed."
+        },
+        {
+          "name": "Wendy de L.",
+          "rating": 5,
+          "url": "https://maps.app.goo.gl/spWMK5Jut6rJiSE4A",
+          "translated": true,
+          "text": "She really tuned in to what my body needed at that moment and gave me tips and exercises."
+        },
+        {
+          "name": "Wimmy van der S.",
+          "rating": 5,
+          "url": "https://maps.app.goo.gl/Tp8D1EawRWZM4DRR6",
+          "translated": true,
+          "text": "My first massage ever, because of my back, and Ratree helped me enormously!"
+        }
+      ]
     }
   },
   "treatments": {
