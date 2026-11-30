@@ -419,7 +419,6 @@
         "title": "Zin gekregen? Plan je massage.",
         "text": "Kies een behandeling en een vrije tijd in de agenda. Een vraag stellen kan via WhatsApp."
       },
-      "friction": "Je ziet meteen welke tijden vrij zijn.",
       "openToday": "Vandaag open tot {t}",
       "openLater": "Vandaag open vanaf {t}",
       "closedToday": "Vandaag gesloten, {day} weer open",
@@ -435,7 +434,7 @@
         ],
         [
           "Wat trek ik aan?",
-          "Kom in makkelijke kleding waarin je goed kunt bewegen, zoals een joggingbroek en een T-shirt. Bij de Thaise massage houd je die aan. Kies je een massage met olie, vraag Ratree dan vooraf even via WhatsApp hoe dat gaat."
+          "Kom in makkelijke kleding waarin je goed kunt bewegen, zoals een joggingbroek en een T-shirt. Bij de Thaise massage houd je die aan. Bij een massage met olie houd je je onderbroek aan."
         ],
         [
           "Doet een Thaise massage pijn?",
@@ -920,7 +919,6 @@
         "title": "Feel like it? Plan your massage.",
         "text": "Pick a treatment and a free time in the calendar. Questions are welcome on WhatsApp."
       },
-      "friction": "You see straight away which times are free.",
       "openToday": "Open today until {t}",
       "openLater": "Open today from {t}",
       "closedToday": "Closed today, open again {day}",
@@ -936,7 +934,7 @@
         ],
         [
           "What should I wear?",
-          "Come in comfortable clothes you can move in, like joggers and a T-shirt. For the Thai massage you keep them on. If you choose a massage with oil, ask Ratree on WhatsApp beforehand how it works."
+          "Come in comfortable clothes you can move in, like joggers and a T-shirt. For the Thai massage you keep them on. For a massage with oil you keep your underwear on."
         ],
         [
           "Does Thai massage hurt?",
