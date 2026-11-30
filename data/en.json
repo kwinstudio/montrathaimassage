@@ -76,16 +76,23 @@
       "quotes": [
         {
           "name": "M. A.",
+          "rating": 5,
+          "url": "https://maps.app.goo.gl/rV2X4pjof6eAXe6v6",
           "text": "She really listened to my concerns, asked about the areas that were bothering me, and adjusted the massage to exactly what my body needed."
         },
         {
-          "name": "Warisa S.",
-          "text": "The massage therapist is very kind and thoughtful. She asked about my symptoms, and tried on with a soft press before the massage."
+          "name": "Wendy de L.",
+          "rating": 5,
+          "url": "https://maps.app.goo.gl/spWMK5Jut6rJiSE4A",
+          "translated": true,
+          "text": "She really tuned in to what my body needed at that moment and gave me tips and exercises."
         },
         {
-          "name": "Wendy de L.",
-          "text": "She really tuned in to what my body needed at that moment and gave me tips and exercises.",
-          "translated": true
+          "name": "Wimmy van der S.",
+          "rating": 5,
+          "url": "https://maps.app.goo.gl/Tp8D1EawRWZM4DRR6",
+          "translated": true,
+          "text": "My first massage ever, because of my back, and Ratree helped me enormously!"
         }
       ]
     }

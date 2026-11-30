@@ -71,15 +71,21 @@
     "quotes": [
       {
         "name": "Wendy de L.",
-        "text": "Zij stemde echt af op wat mijn lijf nodig had op dit moment en gaf tips en oefeningen mee."
+        "text": "Zij stemde echt af op wat mijn lijf nodig had op dit moment en gaf tips en oefeningen mee.",
+        "rating": 5,
+        "url": "https://maps.app.goo.gl/spWMK5Jut6rJiSE4A"
       },
       {
         "name": "Wimmy van der S.",
-        "text": "Voor het eerst naar een massage geweest omdat ik last had van m’n rug en daarbij heeft Ratree mij ontzettend goed geholpen!"
+        "text": "Voor het eerst naar een massage geweest omdat ik last had van m’n rug en daarbij heeft Ratree mij ontzettend goed geholpen!",
+        "rating": 5,
+        "url": "https://maps.app.goo.gl/Tp8D1EawRWZM4DRR6"
       },
       {
         "name": "Semra E.",
-        "text": "Vanaf het begin voelde ik me op mijn gemak en je merkt echt dat ze weet wat ze doet."
+        "text": "Vanaf het begin voelde ik me op mijn gemak en je merkt echt dat ze weet wat ze doet.",
+        "rating": 5,
+        "url": "https://maps.app.goo.gl/jSuDfLB6aEEBeGed9"
       }
     ]
   },

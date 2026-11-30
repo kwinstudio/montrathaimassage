@@ -504,44 +504,42 @@
       "settings": "Cookie-instellingen",
       "aria": "Toestemming voor cookies"
     },
-    "pressureAria": "Druk: {label}",
-    "pressureEnds": [
-      "zacht",
-      "stevig"
-    ],
     "reviewQuoteSource": "Google-review",
     "reviewTranslated": "vertaald",
     "visit": {
-      "title": "Zo gaat je eerste bezoek.",
-      "lead": "Nog nooit bij Montra geweest? Dit kun je verwachten, van boeken tot naar huis gaan.",
+      "title": "Je eerste bezoek.",
+      "lead": "Van boeken tot naar huis, in vijf momenten.",
+      "more": "Meer vragen? Bekijk de veelgestelde vragen",
       "steps": [
         [
-          "Bij het boeken",
+          "Boeken",
           "Online via Treatwell",
-          "Je kiest de massage en een tijd die vrij is. Je krijgt meteen een bevestiging, met een link om te verzetten."
+          "Kies een massage en een tijd."
         ],
         [
-          "Bij aankomst",
+          "Aankomen",
           "Stephensonstraat 2D",
-          "De glazen deur met het logo van Montra, naast brievenbus 2-D. Montra zit op de 2e verdieping. Kom een paar minuten voor je tijd."
+          "Glazen deur bij brievenbus 2-D, 2e verdieping."
         ],
         [
-          "Voor de massage",
-          "Een kort gesprek",
-          "Je vertelt Ratree waar het zit, hoe stevig je het wilt en of je zwanger bent of ergens last van hebt."
+          "Vooraf",
+          "Kort gesprek",
+          "Waar zit het en hoe stevig?"
         ],
         [
           "Tijdens",
           "Jij houdt de regie",
-          "Bij de Thaise massage houd je je kleding aan, bij olie je onderbroek. Te hard of te zacht? Zeg het, ook halverwege."
+          "Te hard of te zacht? Zeg het gerust."
         ],
         [
           "Daarna",
           "Rustig aan",
-          "Drink wat water en doe het even kalm aan. Ratree geeft soms oefeningen mee voor thuis."
+          "Drink wat water en doe het kalm aan."
         ]
       ]
-    }
+    },
+    "reviewStarsAria": "{n} van 5 sterren op Google",
+    "reviewReadFull": "Lees op Google"
   },
   "en": {
     "htmlLang": "en",
@@ -1048,43 +1046,41 @@
       "settings": "Cookie settings",
       "aria": "Cookie consent"
     },
-    "pressureAria": "Pressure: {label}",
-    "pressureEnds": [
-      "gentle",
-      "firm"
-    ],
     "reviewQuoteSource": "Google review",
     "reviewTranslated": "translated from Dutch",
     "visit": {
       "title": "Your first visit.",
-      "lead": "Never been to Montra? Here is what to expect, from booking to heading home.",
+      "lead": "From booking to heading home, in five moments.",
+      "more": "More questions? See the FAQ",
       "steps": [
         [
-          "When booking",
+          "Booking",
           "Online via Treatwell",
-          "Pick the massage and a free time. You get a confirmation straight away, with a link to reschedule."
+          "Pick your massage and a free time."
         ],
         [
-          "On arrival",
+          "Arriving",
           "Stephensonstraat 2D",
-          "The glass door with the Montra logo, next to letterbox 2-D. Montra is on the 2nd floor. Arrive a few minutes early."
+          "Glass door by letterbox 2-D, 2nd floor."
         ],
         [
-          "Before the massage",
+          "Before",
           "A short talk",
-          "Tell Ratree where it hurts, how firm you like it, and whether you are pregnant or have any complaints."
+          "Where does it hurt, and how firm?"
         ],
         [
           "During",
           "You stay in control",
-          "For Thai massage you keep your clothes on, with oil you keep your underwear on. Too hard or too soft? Say so, even halfway."
+          "Too hard or too soft? Just say so."
         ],
         [
           "Afterwards",
           "Take it easy",
-          "Drink some water and take it slow. Ratree sometimes gives you exercises for at home."
+          "Drink some water and take it slow."
         ]
       ]
-    }
+    },
+    "reviewStarsAria": "{n} out of 5 stars on Google",
+    "reviewReadFull": "Read on Google"
   }
 }
