@@ -51,7 +51,7 @@
     "passesAria": "Strippenkaart en cadeaubon",
     "passesEyebrow": "Cadeaubon",
     "passesTitle": "Vaker komen of iemand verrassen.",
-    "passNot": "Niet geldig voor aromatherapie en hotstone massage.",
+    "passNot": "Niet geldig voor aromatherapie.",
     "passKicker": "Strippenkaart",
     "pass5": "5× 60 minuten",
     "pass10": "10× 60 minuten",
@@ -467,7 +467,7 @@
         ],
         [
           "Is er een strippenkaart?",
-          "Ja. Een strippenkaart van 5× 60 minuten kost €300, van 10× 60 minuten €585. Hij geldt niet voor aromatherapie en hotstone massage. Je vraagt hem aan via WhatsApp."
+          "Ja. Een strippenkaart van 5× 60 minuten kost €300, van 10× 60 minuten €585. Hij geldt niet voor aromatherapie. Je vraagt hem aan via WhatsApp."
         ],
         [
           "Kunnen we met z'n tweeën tegelijk een massage krijgen?",
@@ -489,7 +489,11 @@
     "vat": "Btw-id",
     "followOn": "Montra op {name} (opent in een nieuw tabblad)",
     "followAria": "Volg Montra",
-    "footerProof": {"head": "Beoordelingen", "line": "{r} op {name}, {n} reviews", "aria": "{r} van 5 sterren op {name}, {n} reviews (opent in een nieuw tabblad)"},
+    "footerProof": {
+      "head": "Beoordelingen",
+      "line": "{r} op {name}, {n} reviews",
+      "aria": "{r} van 5 sterren op {name}, {n} reviews (opent in een nieuw tabblad)"
+    },
     "agendaLoading": "Agenda van Treatwell wordt geladen",
     "consent": {
       "title": "Google Maps op deze site",
@@ -499,6 +503,44 @@
       "more": "Meer in de privacyverklaring",
       "settings": "Cookie-instellingen",
       "aria": "Toestemming voor cookies"
+    },
+    "pressureAria": "Druk: {label}",
+    "pressureEnds": [
+      "zacht",
+      "stevig"
+    ],
+    "reviewQuoteSource": "Google-review",
+    "reviewTranslated": "vertaald",
+    "visit": {
+      "title": "Zo gaat je eerste bezoek.",
+      "lead": "Nog nooit bij Montra geweest? Dit kun je verwachten, van boeken tot naar huis gaan.",
+      "steps": [
+        [
+          "Bij het boeken",
+          "Online via Treatwell",
+          "Je kiest de massage en een tijd die vrij is. Je krijgt meteen een bevestiging, met een link om te verzetten."
+        ],
+        [
+          "Bij aankomst",
+          "Stephensonstraat 2D",
+          "De glazen deur met het logo van Montra, naast brievenbus 2-D. Montra zit op de 2e verdieping. Kom een paar minuten voor je tijd."
+        ],
+        [
+          "Voor de massage",
+          "Een kort gesprek",
+          "Je vertelt Ratree waar het zit, hoe stevig je het wilt en of je zwanger bent of ergens last van hebt."
+        ],
+        [
+          "Tijdens",
+          "Jij houdt de regie",
+          "Bij de Thaise massage houd je je kleding aan, bij olie je onderbroek. Te hard of te zacht? Zeg het, ook halverwege."
+        ],
+        [
+          "Daarna",
+          "Rustig aan",
+          "Drink wat water en doe het even kalm aan. Ratree geeft soms oefeningen mee voor thuis."
+        ]
+      ]
     }
   },
   "en": {
@@ -553,7 +595,7 @@
     "passesAria": "Session pass and gift voucher",
     "passesEyebrow": "Gift voucher",
     "passesTitle": "Come more often, or surprise someone.",
-    "passNot": "Not valid for aromatherapy and hot stone massage.",
+    "passNot": "Not valid for aromatherapy.",
     "passKicker": "Session pass",
     "pass5": "5× 60 minutes",
     "pass10": "10× 60 minutes",
@@ -969,7 +1011,7 @@
         ],
         [
           "Is there a session pass?",
-          "Yes. A pass for 5× 60 minutes costs €300, for 10× 60 minutes €585. It is not valid for aromatherapy and hot stone massage. You request it via WhatsApp."
+          "Yes. A pass for 5× 60 minutes costs €300, for 10× 60 minutes €585. It is not valid for aromatherapy. You request it via WhatsApp."
         ],
         [
           "Can the two of us get a massage at the same time?",
@@ -991,7 +1033,11 @@
     "vat": "VAT ID",
     "followOn": "Montra on {name} (opens in a new tab)",
     "followAria": "Follow Montra",
-    "footerProof": {"head": "Reviews", "line": "{r} on {name}, {n} reviews", "aria": "{r} out of 5 stars on {name}, {n} reviews (opens in a new tab)"},
+    "footerProof": {
+      "head": "Reviews",
+      "line": "{r} on {name}, {n} reviews",
+      "aria": "{r} out of 5 stars on {name}, {n} reviews (opens in a new tab)"
+    },
     "agendaLoading": "Loading the Treatwell calendar",
     "consent": {
       "title": "Google Maps on this site",
@@ -1001,6 +1047,44 @@
       "more": "More in the privacy statement",
       "settings": "Cookie settings",
       "aria": "Cookie consent"
+    },
+    "pressureAria": "Pressure: {label}",
+    "pressureEnds": [
+      "gentle",
+      "firm"
+    ],
+    "reviewQuoteSource": "Google review",
+    "reviewTranslated": "translated from Dutch",
+    "visit": {
+      "title": "Your first visit.",
+      "lead": "Never been to Montra? Here is what to expect, from booking to heading home.",
+      "steps": [
+        [
+          "When booking",
+          "Online via Treatwell",
+          "Pick the massage and a free time. You get a confirmation straight away, with a link to reschedule."
+        ],
+        [
+          "On arrival",
+          "Stephensonstraat 2D",
+          "The glass door with the Montra logo, next to letterbox 2-D. Montra is on the 2nd floor. Arrive a few minutes early."
+        ],
+        [
+          "Before the massage",
+          "A short talk",
+          "Tell Ratree where it hurts, how firm you like it, and whether you are pregnant or have any complaints."
+        ],
+        [
+          "During",
+          "You stay in control",
+          "For Thai massage you keep your clothes on, with oil you keep your underwear on. Too hard or too soft? Say so, even halfway."
+        ],
+        [
+          "Afterwards",
+          "Take it easy",
+          "Drink some water and take it slow. Ratree sometimes gives you exercises for at home."
+        ]
+      ]
     }
   }
 }

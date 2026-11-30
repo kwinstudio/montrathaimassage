@@ -1,6 +1,7 @@
 [
   {
     "id": "traditional-thai",
+    "pressureRange": [3, 4],
     "name": "Thaise massage",
     "shortName": "Thaise massage",
     "typeLabel": "Traditioneel · zonder olie",
@@ -41,6 +42,7 @@
   },
   {
     "id": "aromatherapy",
+    "pressureRange": [1, 3],
     "name": "Aromatherapie-massage",
     "shortName": "Aromatherapie",
     "typeLabel": "Ontspanning · etherische olie",
@@ -81,6 +83,7 @@
   },
   {
     "id": "relaxation",
+    "pressureRange": [1, 3],
     "name": "Ontspanningsmassage",
     "shortName": "Ontspanningsmassage",
     "typeLabel": "Ontspanning · rustig",
@@ -121,6 +124,7 @@
   },
   {
     "id": "thai-sport",
+    "pressureRange": [4, 4],
     "name": "Sportmassage",
     "shortName": "Sportmassage",
     "typeLabel": "Sport · doelgericht",
@@ -161,6 +165,7 @@
   },
   {
     "id": "deep-tissue",
+    "pressureRange": [4, 5],
     "name": "Deep tissue massage",
     "shortName": "Deep tissue",
     "typeLabel": "Diep · intensief",
@@ -201,6 +206,7 @@
   },
   {
     "id": "neck-back-shoulders",
+    "pressureRange": [2, 4],
     "name": "Rug-, schouder- en nekmassage",
     "shortName": "Rug, schouders & nek",
     "typeLabel": "Gericht · bovenlichaam",
@@ -231,6 +237,7 @@
   },
   {
     "id": "rheumatism",
+    "pressureRange": [1, 2],
     "name": "Reuma massage",
     "shortName": "Reuma massage",
     "typeLabel": "Zacht · aangepast",
@@ -261,6 +268,7 @@
   },
   {
     "id": "pregnancy",
+    "pressureRange": [1, 2],
     "name": "Zwangerschapsmassage",
     "shortName": "Zwangerschapsmassage",
     "typeLabel": "Zacht · voor zwangeren",
@@ -291,6 +299,7 @@
   },
   {
     "id": "oncology",
+    "pressureRange": [1, 2],
     "name": "Oncologie massage",
     "shortName": "Oncologie massage",
     "typeLabel": "Zacht · zorgvuldig afgestemd",

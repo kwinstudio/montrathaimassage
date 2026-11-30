@@ -13,7 +13,18 @@
     "title": "Thaise massage in Zoetermeer, bij Ratree",
     "copy": "Vaste schouders, een zware week of gewoon even niks hoeven. Met olie of zonder, zacht of stevig, van 30 tot 120 minuten.",
     "typeLead": "Massage voor",
-    "typeWords": ["vaste schouders", "een hoofd vol drukte", "een stijve nek", "een zware week", "spieren na het sporten", "rust in je hoofd", "een lage rug die vastzit", "een moment voor jezelf", "vermoeide benen", "even niks hoeven"],
+    "typeWords": [
+      "vaste schouders",
+      "een hoofd vol drukte",
+      "een stijve nek",
+      "een zware week",
+      "spieren na het sporten",
+      "rust in je hoofd",
+      "een lage rug die vastzit",
+      "een moment voor jezelf",
+      "vermoeide benen",
+      "even niks hoeven"
+    ],
     "typeRest": "Met olie of zonder, zacht of stevig, van 30 tot 120 minuten.",
     "primaryCta": "Afspraak maken",
     "secondaryCta": "Vind mijn massage",
@@ -56,7 +67,21 @@
     "count": 34,
     "text": "Bekijk de actuele Google-beoordeling en ervaringen van bezoekers.",
     "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Montra+Thai+Massage+Stephensonstraat+2D+Zoetermeer&query_place_id=ChIJT42taffPxUcRsH1gfRQK1To",
-    "writeReviewUrl": "https://search.google.com/local/writereview?placeid=ChIJT42taffPxUcRsH1gfRQK1To"
+    "writeReviewUrl": "https://search.google.com/local/writereview?placeid=ChIJT42taffPxUcRsH1gfRQK1To",
+    "quotes": [
+      {
+        "name": "Wendy de L.",
+        "text": "Zij stemde echt af op wat mijn lijf nodig had op dit moment en gaf tips en oefeningen mee."
+      },
+      {
+        "name": "Wimmy van der S.",
+        "text": "Voor het eerst naar een massage geweest omdat ik last had van m’n rug en daarbij heeft Ratree mij ontzettend goed geholpen!"
+      },
+      {
+        "name": "Semra E.",
+        "text": "Vanaf het begin voelde ik me op mijn gemak en je merkt echt dat ze weet wat ze doet."
+      }
+    ]
   },
   "booking": {
     "title": "Boek je afspraak online.",
