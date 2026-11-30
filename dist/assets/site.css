@@ -326,7 +326,7 @@ a.button{text-decoration:none}
 /* Footer: nacht */
 .ribbon-footer{margin-top:0}
 .site-footer{background:var(--night);color:#efe7df;padding-top:56px;padding-bottom:32px}
-.footer-grid{display:grid;grid-template-columns:1.4fr .8fr 1fr;gap:40px;align-items:start}
+.footer-grid{display:grid;grid-template-columns:1.15fr .7fr .9fr 1.45fr;gap:40px;align-items:start}
 .footer-brand strong{display:block;font-size:1rem}
 .footer-brand p{margin:8px 0 0;color:rgba(255,255,255,.7);font-size:.88rem;line-height:1.65}
 .footer-brand p a{color:inherit;text-decoration:none}
@@ -343,6 +343,7 @@ a.button{text-decoration:none}
 .footer-map .button-ghost:hover{background:rgba(255,255,255,.1)}
 .footer-map.map-placeholder.is-loaded{padding:0;overflow:hidden}
 .footer-map.map-placeholder iframe{min-height:0;height:200px}
+@media (max-width:1000px){.footer-grid{grid-template-columns:1.2fr .8fr 1fr}.footer-map.map-placeholder{grid-column:1/-1}}
 
 .footer-follow{display:flex;gap:10px}
 .footer-proof{margin-top:22px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
