@@ -371,6 +371,16 @@ function render(lang, key){
     treatwell: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="m9 14.8 2.1 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
   };
   const followLinks = (site.socials || []).filter(s => s.url && SOCIAL_ICONS[s.kind]);
+  const footerProof = () => {
+    const F = t.footerProof;
+    const fmt = r => r.toFixed(1).replace('.', lang === 'nl' ? ',' : '.');
+    const rows = [
+      {name: 'Google', url: site.reviews.googleMapsUrl, r: site.reviews.rating, n: site.reviews.count},
+      {name: 'Treatwell', url: site.treatwell.bookingUrl, r: site.treatwell.rating, n: site.treatwell.reviewCount},
+    ].filter(x => x.r && x.n);
+    if (!rows.length) return '';
+    return `<div class="footer-proof"><p class="footer-head">${esc(F.head)}</p>${rows.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener" aria-label="${esc(fill(F.aria, {r: fmt(x.r), name: x.name, n: x.n}))}"><span class="stars" aria-hidden="true">★★★★★</span><span>${esc(fill(F.line, {r: fmt(x.r), name: x.name, n: x.n}))}</span></a>`).join('')}</div>`;
+  };
   const socialIcons = (cls, skip = []) => followLinks.length ? `<div class="${cls}" role="group" aria-label="${esc(t.followAria)}">${followLinks.filter(s => !skip.includes(s.kind)).map(s => `<a class="social-icon social-${esc(s.kind)}" href="${esc(s.url)}" target="_blank" rel="noopener" aria-label="${esc(fill(t.followOn, {name: s.label}))}">${SOCIAL_ICONS[s.kind]}</a>`).join('')}</div>` : '';
   const socialLinks = (site.socials || []).filter(s => s.url).map(s => `<a class="card-icon social-${esc(s.kind || 'link')}" href="${esc(s.url)}" target="_blank" rel="noopener" aria-label="${esc(s.label)}" title="${esc(s.label)}">${CARD_ICONS[s.kind] || esc(s.label)}</a>`).join('');
   const tw = site.treatwell;
@@ -539,7 +549,7 @@ function render(lang, key){
   </main>
 
   <div class="ribbon ribbon-footer" aria-hidden="true"></div>
-  <footer class="site-footer section-pad"><div class="footer-grid"><div class="footer-brand"><strong>Montra Thai Massage</strong><p>${esc(site.address)}<br><a href="tel:+${site.phoneInternational}">${esc(site.phoneDisplay)}</a><br><a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p><p class="footer-ids">${esc(t.kvk)} ${esc(site.kvk)}${site.vatId ? `<br>${esc(t.vat)} ${esc(site.vatId)}` : ''}</p>${socialIcons('footer-follow', ['google'])}</div><nav class="footer-nav" aria-label="${esc(t.footerNavAria)}"><p class="footer-head">${esc(t.footerNavAria)}</p>${PAGE_KEYS.map(k => navLink(k)).join('')}</nav><div class="footer-links"><p class="footer-head">${esc(t.footerInfo)}</p>${Object.entries(t.legalTitles).map(([k, v]) => `<a href="${legalHref(k)}">${esc(v)}</a>`).join('')}<button type="button" data-consent-open>${esc(t.consent.settings)}</button></div>${key === 'contact' ? '' : `<div class="footer-map map-placeholder" data-map><div><p>${esc(site.address)}</p><button type="button" class="button button-ghost" data-load-map>${esc(t.loadMap)}</button><small>${esc(t.mapNote)}</small></div></div>`}</div><div class="footer-bottom"><span>© 2026 Montra Thai Massage</span><span>${esc(site.noEroticText)}</span></div></footer>
+  <footer class="site-footer section-pad"><div class="footer-grid"><div class="footer-brand"><strong>Montra Thai Massage</strong><p>${esc(site.address)}<br><a href="tel:+${site.phoneInternational}">${esc(site.phoneDisplay)}</a><br><a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p><p class="footer-ids">${esc(t.kvk)} ${esc(site.kvk)}${site.vatId ? `<br>${esc(t.vat)} ${esc(site.vatId)}` : ''}</p>${socialIcons('footer-follow', ['google'])}${footerProof()}</div><nav class="footer-nav" aria-label="${esc(t.footerNavAria)}"><p class="footer-head">${esc(t.footerNavAria)}</p>${PAGE_KEYS.map(k => navLink(k)).join('')}</nav><div class="footer-links"><p class="footer-head">${esc(t.footerInfo)}</p>${Object.entries(t.legalTitles).map(([k, v]) => `<a href="${legalHref(k)}">${esc(v)}</a>`).join('')}<button type="button" data-consent-open>${esc(t.consent.settings)}</button></div>${key === 'contact' ? '' : `<div class="footer-map map-placeholder" data-map><div><p>${esc(site.address)}</p><button type="button" class="button button-ghost" data-load-map>${esc(t.loadMap)}</button><small>${esc(t.mapNote)}</small></div></div>`}</div><div class="footer-bottom"><span>© 2026 Montra Thai Massage</span><span>${esc(site.noEroticText)}</span></div></footer>
 
   <section class="consent" data-consent role="region" aria-label="${esc(t.consent.aria)}" hidden>
     <strong>${esc(t.consent.title)}</strong>
