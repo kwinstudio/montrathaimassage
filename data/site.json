@@ -53,7 +53,7 @@
   },
   "reviews": {
     "rating": 5,
-    "count": 30,
+    "count": 34,
     "text": "Bekijk de actuele Google-beoordeling en ervaringen van bezoekers.",
     "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Montra+Thai+Massage+Stephensonstraat+2D+Zoetermeer&query_place_id=ChIJT42taffPxUcRsH1gfRQK1To",
     "writeReviewUrl": "https://search.google.com/local/writereview?placeid=ChIJT42taffPxUcRsH1gfRQK1To"
@@ -170,6 +170,8 @@
   "treatwell": {
     "bookingUrl": "https://trea.tw/UwpEyFs9DgBiqKqP5",
     "widgetUrl": "https://widget.treatwell.nl/salon/549599/menu/",
-    "venueId": "549599"
+    "venueId": "549599",
+    "rating": 5,
+    "reviewCount": 6
   }
 }

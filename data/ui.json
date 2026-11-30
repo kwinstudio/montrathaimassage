@@ -332,7 +332,7 @@
         "slug": "reviews",
         "nav": "Reviews",
         "title": "Reviews | Montra Thai Massage Zoetermeer",
-        "description": "Montra Thai Massage in Zoetermeer heeft een 5,0 uit 30 Google-reviews. Lees ze of schrijf er zelf een."
+        "description": "Montra Thai Massage in Zoetermeer heeft een 5,0 uit 34 Google-reviews. Lees ze of schrijf er zelf een."
       },
       "contact": {
         "slug": "contact",
@@ -488,6 +488,7 @@
     "vat": "Btw-id",
     "followOn": "Montra op {name} (opent in een nieuw tabblad)",
     "followAria": "Volg Montra",
+    "footerProof": {"head": "Beoordelingen", "line": "{r} op {name}, {n} reviews", "aria": "{r} van 5 sterren op {name}, {n} reviews (opent in een nieuw tabblad)"},
     "agendaLoading": "Agenda van Treatwell wordt geladen",
     "consent": {
       "title": "Google Maps op deze site",
@@ -832,7 +833,7 @@
         "slug": "reviews",
         "nav": "Reviews",
         "title": "Reviews | Montra Thai Massage Zoetermeer",
-        "description": "Montra Thai Massage in Zoetermeer is rated 5.0 from 30 Google reviews. Read them or write your own."
+        "description": "Montra Thai Massage in Zoetermeer is rated 5.0 from 34 Google reviews. Read them or write your own."
       },
       "contact": {
         "slug": "contact",
@@ -988,6 +989,7 @@
     "vat": "VAT ID",
     "followOn": "Montra on {name} (opens in a new tab)",
     "followAria": "Follow Montra",
+    "footerProof": {"head": "Reviews", "line": "{r} on {name}, {n} reviews", "aria": "{r} out of 5 stars on {name}, {n} reviews (opens in a new tab)"},
     "agendaLoading": "Loading the Treatwell calendar",
     "consent": {
       "title": "Google Maps on this site",
