@@ -205,7 +205,6 @@ function render(lang, key){
             <a class="button button-book button-lg js-book" href="${esc(site.treatwell.bookingUrl)}" target="_blank" rel="noopener">${esc(site.hero.primaryCta)} ${ARROW}</a>
             <a class="text-link" href="${P('choice')}">${esc(site.hero.secondaryCta)}</a>
           </div>
-          <p class="microcopy">${esc(S.friction)}</p>
         </div>
         <ul class="hero-facts" aria-label="${esc(t.heroTrustAria)}">
           <li><a href="${esc(site.reviews.googleMapsUrl)}" target="_blank" rel="noopener"><span class="stars" aria-hidden="true">★★★★★</span> ${esc(proof)}</a></li>
