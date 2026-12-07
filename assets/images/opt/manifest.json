@@ -73,6 +73,39 @@
    ]
   ]
  },
+ "/assets/images/hero-kruidenstempel.jpg": {
+  "hash": "e5be6375",
+  "w": 612,
+  "h": 408,
+  "avif": [
+   [
+    320,
+    "/assets/images/opt/hero-kruidenstempel-e5be6375-320.avif"
+   ],
+   [
+    480,
+    "/assets/images/opt/hero-kruidenstempel-e5be6375-480.avif"
+   ],
+   [
+    612,
+    "/assets/images/opt/hero-kruidenstempel-e5be6375-612.avif"
+   ]
+  ],
+  "webp": [
+   [
+    320,
+    "/assets/images/opt/hero-kruidenstempel-e5be6375-320.webp"
+   ],
+   [
+    480,
+    "/assets/images/opt/hero-kruidenstempel-e5be6375-480.webp"
+   ],
+   [
+    612,
+    "/assets/images/opt/hero-kruidenstempel-e5be6375-612.webp"
+   ]
+  ]
+ },
  "/assets/images/hero-ratree-wide.jpg": {
   "hash": "3f4a8d9a",
   "w": 2400,
