@@ -74,35 +74,51 @@
   ]
  },
  "/assets/images/hero-kruidenstempel.jpg": {
-  "hash": "e5be6375",
-  "w": 612,
-  "h": 408,
+  "hash": "3d7f4ceb",
+  "w": 2448,
+  "h": 1632,
   "avif": [
    [
     320,
-    "/assets/images/opt/hero-kruidenstempel-e5be6375-320.avif"
+    "/assets/images/opt/hero-kruidenstempel-3d7f4ceb-320.avif"
    ],
    [
     480,
-    "/assets/images/opt/hero-kruidenstempel-e5be6375-480.avif"
+    "/assets/images/opt/hero-kruidenstempel-3d7f4ceb-480.avif"
    ],
    [
-    612,
-    "/assets/images/opt/hero-kruidenstempel-e5be6375-612.avif"
+    800,
+    "/assets/images/opt/hero-kruidenstempel-3d7f4ceb-800.avif"
+   ],
+   [
+    1200,
+    "/assets/images/opt/hero-kruidenstempel-3d7f4ceb-1200.avif"
+   ],
+   [
+    1600,
+    "/assets/images/opt/hero-kruidenstempel-3d7f4ceb-1600.avif"
    ]
   ],
   "webp": [
    [
     320,
-    "/assets/images/opt/hero-kruidenstempel-e5be6375-320.webp"
+    "/assets/images/opt/hero-kruidenstempel-3d7f4ceb-320.webp"
    ],
    [
     480,
-    "/assets/images/opt/hero-kruidenstempel-e5be6375-480.webp"
+    "/assets/images/opt/hero-kruidenstempel-3d7f4ceb-480.webp"
    ],
    [
-    612,
-    "/assets/images/opt/hero-kruidenstempel-e5be6375-612.webp"
+    800,
+    "/assets/images/opt/hero-kruidenstempel-3d7f4ceb-800.webp"
+   ],
+   [
+    1200,
+    "/assets/images/opt/hero-kruidenstempel-3d7f4ceb-1200.webp"
+   ],
+   [
+    1600,
+    "/assets/images/opt/hero-kruidenstempel-3d7f4ceb-1600.webp"
    ]
   ]
  },
