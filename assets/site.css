@@ -114,7 +114,7 @@ main .ribbon{display:none}
 
 /* 00 Aankomen: volle foto van Ratree aan het werk */
 .hero{position:relative;min-height:calc(100svh - 74px);display:flex;color:#fff;background:var(--green);overflow:hidden}
-.hero-bg{position:absolute;inset:0 0 0 auto;width:70%;height:100%;object-fit:cover;object-position:50% 35%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 32%);mask-image:linear-gradient(90deg,transparent,#000 32%);animation:hero-in 1.8s var(--ease) both}
+.hero-bg{position:absolute;inset:0 0 0 auto;width:70%;height:100%;object-fit:cover;object-position:78% 50%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 32%);mask-image:linear-gradient(90deg,transparent,#000 32%);animation:hero-in 1.8s var(--ease) both}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(46,12,44,.9) 0%,rgba(46,12,44,.7) 40%,rgba(46,12,44,0) 66%),linear-gradient(0deg,rgba(46,12,44,.6),transparent 35%)}
 .hero-inner{position:relative;z-index:1;width:100%;display:flex;flex-direction:column;justify-content:space-between;padding-top:72px;padding-bottom:28px;gap:48px}
 .hero-copy{max-width:600px;animation:rise .9s .15s var(--ease) both}
@@ -495,6 +495,7 @@ a.button{text-decoration:none}
 }
 
 /* Telefoon */
+@media(max-width:1000px){.hero-bg{object-position:50% 50%}}
 @media(max-width:700px){
   body{font-size:16px}
   .section-pad{padding-left:16px;padding-right:16px}
