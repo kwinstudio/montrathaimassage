@@ -73,55 +73,6 @@
    ]
   ]
  },
- "/assets/images/hero-kruidenstempel.jpg": {
-  "hash": "d0c10583",
-  "w": 2448,
-  "h": 1632,
-  "avif": [
-   [
-    320,
-    "/assets/images/opt/hero-kruidenstempel-d0c10583-320.avif"
-   ],
-   [
-    480,
-    "/assets/images/opt/hero-kruidenstempel-d0c10583-480.avif"
-   ],
-   [
-    800,
-    "/assets/images/opt/hero-kruidenstempel-d0c10583-800.avif"
-   ],
-   [
-    1200,
-    "/assets/images/opt/hero-kruidenstempel-d0c10583-1200.avif"
-   ],
-   [
-    1600,
-    "/assets/images/opt/hero-kruidenstempel-d0c10583-1600.avif"
-   ]
-  ],
-  "webp": [
-   [
-    320,
-    "/assets/images/opt/hero-kruidenstempel-d0c10583-320.webp"
-   ],
-   [
-    480,
-    "/assets/images/opt/hero-kruidenstempel-d0c10583-480.webp"
-   ],
-   [
-    800,
-    "/assets/images/opt/hero-kruidenstempel-d0c10583-800.webp"
-   ],
-   [
-    1200,
-    "/assets/images/opt/hero-kruidenstempel-d0c10583-1200.webp"
-   ],
-   [
-    1600,
-    "/assets/images/opt/hero-kruidenstempel-d0c10583-1600.webp"
-   ]
-  ]
- },
  "/assets/images/hero-ratree-wide.jpg": {
   "hash": "3f4a8d9a",
   "w": 2400,
@@ -217,6 +168,55 @@
    [
     1201,
     "/assets/images/opt/hero-ratree-929498e6-1201.webp"
+   ]
+  ]
+ },
+ "/assets/images/hero-rug-orchidee.jpg": {
+  "hash": "ed4e2ffb",
+  "w": 2448,
+  "h": 1632,
+  "avif": [
+   [
+    320,
+    "/assets/images/opt/hero-rug-orchidee-ed4e2ffb-320.avif"
+   ],
+   [
+    480,
+    "/assets/images/opt/hero-rug-orchidee-ed4e2ffb-480.avif"
+   ],
+   [
+    800,
+    "/assets/images/opt/hero-rug-orchidee-ed4e2ffb-800.avif"
+   ],
+   [
+    1200,
+    "/assets/images/opt/hero-rug-orchidee-ed4e2ffb-1200.avif"
+   ],
+   [
+    1600,
+    "/assets/images/opt/hero-rug-orchidee-ed4e2ffb-1600.avif"
+   ]
+  ],
+  "webp": [
+   [
+    320,
+    "/assets/images/opt/hero-rug-orchidee-ed4e2ffb-320.webp"
+   ],
+   [
+    480,
+    "/assets/images/opt/hero-rug-orchidee-ed4e2ffb-480.webp"
+   ],
+   [
+    800,
+    "/assets/images/opt/hero-rug-orchidee-ed4e2ffb-800.webp"
+   ],
+   [
+    1200,
+    "/assets/images/opt/hero-rug-orchidee-ed4e2ffb-1200.webp"
+   ],
+   [
+    1600,
+    "/assets/images/opt/hero-rug-orchidee-ed4e2ffb-1600.webp"
    ]
   ]
  },
