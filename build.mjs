@@ -259,11 +259,26 @@ function render(lang, key){
   const saving = (minutes, times, price) => { const n = priceFor(minutes) * times - price; return Number.isFinite(n) && n > 0 ? `<em class="saving">${esc(fill(S.save, {n}))}</em>` : ''; };
   const packageCards = packages.map(p => `<article class="package-card"><div><span class="eyebrow">${esc(t.package)}</span><h3>${esc(p.name)}</h3>${p.lines.map(x=>`<p>${esc(x)}</p>`).join('')}</div><div class="package-price"><strong>${euro(p.price)}</strong><span>${p.duration} ${esc(t.minutes)}</span>${saving(p.duration, 1, p.price)}</div><button class="button button-book js-package-book" data-package="${esc(p.id)}">${esc(t.requestAppointment)}</button></article>`).join('');
 
+  const duoBlock = () => t.duo ? `
+    <section class="duo-feature" id="duo" aria-labelledby="duo-title">
+      <div class="duo-copy">
+        <span class="eyebrow">${esc(t.duo.kicker)}</span>
+        <h2 id="duo-title">${esc(t.duo.title)}</h2>
+        <p>${esc(t.duo.text)}</p>
+        <p class="duo-how">${esc(t.duo.how)}</p>
+      </div>
+      <div class="duo-actions">
+        <a class="button button-primary" href="${wa(t.duo.waText)}" target="_blank" rel="noopener">${esc(t.duo.wa)}</a>
+        <a class="button button-ghost" href="tel:+${site.phoneInternational}">${esc(t.duo.call)} ${esc(site.phoneDisplay)}</a>
+      </div>
+    </section>` : '';
+
   const pricesSection = () => `
     <section class="section section-pad section-tight-top" id="prijzen">
       <p class="price-hint">${esc(t.priceHint)}</p>
       <div class="price-table-wrap"><table class="price-table"><thead><tr><th>${esc(t.treatment)}</th><th>30 min</th><th>60 min</th><th>90 min</th><th>120 min</th></tr></thead><tbody>${priceRows}</tbody></table></div>
       ${packages.length ? `<div class="packages-grid">${packageCards}</div>` : ''}
+      ${duoBlock()}
       <section class="passes-feature" aria-label="${esc(t.passesAria)}">
         <div class="passes-feature-copy">
           <h3>${esc(t.passesTitle)}</h3>
@@ -431,7 +446,7 @@ function render(lang, key){
   /* ---------- pagina-inhoud ---------- */
   const body = {
     home: () => homeHero() + aboutSection({teaser: true}) + chooseSection() + treatmentsSection({preview: true}) + ribbon() + matSection() + visitSection() + ribbon() + reviewsSection() + restGallery() + faqSection() + bookingBand(),
-    treatments: () => pageHero(page) + treatmentsSection() + nextStep() + bookingBand(),
+    treatments: () => pageHero(page) + treatmentsSection() + `<div class="section section-pad section-tight-top">${duoBlock()}</div>` + nextStep() + bookingBand(),
     choice: () => choiceSection() + nextStep() + bookingBand(),
     prices: () => pageHero(page) + pricesSection() + nextStep() + bookingBand(),
     about: () => aboutSection() + gallerySection() + nextStep() + bookingBand(),
@@ -655,7 +670,7 @@ ${hours}
 ## Behandelingen en prijzen (inclusief btw)
 ${tl}
 
-Strippenkaart: 5× 60 minuten €300 of 10× 60 minuten €585, aan te vragen via WhatsApp; niet geldig voor aromatherapie en hotstone. Cadeaubon op aanvraag. Duo massage (met z'n tweeën tegelijk) is mogelijk in overleg via WhatsApp. Geen erotische en/of seksuele diensten. Annuleren of verplaatsen is gratis tot 24 uur voor de afspraak; binnen 24 uur wordt 50% van het behandelbedrag gerekend, bij niet verschijnen zonder bericht 100%. Te laat komen kan de behandeling inkorten tegen het volledige tarief.
+Strippenkaart: 5× 60 minuten €300 of 10× 60 minuten €585, aan te vragen via WhatsApp; niet geldig voor aromatherapie en hotstone. Cadeaubon op aanvraag. Duo massage (met z'n tweeën tegelijk): niet online te boeken, alleen via WhatsApp of telefoon; massage, duur en prijs in overleg. Geen erotische en/of seksuele diensten. Annuleren of verplaatsen is gratis tot 24 uur voor de afspraak; binnen 24 uur wordt 50% van het behandelbedrag gerekend, bij niet verschijnen zonder bericht 100%. Te laat komen kan de behandeling inkorten tegen het volledige tarief.
 
 ## Pagina's (Nederlands)
 ${pages}

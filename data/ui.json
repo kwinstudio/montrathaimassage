@@ -48,6 +48,15 @@
     "pricesEyebrow": "Prijzen",
     "pricesTitle": "Alle prijzen op een rij.",
     "treatment": "Behandeling",
+    "duo": {
+      "kicker": "Duo massage",
+      "title": "Samen een massage, op hetzelfde moment.",
+      "text": "Met je partner, een vriendin, je moeder of je zus: bij een duo massage worden jullie tegelijk gemasseerd. Welke massage jullie willen, hoe lang en wat het kost, spreek je vooraf samen af.",
+      "how": "Een duo massage boek je niet online. Neem contact op via WhatsApp of bel, dan spreek je samen een dag en tijd af.",
+      "wa": "Neem contact op via WhatsApp",
+      "call": "Bel",
+      "waText": "Hallo Montra Thai Massage, wij willen graag een duo massage boeken. Welke dagen en tijden zijn er mogelijk?"
+    },
     "passesAria": "Strippenkaart en cadeaubon",
     "passesEyebrow": "Cadeaubon",
     "passesTitle": "Vaker komen of iemand verrassen.",
@@ -320,7 +329,7 @@
         "description": "Prijzen massage in Zoetermeer per behandeling en duur, bijvoorbeeld Thaise massage 60 minuten €65. Inclusief btw, online boeken via Treatwell. Cadeaubon op aanvraag.",
         "eyebrow": "Prijzen",
         "h1": "Alle prijzen op een rij.",
-        "lead": "Alle tarieven zijn inclusief btw. Met z'n tweeën? Een duo massage is mogelijk in overleg via WhatsApp. Iemand verrassen? Er zijn ook cadeaubonnen."
+        "lead": "Alle tarieven zijn inclusief btw. Met z'n tweeën tegelijk? Een duo massage boek je via WhatsApp of telefoon. Iemand verrassen? Er zijn ook cadeaubonnen."
       },
       "about": {
         "slug": "over-montra",
@@ -471,7 +480,7 @@
         ],
         [
           "Kunnen we met z'n tweeën tegelijk een massage krijgen?",
-          "Ja, een duo massage is mogelijk in overleg. Stuur een WhatsApp-bericht met de dag en de massage die jullie willen, dan wordt het met je afgesproken."
+          "Ja. Bij een duo massage worden jullie met z'n tweeën tegelijk gemasseerd. Een duo massage boek je niet online: neem contact op via WhatsApp of bel {phone}. Welke massage, hoe lang en de prijs spreek je dan samen af."
         ],
         [
           "Biedt Montra erotische massages aan?",
@@ -590,6 +599,15 @@
     "pricesEyebrow": "Prices",
     "pricesTitle": "All prices in one list.",
     "treatment": "Treatment",
+    "duo": {
+      "kicker": "Duo massage",
+      "title": "A massage together, at the same time.",
+      "text": "With your partner, a friend, your mother or your sister: with a duo massage you are both massaged at the same time. Which massage you want, how long and what it costs is arranged together beforehand.",
+      "how": "A duo massage cannot be booked online. Get in touch by WhatsApp or phone and you agree on a day and time together.",
+      "wa": "Get in touch on WhatsApp",
+      "call": "Call",
+      "waText": "Hello Montra Thai Massage, we would like to book a duo massage. Which days and times are possible?"
+    },
     "passesAria": "Session pass and gift voucher",
     "passesEyebrow": "Gift voucher",
     "passesTitle": "Come more often, or surprise someone.",
@@ -862,7 +880,7 @@
         "description": "Massage prices in Zoetermeer per treatment and duration, for example a 60-minute Thai massage €65. VAT included, book online through Treatwell. Gift vouchers on request.",
         "eyebrow": "Prices",
         "h1": "All prices in one list.",
-        "lead": "All rates include VAT. Coming as two? A duo massage is possible by arrangement via WhatsApp. Want to surprise someone? Gift vouchers are available too."
+        "lead": "All rates include VAT. Coming as two at the same time? Book a duo massage by WhatsApp or phone. Want to surprise someone? Gift vouchers are available too."
       },
       "about": {
         "slug": "about",
@@ -1013,7 +1031,7 @@
         ],
         [
           "Can the two of us get a massage at the same time?",
-          "Yes, a duo massage is possible by arrangement. Send a WhatsApp message with the day and the massage you would like, and it will be arranged with you."
+          "Yes. With a duo massage the two of you are massaged at the same time. A duo massage cannot be booked online: get in touch by WhatsApp or call {phone}. The massage, the length and the price are then arranged together."
         ],
         [
           "Does Montra offer erotic massages?",
