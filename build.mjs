@@ -130,14 +130,14 @@ function render(lang, key){
   const twTreatment = (tr) => tr?.treatwellId ? `${twMenu()}#serviceDetails=${tr.treatwellId}` : site.treatwell.bookingUrl;
   const twCart = (tr, d) => d?.treatwellOption ? `https://widget.treatwell.nl/availability?venueId=${site.treatwell.venueId}&proposedServices=${encodeURIComponent(JSON.stringify([{menuItemId: tr.treatwellId, optionIds: [d.treatwellOption]}]))}` : twTreatment(tr);
   const wa = (text) => `https://wa.me/${site.phoneInternational}?text=${encodeURIComponent(text)}`;
-  // Hero: staand op de telefoon, breed (hero-ratree-wide) vanaf 900px.
-  const heroWide = site.hero.image.endsWith('hero-ratree.jpg') ? IMAGES['/assets/images/hero-ratree-wide.jpg'] : null;
+  // Hero: staand op de telefoon, breed (hero-montra-wide) vanaf 900px.
+  const heroWide = site.hero.image.endsWith('hero-montra.jpg') ? IMAGES['/assets/images/hero-montra-wide.jpg'] : null;
   const heroIm = IMAGES[site.hero.image];
   const HERO_SIZES_M = '(min-width: 900px) 100vw, 160vw';
   const heroPicture = () => {
-    const wide = site.hero.image.endsWith('hero-ratree.jpg') ? (heroWide
+    const wide = site.hero.image.endsWith('hero-montra.jpg') ? (heroWide
       ? `<source media="(min-width: 900px)" type="image/avif" srcset="${srcset(heroWide.avif)}" sizes="100vw"><source media="(min-width: 900px)" type="image/webp" srcset="${srcset(heroWide.webp)}" sizes="100vw">`
-      : '<source media="(min-width: 900px)" srcset="/assets/images/hero-ratree-wide.jpg">') : '';
+      : '<source media="(min-width: 900px)" srcset="/assets/images/hero-montra-wide.jpg">') : '';
     const narrow = heroIm ? `<source type="image/avif" srcset="${srcset(heroIm.avif)}" sizes="${HERO_SIZES_M}"><source type="image/webp" srcset="${srcset(heroIm.webp)}" sizes="${HERO_SIZES_M}">` : '';
     return `<picture>${wide}${narrow}<img class="hero-bg" src="${esc(site.hero.image)}" alt="${esc(site.hero.imageAlt)}" fetchpriority="high" decoding="async"></picture>`;
   };
@@ -241,7 +241,7 @@ function render(lang, key){
   // Home, op de mat: de echte Thaise stof van de salon
   const matSection = () => `
     <section class="mat section-pad hide-mob" data-route-step="3">
-      <figure class="mat-photo">${pic('/assets/images/salon-ratree-behandeltafel.jpg', {alt: S.mat.photoAlt, sizes: '(min-width: 900px) 800px, 92vw'})}</figure>
+      <figure class="mat-photo">${pic('/assets/images/salon-behandeltafel.jpg', {alt: S.mat.photoAlt, sizes: '(min-width: 900px) 800px, 92vw'})}</figure>
       <div class="mat-copy">
         ${chapter('03', S.mat.label)}
         <h2>${esc(S.mat.title)}</h2>
@@ -290,7 +290,7 @@ function render(lang, key){
         ${teaser || !A ? `<${H}>${esc(site.trust.title)}</${H}>
         <p class="trust-intro">${esc(site.trust.text)}</p>` : `<h1>${esc(A.title)}</h1>
         <p class="trust-intro">${esc(A.intro)}</p>
-        <blockquote class="ratree-voice">${A.voice.map(v => `<p>${esc(v)}</p>`).join('')}<footer>${esc(A.signature)}</footer></blockquote>
+        <blockquote class="maker-voice">${A.voice.map(v => `<p>${esc(v)}</p>`).join('')}<footer>${esc(A.signature)}</footer></blockquote>
         <p class="hide-mob">${esc(site.trust.text)}</p>`}
         ${teaser ? `<a class="text-link" href="${P('about')}">${esc(S.meet.more)} ${ARROW}</a>` : `<p>${esc(site.trust.secondaryText || '')}</p><p>${esc(site.trust.closingText || '')}</p>`}
       </div>
@@ -473,7 +473,7 @@ function render(lang, key){
     hasMap: site.reviews.googleMapsUrl,
     sameAs: [...new Set([site.reviews.googleMapsUrl, site.treatwell.bookingUrl, ...followLinks.map(s => s.url)])],
     knowsAbout: ['Thaise massage', 'Thai massage', ...treatments.map(tr => tr.name)],
-    employee: {'@type': 'Person', name: 'Ratree', jobTitle: lang === 'nl' ? 'Masseuse' : 'Massage therapist', worksFor: {'@id': bizId}, knowsAbout: 'Thaise massage', hasCredential: {'@type': 'EducationalOccupationalCredential', credentialCategory: 'certificate', name: lang === 'nl' ? 'Certificaat Thaise massage' : 'Certificate in Thai massage'}, ...(site.trust.about ? {description: site.trust.about.intro} : {})},
+    employee: {'@type': 'Person', jobTitle: lang === 'nl' ? 'Masseuse' : 'Massage therapist', worksFor: {'@id': bizId}, knowsAbout: 'Thaise massage', hasCredential: {'@type': 'EducationalOccupationalCredential', credentialCategory: 'certificate', name: lang === 'nl' ? 'Certificaat Thaise massage' : 'Certificate in Thai massage'}, ...(site.trust.about ? {description: site.trust.about.intro} : {})},
     identifier: {'@type': 'PropertyValue', propertyID: 'KvK', value: site.kvk},
     ...(site.vatId ? {vatID: site.vatId} : {}),
     openingHoursSpecification: site.openingHours.filter(h=>h.open).map(h => ({
@@ -638,7 +638,7 @@ fs.writeFileSync(path.join(root,'dist','sitemap.xml'), sitemap);
 
 > ${s.seo.description}
 
-${s.businessName} is een massagesalon in Zoetermeer (Zuid-Holland). Masseuse: Ratree, officieel gecertificeerd in Thaise massage en volgt regelmatig bijscholing. Afspraken boek je online via Treatwell (${s.treatwell.bookingUrl}); daar zie je welke tijden vrij zijn. Vragen of een cadeaubon: stuur een WhatsApp-bericht. ${s.noEroticText}
+${s.businessName} is een massagesalon in Zoetermeer (Zuid-Holland). De masseuse (tevens eigenaar) is officieel gecertificeerd in Thaise massage en volgt regelmatig bijscholing. Afspraken boek je online via Treatwell (${s.treatwell.bookingUrl}); daar zie je welke tijden vrij zijn. Vragen of een cadeaubon: stuur een WhatsApp-bericht. ${s.noEroticText}
 
 ## Contact
 - Adres: ${s.address}

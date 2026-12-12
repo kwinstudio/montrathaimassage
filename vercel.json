@@ -65,6 +65,11 @@
   ],
   "redirects": [
     {
+      "source": "/over-ratree",
+      "destination": "/over-montra",
+      "permanent": true
+    },
+    {
       "source": "/algemene_voorwaarden",
       "destination": "/privacy-en-voorwaarden#voorwaarden",
       "permanent": true
@@ -195,7 +200,7 @@
       "permanent": false
     },
     {
-      "source": "/over-ratree",
+      "source": "/over-montra",
       "has": [
         {
           "type": "cookie",
@@ -207,7 +212,7 @@
       "permanent": false
     },
     {
-      "source": "/over-ratree",
+      "source": "/over-montra",
       "missing": [
         {
           "type": "cookie",

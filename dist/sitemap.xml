@@ -33,10 +33,10 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://montrathaimassage.nl/over-ratree</loc>
-    <xhtml:link rel="alternate" hreflang="nl" href="https://montrathaimassage.nl/over-ratree"/>
+    <loc>https://montrathaimassage.nl/over-montra</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://montrathaimassage.nl/over-montra"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://montrathaimassage.nl/en/about"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://montrathaimassage.nl/over-ratree"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://montrathaimassage.nl/over-montra"/>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -98,9 +98,9 @@
   </url>
   <url>
     <loc>https://montrathaimassage.nl/en/about</loc>
-    <xhtml:link rel="alternate" hreflang="nl" href="https://montrathaimassage.nl/over-ratree"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://montrathaimassage.nl/over-montra"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://montrathaimassage.nl/en/about"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://montrathaimassage.nl/over-ratree"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://montrathaimassage.nl/over-montra"/>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
