@@ -768,3 +768,12 @@ img.is-loaded{transition:opacity .6s ease,filter .9s ease,transform .9s var(--ea
   .footer-bottom{margin-top:24px}
   .mobile-sticky{padding-top:8px}
 }
+
+/* Duo massage: eigen blok op Prijzen en Behandelingen */
+.duo-feature{margin-top:56px;display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center;padding:36px 40px;background:var(--plum-tint);border-left:4px solid var(--jade);border-radius:var(--r)}
+.duo-copy h2{font-size:1.8rem;margin:6px 0 12px}
+.duo-copy p{margin:0 0 10px;max-width:60ch}
+.duo-how{font-weight:600;color:var(--jade-dark)}
+.duo-actions{display:grid;gap:12px;justify-items:stretch}
+.duo-actions .button-ghost{color:var(--jade)}
+@media (max-width:820px){.duo-feature{grid-template-columns:1fr;gap:22px;padding:26px 22px;margin-top:40px}.duo-copy h2{font-size:1.45rem}}
