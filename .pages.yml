@@ -44,14 +44,14 @@ content:
           - {name: image, label: Hero foto, type: image, options: {media: images}}
           - {name: imageAlt, label: Alt-tekst hero, type: string}
       - name: trust
-        label: Over Ratree
+        label: Over Montra
         type: object
         fields:
           - {name: title, label: Titel, type: string}
           - {name: text, label: Introductie, type: text}
           - {name: secondaryText, label: Tweede alinea, type: text}
           - {name: closingText, label: Afsluitende alinea, type: text}
-          - {name: image, label: Foto Ratree, type: image, options: {media: images}}
+          - {name: image, label: Foto masseuse, type: image, options: {media: images}}
           - {name: imageAlt, label: Alt-tekst, type: string}
       - name: reviews
         label: Google reviews

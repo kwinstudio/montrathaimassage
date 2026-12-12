@@ -1,5 +1,5 @@
 /* Montra Thai Massage
-   De site volgt één bezoek aan de salon: aankomen, Ratree ontmoeten, kiezen,
+   De site volgt één bezoek aan de salon: aankomen, de masseuse ontmoeten, kiezen,
    op de mat, afrekenen, nagenieten en de volgende afspraak. Het licht loopt mee
    De route in de header en de genummerde hoofdstukken houden je op koers.
    Huisstijl uit het logo: pruim (lotus) en goud (hand), op een witte basis.
@@ -112,7 +112,7 @@ main .ribbon{display:none}
 .menu-toggle span{display:block;width:22px;height:2px;background:var(--ink);margin:5px auto}
 .mobile-menu{display:none}
 
-/* 00 Aankomen: volle foto van Ratree aan het werk */
+/* 00 Aankomen: volle foto van de masseuse aan het werk */
 .hero{position:relative;min-height:calc(100svh - 74px);display:flex;color:#fff;background:var(--green);overflow:hidden}
 .hero-bg{position:absolute;inset:0 0 0 auto;width:70%;height:100%;object-fit:cover;object-position:78% 50%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 32%);mask-image:linear-gradient(90deg,transparent,#000 32%);animation:hero-in 1.8s var(--ease) both}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(46,12,44,.9) 0%,rgba(46,12,44,.7) 40%,rgba(46,12,44,0) 66%),linear-gradient(0deg,rgba(46,12,44,.6),transparent 35%)}
@@ -675,11 +675,11 @@ img.is-loaded{transition:opacity .6s ease,filter .9s ease,transform .9s var(--ea
   .swipe-dots i.on{background:var(--jade);width:18px}
 }
 
-/* ---------- Ratree in haar eigen woorden (Over-pagina) ---------- */
-.ratree-voice{margin:28px 0;padding:4px 0 4px 22px;border-left:3px solid var(--jade)}
-.ratree-voice p{font-size:1.12rem;line-height:1.6;color:var(--ink)!important;margin:0 0 12px}
-.ratree-voice footer{font-weight:600;color:var(--jade);font-size:.95rem}
-.ratree-voice footer::before{content:"— "}
+/* ---------- De masseuse in haar eigen woorden (Over-pagina) ---------- */
+.maker-voice{margin:28px 0;padding:4px 0 4px 22px;border-left:3px solid var(--jade)}
+.maker-voice p{font-size:1.12rem;line-height:1.6;color:var(--ink)!important;margin:0 0 12px}
+.maker-voice footer{font-weight:600;color:var(--jade);font-size:.95rem}
+.maker-voice footer::before{content:"— "}
 
 /* Regel met sterren onder de afspraakknop: lucht erboven, sterren even groot als de tekst en op één lijn */
 .booking-copy .microcopy{margin-top:18px;display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;line-height:1.3}
@@ -714,7 +714,7 @@ img.is-loaded{transition:opacity .6s ease,filter .9s ease,transform .9s var(--ea
   .find-us-photo img{aspect-ratio:4/3;object-position:50% 70%}
 }
 
-/* Over Ratree: foto en tekst bovenaan gelijk, kop in twee regels, foto blijft staan tijdens lezen */
+/* Over Montra: foto en tekst bovenaan gelijk, kop in twee regels, foto blijft staan tijdens lezen */
 .trust-page{align-items:start;padding-top:80px}
 .trust-page .trust-media{position:sticky;top:110px}
 .trust-page .trust-copy h1{font-size:clamp(2.2rem,3.4vw,3.3rem);line-height:1.05;max-width:20ch;margin-top:0}
