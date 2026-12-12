@@ -655,7 +655,7 @@ ${hours}
 ## Behandelingen en prijzen (inclusief btw)
 ${tl}
 
-Strippenkaart: 5× 60 minuten €300 of 10× 60 minuten €585, aan te vragen via WhatsApp; niet geldig voor aromatherapie. Cadeaubon op aanvraag. Duo massage (met z'n tweeën tegelijk) is mogelijk in overleg via WhatsApp. Geen erotische en/of seksuele diensten. Annuleren of verplaatsen is gratis tot 24 uur voor de afspraak; binnen 24 uur wordt 50% van het behandelbedrag gerekend, bij niet verschijnen zonder bericht 100%. Te laat komen kan de behandeling inkorten tegen het volledige tarief.
+Strippenkaart: 5× 60 minuten €300 of 10× 60 minuten €585, aan te vragen via WhatsApp; niet geldig voor aromatherapie en hotstone. Cadeaubon op aanvraag. Duo massage (met z'n tweeën tegelijk) is mogelijk in overleg via WhatsApp. Geen erotische en/of seksuele diensten. Annuleren of verplaatsen is gratis tot 24 uur voor de afspraak; binnen 24 uur wordt 50% van het behandelbedrag gerekend, bij niet verschijnen zonder bericht 100%. Te laat komen kan de behandeling inkorten tegen het volledige tarief.
 
 ## Pagina's (Nederlands)
 ${pages}
