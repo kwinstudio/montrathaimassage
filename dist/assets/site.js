@@ -451,40 +451,40 @@
     const scores = Object.fromEntries(activeTreatments.map(t => [t.id,0]));
     const add=(id,n)=>{ if(id in scores) scores[id]+=n; };
     const goalMap={
-      relax:[['aromatherapy',6],['relaxation',2]],
-      muscles:[['deep-tissue',6],['thai-sport',4]],
+      relax:[['aromatherapy',6],['hot-stone',4],['thai-oil',2]],
+      muscles:[['deep-tissue',6],['thai-sport',4],['hot-stone',1]],
       mobility:[['traditional-thai',7],['thai-sport',2]],
       upper:[['neck-back-shoulders',7],['deep-tissue',2]],
-      head:[['relaxation',7],['neck-back-shoulders',2]]
+      head:[['migraine',7],['neck-back-shoulders',2]]
     };
     const areaMap={
       full:[['aromatherapy',3],['traditional-thai',3],['deep-tissue',2]],
-      upper:[['neck-back-shoulders',6],['deep-tissue',2],['relaxation',1]],
+      upper:[['neck-back-shoulders',6],['deep-tissue',2],['migraine',1]],
       legs:[['thai-sport',6],['deep-tissue',2]],
-      head:[['relaxation',7],['neck-back-shoulders',2]],
+      head:[['migraine',7],['neck-back-shoulders',2]],
     };
     const pressureMap={
-      soft:[['aromatherapy',4],['relaxation',4]],
-      medium:[['traditional-thai',4],['neck-back-shoulders',3],['aromatherapy',2]],
+      soft:[['aromatherapy',4],['thai-oil',4],['migraine',2]],
+      medium:[['traditional-thai',4],['neck-back-shoulders',3],['aromatherapy',2],['hot-stone',2]],
       firm:[['deep-tissue',5],['thai-sport',4],['traditional-thai',2]],
       either:[]
     };
     const oilMap={
-      yes:[['aromatherapy',5],['deep-tissue',3]],
-      no:[['traditional-thai',4],['neck-back-shoulders',3],['relaxation',2],['thai-sport',2]],
+      yes:[['aromatherapy',5],['deep-tissue',3],['thai-oil',3],['hot-stone',2]],
+      no:[['traditional-thai',4],['neck-back-shoulders',3],['migraine',2],['thai-sport',2]],
       either:[],
       unsure:[['aromatherapy',1],['traditional-thai',1]]
     };
     const contextMap={
       desk:[['neck-back-shoulders',6],['deep-tissue',2]],
       sport:[['thai-sport',7],['deep-tissue',3]],
-      stress:[['aromatherapy',6],['relaxation',2]],
+      stress:[['aromatherapy',6],['hot-stone',3],['thai-oil',2],['migraine',1]],
       traditional:[['traditional-thai',8]]
     };
     [goalMap[answers.goal],areaMap[answers.area],pressureMap[answers.pressure],oilMap[answers.oil],contextMap[answers.context]]
       .filter(Boolean).flat().forEach(([id,n])=>add(id,n));
 
-    const priority=['aromatherapy','neck-back-shoulders','deep-tissue','traditional-thai','thai-sport','relaxation','rheumatism','pregnancy','oncology'];
+    const priority=['aromatherapy','neck-back-shoulders','deep-tissue','traditional-thai','thai-sport','thai-oil','hot-stone','migraine','rheumatism','pregnancy','oncology'];
     return [...activeTreatments].sort((a,b)=>{
       const diff=(scores[b.id]||0)-(scores[a.id]||0);
       return diff || priority.indexOf(a.id)-priority.indexOf(b.id);

@@ -40,7 +40,7 @@
     "heroTrustAria": "Kerninformatie",
     "scrollTreatments": "Bekijk behandelingen",
     "treatmentsEyebrow": "Behandelingen",
-    "treatmentsTitle": "Negen behandelingen. Elk met een ander doel.",
+    "treatmentsTitle": "Elf behandelingen. Elk met een ander doel.",
     "choiceEyebrow": "Persoonlijke massagekeuze",
     "choiceTitle": "Vijf vragen, dan weet je welke massage past.",
     "question": "Vraag",
@@ -51,7 +51,7 @@
     "passesAria": "Strippenkaart en cadeaubon",
     "passesEyebrow": "Cadeaubon",
     "passesTitle": "Vaker komen of iemand verrassen.",
-    "passNot": "Niet geldig voor aromatherapie.",
+    "passNot": "Niet geldig voor aromatherapie en hotstone.",
     "passKicker": "Strippenkaart",
     "pass5": "5× 60 minuten",
     "pass10": "10× 60 minuten",
@@ -299,9 +299,9 @@
         "slug": "behandelingen",
         "nav": "Behandelingen",
         "title": "Behandelingen | Montra Thai Massage Zoetermeer",
-        "description": "Massages in Zoetermeer: Thaise massage, aromatherapie, ontspanning, sport, deep tissue, rug/schouder/nek, reuma, zwangerschap en oncologie. Prijzen per massage en duur, online te boeken via Treatwell.",
+        "description": "Massages in Zoetermeer: Thaise massage, Thaise oliemassage, aromatherapie, hotstone, sport, deep tissue, rug/schouder/nek, migraine, reuma, zwangerschap en oncologie. Prijzen per massage en duur, online te boeken via Treatwell.",
         "eyebrow": "Behandelingen",
-        "h1": "Negen behandelingen. Elk met een ander doel.",
+        "h1": "Elf behandelingen. Elk met een ander doel.",
         "lead": "Van rustig tot stevig. Per massage lees je wat er gebeurt, voor wie hij bedoeld is en wat hij kost."
       },
       "choice": {
@@ -439,11 +439,11 @@
         ],
         [
           "Doet een Thaise massage pijn?",
-          "Hij kan stevig zijn, vooral bij de drukpunten en stretches, maar hij hoort geen echte pijn te doen. Is het te hard, zeg het dan, ook halverwege. Wil je het rustig, kies dan de ontspanningsmassage of de aromatherapie-massage."
+          "Hij kan stevig zijn, vooral bij de drukpunten en stretches, maar hij hoort geen echte pijn te doen. Is het te hard, zeg het dan, ook halverwege. Wil je het rustig, kies dan de Thaise oliemassage of de aromatherapie-massage."
         ],
         [
           "Welke massage past bij mij?",
-          "Wil je vooral ontspannen, neem dan de ontspannings- of aromatherapie-massage. Zitten je spieren vast door sport of veel zitten, kies dan Deep tissue, de sportmassage of de rug-, schouder- en nekmassage. Twijfel je nog, doe dan de massagekeuze: vijf vragen en je hebt een suggestie."
+          "Wil je vooral ontspannen, neem dan de aromatherapie-massage, de Thaise oliemassage of de hotstonemassage. Zitten je spieren vast door sport of veel zitten, kies dan Deep tissue, de sportmassage of de rug-, schouder- en nekmassage. Twijfel je nog, doe dan de massagekeuze: vijf vragen en je hebt een suggestie."
         ],
         [
           "Wat kost een Thaise massage bij Montra?",
@@ -467,7 +467,7 @@
         ],
         [
           "Is er een strippenkaart?",
-          "Ja. Een strippenkaart van 5× 60 minuten kost €300, van 10× 60 minuten €585. Hij geldt niet voor aromatherapie. Je vraagt hem aan via WhatsApp."
+          "Ja. Een strippenkaart van 5× 60 minuten kost €300, van 10× 60 minuten €585. Hij geldt niet voor aromatherapie en hotstone. Je vraagt hem aan via WhatsApp."
         ],
         [
           "Kunnen we met z'n tweeën tegelijk een massage krijgen?",
@@ -582,7 +582,7 @@
     "heroTrustAria": "Key information",
     "scrollTreatments": "View treatments",
     "treatmentsEyebrow": "Treatments",
-    "treatmentsTitle": "Nine treatments. Each with its own purpose.",
+    "treatmentsTitle": "Eleven treatments. Each with its own purpose.",
     "choiceEyebrow": "Personal massage finder",
     "choiceTitle": "Five questions, and you know which massage fits.",
     "question": "Question",
@@ -593,7 +593,7 @@
     "passesAria": "Session pass and gift voucher",
     "passesEyebrow": "Gift voucher",
     "passesTitle": "Come more often, or surprise someone.",
-    "passNot": "Not valid for aromatherapy.",
+    "passNot": "Not valid for aromatherapy and hot stone.",
     "passKicker": "Session pass",
     "pass5": "5× 60 minutes",
     "pass10": "10× 60 minutes",
@@ -841,9 +841,9 @@
         "slug": "treatments",
         "nav": "Treatments",
         "title": "Treatments | Montra Thai Massage Zoetermeer",
-        "description": "Massages in Zoetermeer: Thai, aromatherapy, relaxation, sports, deep tissue, back/shoulder/neck, rheumatism, pregnancy and oncology. Prices per massage and duration, bookable online through Treatwell.",
+        "description": "Massages in Zoetermeer: Thai, Thai oil, aromatherapy, hot stone, sports, deep tissue, back/shoulder/neck, migraine, rheumatism, pregnancy and oncology. Prices per massage and duration, bookable online through Treatwell.",
         "eyebrow": "Treatments",
-        "h1": "Nine treatments. Each with its own purpose.",
+        "h1": "Eleven treatments. Each with its own purpose.",
         "lead": "From calm to firm. For each massage you can read what happens, who it is for and what it costs."
       },
       "choice": {
@@ -981,11 +981,11 @@
         ],
         [
           "Does Thai massage hurt?",
-          "It can be firm, especially the pressure points and stretches, but it should not really hurt. If it is too hard, say so, even halfway through. Want something calm? Choose the relaxation massage or the aromatherapy massage."
+          "It can be firm, especially the pressure points and stretches, but it should not really hurt. If it is too hard, say so, even halfway through. Want something calm? Choose the Thai oil massage or the aromatherapy massage."
         ],
         [
           "Which massage is right for me?",
-          "If you mainly want to unwind, choose the relaxation or aromatherapy massage. If your muscles are tight from sport or sitting a lot, pick Deep tissue, the sports massage or the back, shoulder and neck massage. Still unsure? Try the massage finder: five questions and you get a suggestion."
+          "If you mainly want to unwind, choose the aromatherapy, Thai oil or hot stone massage. If your muscles are tight from sport or sitting a lot, pick Deep tissue, the sports massage or the back, shoulder and neck massage. Still unsure? Try the massage finder: five questions and you get a suggestion."
         ],
         [
           "How much does a Thai massage at Montra cost?",
@@ -1009,7 +1009,7 @@
         ],
         [
           "Is there a session pass?",
-          "Yes. A pass for 5× 60 minutes costs €300, for 10× 60 minutes €585. It is not valid for aromatherapy. You request it via WhatsApp."
+          "Yes. A pass for 5× 60 minutes costs €300, for 10× 60 minutes €585. It is not valid for aromatherapy and hot stone. You request it via WhatsApp."
         ],
         [
           "Can the two of us get a massage at the same time?",

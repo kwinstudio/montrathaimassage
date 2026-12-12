@@ -80,17 +80,48 @@
     "treatwellId": "TR7650423"
   },
   {
-    "id": "relaxation",
-    "name": "Ontspanningsmassage",
-    "shortName": "Ontspanningsmassage",
-    "typeLabel": "Ontspanning · rustig",
-    "teaser": "Even helemaal niks, met rustige druk.",
-    "description": "Een rustige massage over je hele lichaam, met zachte tot gemiddelde druk. Geen stretches en geen harde drukpunten: je ligt stil en je spieren mogen loslaten.",
-    "bestFor": "Voor een zware week, slecht slapen of gewoon een uur rust.",
+    "id": "hot-stone",
+    "name": "Hotstonemassage",
+    "shortName": "Hotstonemassage",
+    "typeLabel": "Warmte · stenen en olie",
+    "teaser": "Warme stenen en olie, diep ontspannend.",
+    "description": "Een massage met olie en gladde, warme stenen. De warmte trekt rustig in je spieren, zodat ze makkelijker loslaten. De stenen gaan met de massage mee over je lichaam en liggen ook even stil op vaste plekken.",
+    "bestFor": "Voor wie het snel koud heeft of wil wegzakken in warmte en rust.",
     "intensity": "Zacht tot gemiddeld",
     "oilLabel": "Met olie",
-    "image": "/assets/images/migraine.jpg",
-    "imageAlt": "Rustige ontspanningsmassage bij Montra Thai Massage Zoetermeer",
+    "image": "/assets/images/hero-rug-orchidee.jpg",
+    "imageAlt": "Warme stenen op de rug tijdens een hotstonemassage, met witte orchideeën",
+    "active": true,
+    "category": "relax",
+    "oil": true,
+    "pressure": "medium",
+    "durations": [
+      {
+        "minutes": 60,
+        "price": 70
+      },
+      {
+        "minutes": 90,
+        "price": 100
+      },
+      {
+        "minutes": 120,
+        "price": 130
+      }
+    ]
+  },
+  {
+    "id": "thai-oil",
+    "name": "Thaise oliemassage",
+    "shortName": "Thaise oliemassage",
+    "typeLabel": "Thais · met olie",
+    "teaser": "Thaise technieken met warme olie, rustig en vloeiend.",
+    "description": "Een Thaise massage met olie. De technieken komen uit de Thaise massage, maar met olie gaan de bewegingen vloeiender en zachter. Geen harde stretches: je ligt stil en je spieren mogen loslaten.",
+    "bestFor": "Voor wie de Thaise aanpak wil, maar liever rustig en met olie. Fijn na een zware week.",
+    "intensity": "Zacht tot gemiddeld",
+    "oilLabel": "Met olie",
+    "image": "/assets/images/hero.jpg",
+    "imageAlt": "Thaise oliemassage op de rug in de salon van Montra Thai Massage in Zoetermeer",
     "active": true,
     "category": "relax",
     "oil": true,
@@ -125,7 +156,7 @@
     "shortName": "Sportmassage",
     "typeLabel": "Sport · doelgericht",
     "teaser": "Stevig, voor spieren die veel moeten.",
-    "description": "Een stevige massage voor spieren die het zwaar hebben door sport, training of fysiek werk. Intensiever dan een ontspanningsmassage.",
+    "description": "Een stevige massage voor spieren die het zwaar hebben door sport, training of fysiek werk. Intensiever dan een Thaise oliemassage.",
     "bestFor": "Voor sporters en mensen met zwaar werk die bewust iets stevigs willen.",
     "intensity": "Stevig",
     "oilLabel": "Afhankelijk van behandeling",
@@ -228,6 +259,41 @@
       }
     ],
     "treatwellId": "TR7650424"
+  },
+  {
+    "id": "migraine",
+    "name": "Migrainemassage",
+    "shortName": "Migrainemassage",
+    "typeLabel": "Gericht · hoofd, nek en schouders",
+    "teaser": "Rustige druk op hoofd, nek en schouders.",
+    "description": "Een rustige massage met extra aandacht voor je hoofd, gezicht, nek en schouders, de plekken waar spanning vaak blijft hangen. Met zachte, rustige druk en zonder haast, zodat je even helemaal tot rust komt.",
+    "bestFor": "Voor wie veel spanning in het hoofd, de nek of de schouders voelt.",
+    "intensity": "Zacht tot gemiddeld",
+    "oilLabel": "In overleg",
+    "image": "/assets/images/migraine.jpg",
+    "imageAlt": "Rustige massage van het hoofd en gezicht bij Montra Thai Massage Zoetermeer",
+    "active": true,
+    "category": "upper",
+    "oil": false,
+    "pressure": "soft",
+    "durations": [
+      {
+        "minutes": 30,
+        "price": 40
+      },
+      {
+        "minutes": 60,
+        "price": 65
+      },
+      {
+        "minutes": 90,
+        "price": 95
+      },
+      {
+        "minutes": 120,
+        "price": 120
+      }
+    ]
   },
   {
     "id": "rheumatism",
