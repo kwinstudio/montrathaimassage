@@ -1,11 +1,11 @@
 {
   "_info": "Engelse vertaling. Prijzen, duur, foto's, openingstijden en contactgegevens komen automatisch uit de Nederlandse bestanden. Ontbreekt hier een tekst, dan toont de Engelse site de Nederlandse tekst.",
   "site": {
-    "tagline": "Thai massage with Ratree in Zoetermeer",
+    "tagline": "Thai massage at Montra in Zoetermeer",
     "noEroticText": "Montra Thai Massage does not offer erotic and/or sexual services.",
     "hero": {
       "eyebrow": "Thai massage in Zoetermeer",
-      "title": "Thai massage in Zoetermeer, with Ratree",
+      "title": "Thai massage in Zoetermeer, at Montra",
       "copy": "Stiff shoulders, a long week, or just an hour of doing nothing. With oil or without, gentle or firm, from 30 to 120 minutes.",
       "typeLead": "Massage for",
       "typeWords": [
@@ -26,19 +26,19 @@
       "imageAlt": "Relaxing on the massage table, with white orchids"
     },
     "trust": {
-      "title": "Ratree adjusts the massage to you.",
-      "text": "Before you start, you say where it hurts and how firm you like it. Ratree works from that. Too hard or too soft? Just say so, even halfway through.",
+      "title": "Your therapist adjusts the massage to you.",
+      "text": "Before you start, you say where it hurts and how firm you like it. She works from that. Too hard or too soft? Just say so, even halfway through.",
       "secondaryText": "If you mostly want to unwind, the aromatherapy or relaxation massage with oil is a good pick. If your muscles are tight from sport or long hours at a desk, go for something firmer, like Deep tissue or the sports massage.",
-      "closingText": "Still not sure? Try the massage finder (five questions) or send Ratree a WhatsApp.",
-      "imageAlt": "Ratree in the treatment room at Montra Thai Massage in Zoetermeer",
+      "closingText": "Still not sure? Try the massage finder (five questions) or send a WhatsApp.",
+      "imageAlt": "The therapist in the treatment room at Montra Thai Massage in Zoetermeer",
       "about": {
-        "title": "Ratree, certified in Thai massage",
-        "intro": "Ratree is the massage therapist at Montra Thai Massage in Zoetermeer. She is officially certified in Thai massage techniques and regularly takes further training.",
+        "title": "Your therapist, certified in Thai massage",
+        "intro": "The massage therapist at Montra Thai Massage in Zoetermeer is also the owner of the salon. She is officially certified in Thai massage techniques and regularly takes further training.",
         "voice": [
           "I work with traditional Thai techniques. Some people come to switch off completely, others have a stiff back or shoulders. I first look at what you need and adjust the massage to that.",
           "I want you to feel at ease here and be treated with respect. If you go home with a smile, I have done my job well."
         ],
-        "signature": "Ratree",
+        "signature": "Massage therapist and owner of Montra",
         "points": [
           [
             "Certified",
@@ -46,7 +46,7 @@
           ],
           [
             "Keeps learning",
-            "Ratree regularly takes further training."
+            "She regularly takes further training."
           ],
           [
             "Adjusted to you",
@@ -58,19 +58,19 @@
     "booking": {
       "title": "Book your appointment online.",
       "text": "The calendar shows which times are still free. Pick your treatment, day and time, and your appointment is set.",
-      "note": "You book through Treatwell and see straight away which times are free. Want to ask something first? Send Ratree a WhatsApp.",
+      "note": "You book through Treatwell and see straight away which times are free. Want to ask something first? Send a WhatsApp.",
       "widgetTitle": "Choose your treatment and time",
       "widgetFallback": "Calendar not loading? Open it on Treatwell"
     },
     "galleryAlts": [
-      "Ratree at the front door of Montra Thai Massage, Stephensonstraat 2D in Zoetermeer",
+      "The therapist at the front door of Montra Thai Massage, Stephensonstraat 2D in Zoetermeer",
       "The treatment room with the massage table and Thai fabric",
       "Cabinet with rolled towels and oils in the salon",
       "Treatment room with massage table, washbasin and the lotus painting"
     ],
     "seo": {
       "title": "Thai Massage Zoetermeer | Montra Thai Massage",
-      "description": "Thai massage in Zoetermeer with Ratree: Thai, aromatherapy, sports, deep tissue and more. A 60-minute Thai massage costs €65. Book online through Treatwell."
+      "description": "Thai massage in Zoetermeer at Montra: Thai, aromatherapy, sports, deep tissue and more. A 60-minute Thai massage costs €65. Book online through Treatwell."
     },
     "reviews": {
       "quotes": [
@@ -101,7 +101,7 @@
     "traditional-thai": {
       "typeLabel": "Traditional · no oil",
       "teaser": "Pressure points and stretches, no oil.",
-      "description": "The classic Thai massage, without oil. Ratree works with pressure points and stretches across your whole body, so you get moved around too. More active than an oil massage.",
+      "description": "The classic Thai massage, without oil. The therapist works with pressure points and stretches across your whole body, so you get moved around too. More active than an oil massage.",
       "bestFor": "For anyone who wants the traditional Thai massage and enjoys being stretched.",
       "intensity": "Medium to firm",
       "oilLabel": "Without oil",
@@ -145,7 +145,7 @@
     "deep-tissue": {
       "typeLabel": "Deep · intensive",
       "teaser": "Slow, deep pressure for long-standing tension.",
-      "description": "Slow, firm pressure on the deeper muscle layers, for tension that has been stuck for a while. You will feel it. Ratree builds the pressure up and checks what is still comfortable for you.",
+      "description": "Slow, firm pressure on the deeper muscle layers, for tension that has been stuck for a while. You will feel it. The therapist builds the pressure up and checks what is still comfortable for you.",
       "bestFor": "For people who like firm pressure and have tension that will not go away on its own.",
       "intensity": "Firm to intensive",
       "oilLabel": "With oil",
@@ -169,7 +169,7 @@
       "shortName": "Rheumatism massage",
       "typeLabel": "Gentle · adapted",
       "teaser": "Calm pressure, adapted to stiff joints.",
-      "description": "A calm massage for people with rheumatism. Ratree adjusts the pressure and position to how you feel that day and skips spots that hurt. It is not a medical treatment.",
+      "description": "A calm massage for people with rheumatism. The therapist adjusts the pressure and position to how you feel that day and skips spots that hurt. It is not a medical treatment.",
       "bestFor": "For people with rheumatism who want to relax without firm pressure. If in doubt, also check with your doctor.",
       "intensity": "Gentle and adapted",
       "oilLabel": "On request",
@@ -191,7 +191,7 @@
       "shortName": "Oncology massage",
       "typeLabel": "Gentle · carefully tailored",
       "teaser": "A gentle treatment that is always discussed with you first.",
-      "description": "A gentle massage for people who are being or have been treated for cancer. You can book online, but it is best to send Ratree a message first, so you can talk through whether and how a massage works in your situation.",
+      "description": "A gentle massage for people who are being or have been treated for cancer. You can book online, but it is best to send a message first, so you can talk through whether and how a massage works in your situation.",
       "bestFor": "After a conversation with the salon. The massage finder does not replace medical advice.",
       "intensity": "Gentle and adapted",
       "oilLabel": "On request",
@@ -294,7 +294,7 @@
         "text": [
           "If you book through Treatwell, Montra receives your name, contact details and appointment details from Treatwell.",
           "If you contact Montra by WhatsApp or email, Montra processes your name, phone number or email address and what you write in your message.",
-          "If you share something about your health, such as complaints, a pregnancy or medication, Ratree only uses it to adapt the massage safely to you. This is special category data. It is only processed because you share it yourself and consent to it.",
+          "If you share something about your health, such as complaints, a pregnancy or medication, it is only used to adapt the massage safely to you. This is special category data. It is only processed because you share it yourself and consent to it.",
           "When you visit the website, the hosting provider processes technical data such as your IP address to serve and secure the site. The website uses no analytics, no advertising cookies and no tracking."
         ]
       },

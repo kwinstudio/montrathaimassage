@@ -73,101 +73,101 @@
    ]
   ]
  },
- "/assets/images/hero-ratree-wide.jpg": {
+ "/assets/images/hero-montra-wide.jpg": {
   "hash": "3f4a8d9a",
   "w": 2400,
   "h": 1350,
   "avif": [
    [
     320,
-    "/assets/images/opt/hero-ratree-wide-3f4a8d9a-320.avif"
+    "/assets/images/opt/hero-montra-wide-3f4a8d9a-320.avif"
    ],
    [
     480,
-    "/assets/images/opt/hero-ratree-wide-3f4a8d9a-480.avif"
+    "/assets/images/opt/hero-montra-wide-3f4a8d9a-480.avif"
    ],
    [
     800,
-    "/assets/images/opt/hero-ratree-wide-3f4a8d9a-800.avif"
+    "/assets/images/opt/hero-montra-wide-3f4a8d9a-800.avif"
    ],
    [
     1200,
-    "/assets/images/opt/hero-ratree-wide-3f4a8d9a-1200.avif"
+    "/assets/images/opt/hero-montra-wide-3f4a8d9a-1200.avif"
    ],
    [
     1600,
-    "/assets/images/opt/hero-ratree-wide-3f4a8d9a-1600.avif"
+    "/assets/images/opt/hero-montra-wide-3f4a8d9a-1600.avif"
    ],
    [
     2400,
-    "/assets/images/opt/hero-ratree-wide-3f4a8d9a-2400.avif"
+    "/assets/images/opt/hero-montra-wide-3f4a8d9a-2400.avif"
    ]
   ],
   "webp": [
    [
     320,
-    "/assets/images/opt/hero-ratree-wide-3f4a8d9a-320.webp"
+    "/assets/images/opt/hero-montra-wide-3f4a8d9a-320.webp"
    ],
    [
     480,
-    "/assets/images/opt/hero-ratree-wide-3f4a8d9a-480.webp"
+    "/assets/images/opt/hero-montra-wide-3f4a8d9a-480.webp"
    ],
    [
     800,
-    "/assets/images/opt/hero-ratree-wide-3f4a8d9a-800.webp"
+    "/assets/images/opt/hero-montra-wide-3f4a8d9a-800.webp"
    ],
    [
     1200,
-    "/assets/images/opt/hero-ratree-wide-3f4a8d9a-1200.webp"
+    "/assets/images/opt/hero-montra-wide-3f4a8d9a-1200.webp"
    ],
    [
     1600,
-    "/assets/images/opt/hero-ratree-wide-3f4a8d9a-1600.webp"
+    "/assets/images/opt/hero-montra-wide-3f4a8d9a-1600.webp"
    ],
    [
     2400,
-    "/assets/images/opt/hero-ratree-wide-3f4a8d9a-2400.webp"
+    "/assets/images/opt/hero-montra-wide-3f4a8d9a-2400.webp"
    ]
   ]
  },
- "/assets/images/hero-ratree.jpg": {
+ "/assets/images/hero-montra.jpg": {
   "hash": "929498e6",
   "w": 1201,
   "h": 1600,
   "avif": [
    [
     320,
-    "/assets/images/opt/hero-ratree-929498e6-320.avif"
+    "/assets/images/opt/hero-montra-929498e6-320.avif"
    ],
    [
     480,
-    "/assets/images/opt/hero-ratree-929498e6-480.avif"
+    "/assets/images/opt/hero-montra-929498e6-480.avif"
    ],
    [
     800,
-    "/assets/images/opt/hero-ratree-929498e6-800.avif"
+    "/assets/images/opt/hero-montra-929498e6-800.avif"
    ],
    [
     1201,
-    "/assets/images/opt/hero-ratree-929498e6-1201.avif"
+    "/assets/images/opt/hero-montra-929498e6-1201.avif"
    ]
   ],
   "webp": [
    [
     320,
-    "/assets/images/opt/hero-ratree-929498e6-320.webp"
+    "/assets/images/opt/hero-montra-929498e6-320.webp"
    ],
    [
     480,
-    "/assets/images/opt/hero-ratree-929498e6-480.webp"
+    "/assets/images/opt/hero-montra-929498e6-480.webp"
    ],
    [
     800,
-    "/assets/images/opt/hero-ratree-929498e6-800.webp"
+    "/assets/images/opt/hero-montra-929498e6-800.webp"
    ],
    [
     1201,
-    "/assets/images/opt/hero-ratree-929498e6-1201.webp"
+    "/assets/images/opt/hero-montra-929498e6-1201.webp"
    ]
   ]
  },
@@ -604,6 +604,104 @@
    ]
   ]
  },
+ "/assets/images/salon-behandeltafel.jpg": {
+  "hash": "1cd6399b",
+  "w": 1024,
+  "h": 1365,
+  "avif": [
+   [
+    320,
+    "/assets/images/opt/salon-behandeltafel-1cd6399b-320.avif"
+   ],
+   [
+    480,
+    "/assets/images/opt/salon-behandeltafel-1cd6399b-480.avif"
+   ],
+   [
+    800,
+    "/assets/images/opt/salon-behandeltafel-1cd6399b-800.avif"
+   ],
+   [
+    1024,
+    "/assets/images/opt/salon-behandeltafel-1cd6399b-1024.avif"
+   ]
+  ],
+  "webp": [
+   [
+    320,
+    "/assets/images/opt/salon-behandeltafel-1cd6399b-320.webp"
+   ],
+   [
+    480,
+    "/assets/images/opt/salon-behandeltafel-1cd6399b-480.webp"
+   ],
+   [
+    800,
+    "/assets/images/opt/salon-behandeltafel-1cd6399b-800.webp"
+   ],
+   [
+    1024,
+    "/assets/images/opt/salon-behandeltafel-1cd6399b-1024.webp"
+   ]
+  ]
+ },
+ "/assets/images/salon-ingang-montra.jpg": {
+  "hash": "c4fc3f31",
+  "w": 2048,
+  "h": 1365,
+  "avif": [
+   [
+    320,
+    "/assets/images/opt/salon-ingang-montra-c4fc3f31-320.avif"
+   ],
+   [
+    480,
+    "/assets/images/opt/salon-ingang-montra-c4fc3f31-480.avif"
+   ],
+   [
+    800,
+    "/assets/images/opt/salon-ingang-montra-c4fc3f31-800.avif"
+   ],
+   [
+    1200,
+    "/assets/images/opt/salon-ingang-montra-c4fc3f31-1200.avif"
+   ],
+   [
+    1600,
+    "/assets/images/opt/salon-ingang-montra-c4fc3f31-1600.avif"
+   ],
+   [
+    2048,
+    "/assets/images/opt/salon-ingang-montra-c4fc3f31-2048.avif"
+   ]
+  ],
+  "webp": [
+   [
+    320,
+    "/assets/images/opt/salon-ingang-montra-c4fc3f31-320.webp"
+   ],
+   [
+    480,
+    "/assets/images/opt/salon-ingang-montra-c4fc3f31-480.webp"
+   ],
+   [
+    800,
+    "/assets/images/opt/salon-ingang-montra-c4fc3f31-800.webp"
+   ],
+   [
+    1200,
+    "/assets/images/opt/salon-ingang-montra-c4fc3f31-1200.webp"
+   ],
+   [
+    1600,
+    "/assets/images/opt/salon-ingang-montra-c4fc3f31-1600.webp"
+   ],
+   [
+    2048,
+    "/assets/images/opt/salon-ingang-montra-c4fc3f31-2048.webp"
+   ]
+  ]
+ },
  "/assets/images/salon-kast-handdoeken.jpg": {
   "hash": "975279aa",
   "w": 1365,
@@ -653,142 +751,44 @@
    ]
   ]
  },
- "/assets/images/salon-ratree-behandeltafel.jpg": {
-  "hash": "1cd6399b",
-  "w": 1024,
-  "h": 1365,
-  "avif": [
-   [
-    320,
-    "/assets/images/opt/salon-ratree-behandeltafel-1cd6399b-320.avif"
-   ],
-   [
-    480,
-    "/assets/images/opt/salon-ratree-behandeltafel-1cd6399b-480.avif"
-   ],
-   [
-    800,
-    "/assets/images/opt/salon-ratree-behandeltafel-1cd6399b-800.avif"
-   ],
-   [
-    1024,
-    "/assets/images/opt/salon-ratree-behandeltafel-1cd6399b-1024.avif"
-   ]
-  ],
-  "webp": [
-   [
-    320,
-    "/assets/images/opt/salon-ratree-behandeltafel-1cd6399b-320.webp"
-   ],
-   [
-    480,
-    "/assets/images/opt/salon-ratree-behandeltafel-1cd6399b-480.webp"
-   ],
-   [
-    800,
-    "/assets/images/opt/salon-ratree-behandeltafel-1cd6399b-800.webp"
-   ],
-   [
-    1024,
-    "/assets/images/opt/salon-ratree-behandeltafel-1cd6399b-1024.webp"
-   ]
-  ]
- },
- "/assets/images/salon-ratree-lotus.jpg": {
+ "/assets/images/salon-lotus.jpg": {
   "hash": "0d670bd0",
   "w": 1092,
   "h": 1365,
   "avif": [
    [
     320,
-    "/assets/images/opt/salon-ratree-lotus-0d670bd0-320.avif"
+    "/assets/images/opt/salon-lotus-0d670bd0-320.avif"
    ],
    [
     480,
-    "/assets/images/opt/salon-ratree-lotus-0d670bd0-480.avif"
+    "/assets/images/opt/salon-lotus-0d670bd0-480.avif"
    ],
    [
     800,
-    "/assets/images/opt/salon-ratree-lotus-0d670bd0-800.avif"
+    "/assets/images/opt/salon-lotus-0d670bd0-800.avif"
    ],
    [
     1092,
-    "/assets/images/opt/salon-ratree-lotus-0d670bd0-1092.avif"
+    "/assets/images/opt/salon-lotus-0d670bd0-1092.avif"
    ]
   ],
   "webp": [
    [
     320,
-    "/assets/images/opt/salon-ratree-lotus-0d670bd0-320.webp"
+    "/assets/images/opt/salon-lotus-0d670bd0-320.webp"
    ],
    [
     480,
-    "/assets/images/opt/salon-ratree-lotus-0d670bd0-480.webp"
+    "/assets/images/opt/salon-lotus-0d670bd0-480.webp"
    ],
    [
     800,
-    "/assets/images/opt/salon-ratree-lotus-0d670bd0-800.webp"
+    "/assets/images/opt/salon-lotus-0d670bd0-800.webp"
    ],
    [
     1092,
-    "/assets/images/opt/salon-ratree-lotus-0d670bd0-1092.webp"
-   ]
-  ]
- },
- "/assets/images/salon-ratree-voordeur.jpg": {
-  "hash": "c4fc3f31",
-  "w": 2048,
-  "h": 1365,
-  "avif": [
-   [
-    320,
-    "/assets/images/opt/salon-ratree-voordeur-c4fc3f31-320.avif"
-   ],
-   [
-    480,
-    "/assets/images/opt/salon-ratree-voordeur-c4fc3f31-480.avif"
-   ],
-   [
-    800,
-    "/assets/images/opt/salon-ratree-voordeur-c4fc3f31-800.avif"
-   ],
-   [
-    1200,
-    "/assets/images/opt/salon-ratree-voordeur-c4fc3f31-1200.avif"
-   ],
-   [
-    1600,
-    "/assets/images/opt/salon-ratree-voordeur-c4fc3f31-1600.avif"
-   ],
-   [
-    2048,
-    "/assets/images/opt/salon-ratree-voordeur-c4fc3f31-2048.avif"
-   ]
-  ],
-  "webp": [
-   [
-    320,
-    "/assets/images/opt/salon-ratree-voordeur-c4fc3f31-320.webp"
-   ],
-   [
-    480,
-    "/assets/images/opt/salon-ratree-voordeur-c4fc3f31-480.webp"
-   ],
-   [
-    800,
-    "/assets/images/opt/salon-ratree-voordeur-c4fc3f31-800.webp"
-   ],
-   [
-    1200,
-    "/assets/images/opt/salon-ratree-voordeur-c4fc3f31-1200.webp"
-   ],
-   [
-    1600,
-    "/assets/images/opt/salon-ratree-voordeur-c4fc3f31-1600.webp"
-   ],
-   [
-    2048,
-    "/assets/images/opt/salon-ratree-voordeur-c4fc3f31-2048.webp"
+    "/assets/images/opt/salon-lotus-0d670bd0-1092.webp"
    ]
   ]
  },

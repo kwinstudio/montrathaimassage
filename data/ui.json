@@ -10,7 +10,7 @@
     "navPrices": "Prijzen",
     "navReviews": "Reviews",
     "navContact": "Contact",
-    "navAbout": "Over Ratree",
+    "navAbout": "Over Montra",
     "navContactLocation": "Contact & locatie",
     "langAria": "Taal kiezen",
     "book": "Afspraak maken",
@@ -72,7 +72,7 @@
       ],
       [
         "Rustige salon",
-        "Jij bepaalt wat prettig is. Ratree let op je grenzen."
+        "Jij bepaalt wat prettig is. De masseuse let op je grenzen."
       ],
       [
         "Zacht of stevig",
@@ -157,7 +157,7 @@
       "durationPrice": "Duur & tarief",
       "resultSpecial": "Eerst persoonlijk afstemmen",
       "resultMatch": "Jouw beste match",
-      "resultSpecialNote": "Bespreek je situatie eerst met Ratree. Deze keuzehulp geeft geen medisch advies.",
+      "resultSpecialNote": "Bespreek je situatie eerst met de masseuse. Deze keuzehulp geeft geen medisch advies.",
       "resultNote": "Deze suggestie is gebaseerd op je vijf antwoorden en is geen medische diagnose.",
       "contactUs": "Neem contact op",
       "requestAppointment": "Afspraak maken",
@@ -283,7 +283,7 @@
     "choiceTeaserTitle": "Twijfel je welke massage bij je past?",
     "choiceTeaserText": "Beantwoord vijf korte vragen en krijg direct een persoonlijke suggestie.",
     "choiceTeaserCta": "Start de massagekeuze",
-    "moreAbout": "Meer over Ratree",
+    "moreAbout": "Meer over Montra",
     "viewPrices": "Bekijk alle prijzen",
     "footerNavAria": "Pagina's",
     "footerInfo": "Informatie",
@@ -293,7 +293,7 @@
         "slug": "",
         "nav": "Home",
         "title": "Thaise massage Zoetermeer | Montra Thai Massage",
-        "description": "Thaise massage in Zoetermeer bij Ratree: Thais, aromatherapie, sport, deep tissue en meer. Een Thaise massage van 60 minuten kost €65. Online boeken via Treatwell."
+        "description": "Thaise massage in Zoetermeer bij Montra: Thais, aromatherapie, sport, deep tissue en meer. Een Thaise massage van 60 minuten kost €65. Online boeken via Treatwell."
       },
       "treatments": {
         "slug": "behandelingen",
@@ -311,7 +311,7 @@
         "description": "Welke Thaise massage past bij jou? Beantwoord vijf korte vragen en boek daarna je afspraak bij Montra in Zoetermeer.",
         "eyebrow": "Persoonlijke massagekeuze",
         "h1": "Vijf vragen, dan weet je welke massage past.",
-        "lead": "Klik aan wat voor jou geldt en je krijgt meteen een suggestie. Twijfel je dan nog, vraag het Ratree."
+        "lead": "Klik aan wat voor jou geldt en je krijgt meteen een suggestie. Twijfel je dan nog, stuur gerust een WhatsApp."
       },
       "prices": {
         "slug": "prijzen",
@@ -323,10 +323,10 @@
         "lead": "Alle tarieven zijn inclusief btw. Met z'n tweeën? Een duo massage is mogelijk in overleg via WhatsApp. Iemand verrassen? Er zijn ook cadeaubonnen."
       },
       "about": {
-        "slug": "over-ratree",
-        "nav": "Over Ratree",
-        "title": "Over Ratree | Montra Thai Massage Zoetermeer",
-        "description": "Ratree is gecertificeerd in Thaise massage en masseuse bij Montra Thai Massage in Zoetermeer. Lees hoe ze werkt en wat je kunt verwachten."
+        "slug": "over-montra",
+        "nav": "Over Montra",
+        "title": "Over Montra | Montra Thai Massage Zoetermeer",
+        "description": "De masseuse van Montra Thai Massage in Zoetermeer is gecertificeerd in Thaise massage. Lees hoe ze werkt en wat je kunt verwachten."
       },
       "reviews": {
         "slug": "reviews",
@@ -341,7 +341,7 @@
         "description": "Online boeken, adres, openingstijden en WhatsApp van Montra Thai Massage, Stephensonstraat 2D in Zoetermeer.",
         "eyebrow": "Contact & locatie",
         "h1": "Boek je massage in Zoetermeer.",
-        "lead": "Kies hieronder je behandeling en een vrije tijd. Een vraag over je klachten of een cadeaubon? Stuur Ratree een WhatsApp."
+        "lead": "Kies hieronder je behandeling en een vrije tijd. Een vraag over je klachten of een cadeaubon? Stuur een WhatsApp."
       },
       "legal": {
         "slug": "privacy-en-voorwaarden",
@@ -391,7 +391,7 @@
         "booking": "Online boeken"
       },
       "meet": {
-        "more": "Meer over Ratree"
+        "more": "Meer over Montra"
       },
       "choose": {
         "finder": "Twijfel je? Vijf vragen en je weet het."
@@ -404,8 +404,8 @@
       },
       "mat": {
         "label": "Op de mat",
-        "title": "Op de mat bij Ratree.",
-        "photoAlt": "Ratree op de massagetafel met Thaise stof in de salon van Montra"
+        "title": "Op de mat bij Montra.",
+        "photoAlt": "De masseuse op de massagetafel met Thaise stof in de salon van Montra"
       },
       "rest": {
         "title": "Wat anderen ervan vonden."
@@ -431,7 +431,7 @@
       "items": [
         [
           "Wat kan ik verwachten bij mijn eerste Thaise massage?",
-          "Ratree werkt met drukpunten en stretches over je hele lichaam en beweegt je armen en benen mee. Dat is actiever dan een gewone massage. Je blijft erbij aangekleed en er wordt geen olie gebruikt."
+          "De masseuse werkt met drukpunten en stretches over je hele lichaam en beweegt je armen en benen mee. Dat is actiever dan een gewone massage. Je blijft erbij aangekleed en er wordt geen olie gebruikt."
         ],
         [
           "Wat trek ik aan?",
@@ -451,7 +451,7 @@
         ],
         [
           "Kan ik ook een massage krijgen als ik zwanger ben of iets aan mijn gezondheid heb?",
-          "Ja. Ben je zwanger, dan is er een zwangerschapsmassage, vanaf de 13e week tot aan de bevalling. Met speciale kussens lig je comfortabel en de druk blijft zacht. Voor andere situaties is er een reumamassage en een oncologiemassage. Vertel Ratree vooraf over je zwangerschap, klachten of medicijnen, dan stemt ze de massage daarop af. Een massage is geen medische behandeling; heb je klachten, overleg dan ook met je verloskundige of huisarts."
+          "Ja. Ben je zwanger, dan is er een zwangerschapsmassage, vanaf de 13e week tot aan de bevalling. Met speciale kussens lig je comfortabel en de druk blijft zacht. Voor andere situaties is er een reumamassage en een oncologiemassage. Vertel de masseuse vooraf over je zwangerschap, klachten of medicijnen, dan stemt ze de massage daarop af. Een massage is geen medische behandeling; heb je klachten, overleg dan ook met je verloskundige of huisarts."
         ],
         [
           "Hoe boek ik, en kan ik mijn afspraak verzetten?",
@@ -471,7 +471,7 @@
         ],
         [
           "Kunnen we met z'n tweeën tegelijk een massage krijgen?",
-          "Ja, een duo massage is mogelijk in overleg. Stuur een WhatsApp-bericht met de dag en de massage die jullie willen, dan spreekt Ratree het met je af."
+          "Ja, een duo massage is mogelijk in overleg. Stuur een WhatsApp-bericht met de dag en de massage die jullie willen, dan wordt het met je afgesproken."
         ],
         [
           "Biedt Montra erotische massages aan?",
@@ -479,7 +479,7 @@
         ],
         [
           "Wie geeft de massage?",
-          "Ratree, de eigenaar van Montra. Ze is officieel gecertificeerd in Thaise massagetechnieken en volgt regelmatig bijscholing."
+          "De eigenaar van Montra zelf. Ze is officieel gecertificeerd in Thaise massagetechnieken en volgt regelmatig bijscholing."
         ]
       ]
     },
@@ -552,7 +552,7 @@
     "navPrices": "Prices",
     "navReviews": "Reviews",
     "navContact": "Contact",
-    "navAbout": "About Ratree",
+    "navAbout": "About Montra",
     "navContactLocation": "Contact & location",
     "langAria": "Choose language",
     "book": "Book now",
@@ -614,7 +614,7 @@
       ],
       [
         "A quiet salon",
-        "You decide what feels right. Ratree respects your limits."
+        "You decide what feels right. The therapist respects your limits."
       ],
       [
         "Gentle or firm",
@@ -699,7 +699,7 @@
       "durationPrice": "Duration & price",
       "resultSpecial": "Let's discuss this personally first",
       "resultMatch": "Your best match",
-      "resultSpecialNote": "Please discuss your situation with Ratree first. This finder does not give medical advice.",
+      "resultSpecialNote": "Please discuss your situation with the therapist first. This finder does not give medical advice.",
       "resultNote": "This suggestion is based on your five answers and is not a medical diagnosis.",
       "contactUs": "Get in touch",
       "requestAppointment": "Book now",
@@ -825,7 +825,7 @@
     "choiceTeaserTitle": "Not sure which massage suits you?",
     "choiceTeaserText": "Answer five short questions and get a personal suggestion right away.",
     "choiceTeaserCta": "Start the massage finder",
-    "moreAbout": "More about Ratree",
+    "moreAbout": "More about Montra",
     "viewPrices": "View all prices",
     "footerNavAria": "Pages",
     "footerInfo": "Information",
@@ -835,7 +835,7 @@
         "slug": "",
         "nav": "Home",
         "title": "Thai Massage Zoetermeer | Montra Thai Massage",
-        "description": "Thai massage in Zoetermeer with Ratree: Thai, aromatherapy, sports, deep tissue and more. A 60-minute Thai massage costs €65. Book online through Treatwell."
+        "description": "Thai massage in Zoetermeer at Montra: Thai, aromatherapy, sports, deep tissue and more. A 60-minute Thai massage costs €65. Book online through Treatwell."
       },
       "treatments": {
         "slug": "treatments",
@@ -853,7 +853,7 @@
         "description": "Answer five short questions and find out which Thai massage suits you. Then book an appointment at Montra in Zoetermeer right away.",
         "eyebrow": "Personal massage finder",
         "h1": "Five questions, and you know which massage fits.",
-        "lead": "Tick what applies to you and you get a suggestion right away. Still unsure? Ask Ratree."
+        "lead": "Tick what applies to you and you get a suggestion right away. Still unsure? Just send a WhatsApp."
       },
       "prices": {
         "slug": "prices",
@@ -866,9 +866,9 @@
       },
       "about": {
         "slug": "about",
-        "nav": "About Ratree",
-        "title": "About Ratree | Montra Thai Massage Zoetermeer",
-        "description": "Ratree is certified in Thai massage and works at Montra Thai Massage in Zoetermeer. Read how she works and what to expect."
+        "nav": "About Montra",
+        "title": "About Montra | Montra Thai Massage Zoetermeer",
+        "description": "The massage therapist at Montra Thai Massage in Zoetermeer is certified in Thai massage. Read how she works and what to expect."
       },
       "reviews": {
         "slug": "reviews",
@@ -883,7 +883,7 @@
         "description": "Book online, plus address, opening hours and WhatsApp for Montra Thai Massage, Stephensonstraat 2D in Zoetermeer.",
         "eyebrow": "Contact & location",
         "h1": "Book your massage in Zoetermeer.",
-        "lead": "Pick your treatment and a free time below. A question about your complaints or a gift voucher? Send Ratree a WhatsApp."
+        "lead": "Pick your treatment and a free time below. A question about your complaints or a gift voucher? Send a WhatsApp."
       },
       "legal": {
         "slug": "privacy-and-terms",
@@ -933,7 +933,7 @@
         "booking": "Book online"
       },
       "meet": {
-        "more": "More about Ratree"
+        "more": "More about Montra"
       },
       "choose": {
         "finder": "Not sure? Five questions and you'll know."
@@ -946,8 +946,8 @@
       },
       "mat": {
         "label": "On the mat",
-        "title": "On the mat with Ratree.",
-        "photoAlt": "Ratree on the massage table with Thai fabric in the Montra salon"
+        "title": "On the mat at Montra.",
+        "photoAlt": "The therapist on the massage table with Thai fabric in the Montra salon"
       },
       "rest": {
         "title": "What other people thought."
@@ -973,7 +973,7 @@
       "items": [
         [
           "What can I expect from my first Thai massage?",
-          "Ratree works with pressure points and stretches across your whole body and moves your arms and legs along. That is more active than a regular massage. You stay dressed and no oil is used."
+          "The therapist works with pressure points and stretches across your whole body and moves your arms and legs along. That is more active than a regular massage. You stay dressed and no oil is used."
         ],
         [
           "What should I wear?",
@@ -993,7 +993,7 @@
         ],
         [
           "Can I get a massage if I am pregnant or have a health condition?",
-          "Yes. If you are pregnant, there is a pregnancy massage from week 13 until the birth. Special pillows keep you comfortable and the pressure stays gentle. For other situations there is a rheumatism massage and an oncology massage. Tell Ratree about your pregnancy, complaints or medication beforehand and she will adjust the massage. A massage is not medical treatment; if you have complaints, also talk to your midwife or GP."
+          "Yes. If you are pregnant, there is a pregnancy massage from week 13 until the birth. Special pillows keep you comfortable and the pressure stays gentle. For other situations there is a rheumatism massage and an oncology massage. Tell the therapist about your pregnancy, complaints or medication beforehand and she will adjust the massage. A massage is not medical treatment; if you have complaints, also talk to your midwife or GP."
         ],
         [
           "How do I book, and can I change my appointment?",
@@ -1013,7 +1013,7 @@
         ],
         [
           "Can the two of us get a massage at the same time?",
-          "Yes, a duo massage is possible by arrangement. Send a WhatsApp message with the day and the massage you would like, and Ratree will arrange it with you."
+          "Yes, a duo massage is possible by arrangement. Send a WhatsApp message with the day and the massage you would like, and it will be arranged with you."
         ],
         [
           "Does Montra offer erotic massages?",
@@ -1021,7 +1021,7 @@
         ],
         [
           "Who gives the massage?",
-          "Ratree, the owner of Montra. She is officially certified in Thai massage techniques and regularly takes further training."
+          "The owner of Montra herself. She is officially certified in Thai massage techniques and regularly takes further training."
         ]
       ]
     },
